@@ -185,6 +185,7 @@ import { releaseDeferredNotes } from './events.js';
 import { signatureFor, displayNameFor } from './actor_signature.js';
 import { applyAutoDestinations } from './auto_destinations.js';
 import { incidentExecSummary, respondersOf } from './incident_summary.js';
+import { caseSeeing, currentCase, endOfTrackClose, leftCoverageNote, siteLossStep } from './solo_site_cases.js';
 import { canDispatchUnit } from './mission_console_scope.js';
 import { zoomFloorProperty } from './model_zoom_floor.js';
 import { googleTilesAllowed } from './google_tiles_guard.js';
@@ -14237,23 +14238,104 @@ async function main() {
   // grace the first case gets (see the grace notes at the top of the file).
   const SOLO_SITE_EXIT_GRACE_MS = 30000;
 
-  // End a single drone's crossed-site cases when its track ends, each
-  // with what that site's own sensors saw, as a swarm's site cases do:
-  // the drone ended inside the site's coverage (endedAt, closed with
-  // `outcome`), or it had already left. Only the cases this drone's site
-  // flow opened, never another case the correlator linked to it.
-  function _closeSoloSiteCases(primary, { endedAt = null, outcome = null } = {}) {
-    const endSites = (endedAt?.lat != null && outcome) ? _aggregateGroupSites([endedAt]) : new Set();
+  // Every case a single drone has: its first case and the cases its site
+  // flow opened (soloSiteCaseOf), as event objects.
+  function _soloCases(primary) {
+    const out = [primary];
     for (const lid of (primary.linkedEventIds || [])) {
       const le = getEvent(lid);
-      if (!le || le.status !== 'active' || le.soloSiteCaseOf !== primary.id) continue;
-      const name = SITES[le.siteId]?.name || le.siteId;
-      const endedHere = endSites.has(le.siteId);
-      closeEvent(lid, le.exit || null, { autoOutcome: endedHere ? outcome : 'left coverage' });
-      addNote(lid, !endedHere ? `The track left ${name} sensor coverage. Event closed.`
-        : outcome === 'neutralized' ? `The tracked airframe at ${name} is down. Event closed.`
-        : `Contact lost inside ${name} sensor coverage. Event closed.`, 'AUTO-CORRELATOR');
+      if (le && le.soloSiteCaseOf === primary.id) out.push(le);
     }
+    return out;
+  }
+
+  // The sites whose sensors cover this tick's position. Worked out once a
+  // tick and shared by the projection and the site flow.
+  function _soloSitesSeeing(state, p) {
+    if (p?.frameMs == null || state._soloSeesAt !== p.frameMs) {
+      state._soloSeesAt = p?.frameMs;
+      state._soloSees = p?.lat == null ? new Set()
+        : _aggregateGroupSites([{ lat: p.lat, lon: p.lon, alt: typeof p.alt === 'number' ? p.alt : 0 }]);
+    }
+    return state._soloSees;
+  }
+
+  // End a single drone's cases when its track ends, each with what its own
+  // site saw (endOfTrackClose): the end inside its coverage (endedAt,
+  // closed with `outcome`), or that the drone had left. withFirst takes
+  // the first case too. Only the cases this drone opened, never another
+  // case the correlator linked to it.
+  function _closeSoloSiteCases(primary, { endedAt = null, outcome = null, withFirst = false } = {}) {
+    const endSites = (endedAt?.lat != null && outcome) ? _aggregateGroupSites([endedAt]) : new Set();
+    for (const c of _soloCases(primary)) {
+      if (c.status !== 'active' || (c === primary && !withFirst)) continue;
+      const { autoOutcome, note } = endOfTrackClose({
+        endedHere: endSites.has(c.siteId), outcome, siteName: SITES[c.siteId]?.name || c.siteId,
+      });
+      closeEvent(c.id, c.exit || null, { autoOutcome });
+      addNote(c.id, note, 'AUTO-CORRELATOR');
+      removeProjectedTrajectoryEntity(c.id);
+    }
+  }
+
+  // "No chase" means no unit still pursuing the AIR track.
+  // Ground units pinned to wreckage (holding-cordon, or any
+  // dispatch with an assigned wreckage) are guarding debris,
+  // not chasing: they must never hold a dead-air event open.
+  // Field-found: AMK stayed LIVE forever with zero detections
+  // because cordon cars never reach 'complete'.
+  // Consequence responders are never chasing either. They are
+  // treating casualties or fighting a fire at a fixed scene, so
+  // they must not hold a dead-air event open. Without this an
+  // event stayed LIVE with zero detections for the whole
+  // on-scene task: 5 minutes for an ambulance, 15 for a
+  // Beredskabsstyrelsen rescue team. Same failure the cordon
+  // clause above was added for.
+  //
+  // Read off the mirrored kind, because event.counterDispatches
+  // entries carry no profile.
+  function _noUnitChasing(event) {
+    return !Array.isArray(event.counterDispatches)
+      || event.counterDispatches.every(c =>
+           c.state === 'complete'
+           || c.state === 'holding-cordon'
+           || c.state === 'rtb_home'
+           || c.state === 'rtb_via_last_known'
+           || !!c.assignedWreckageId
+           || !!c.sceneWreckageId
+           // A live unit whose tracker has gone quiet is frozen
+           // by design. Without this it reads as permanently
+           // en route and the event can never auto-close.
+           || c.telemetryStale === true
+           || leavesSceneUnassisted(CD_PROFILE[c.kind]));
+  }
+
+  // Something is still pursuing this track: a neutralisation awaited, the
+  // fighter or its missile on it, or a unit still chasing. A pursued case
+  // stays open whatever its own site's sensors see, as the all-coverage
+  // close and the unobserved-case sweeper already hold.
+  function _trackPursued(event) {
+    return !!event.awaitingNeutralization
+      || (_f35.airborne && _f35.targetEventId === event.id)
+      || (_friendlyMissile.active && _friendlyMissile.targetEventId === event.id)
+      || !_noUnitChasing(event);
+  }
+
+  // The temporary-loss record a case's panel counts down from. One builder
+  // for the all-coverage close and a single drone's own-site loss, so the
+  // countdown and the close agree.
+  function _temporaryLossFor(event) {
+    const loss = _classifyDetectionLoss(event);
+    return {
+      firstAt: new Date().toISOString(),
+      classification: loss.classification,
+      graceMs: loss.graceMs,
+      reason: loss.reason,
+      distanceM: loss.distanceM ?? null,
+      lastSpeed: loss.lastSpeed ?? null,
+      lastHeading: loss.lastHeading ?? null,
+      graceSeconds: loss.graceSeconds ?? Math.round(loss.graceMs / 1000),
+    };
   }
 
   // A single multi-site drone, not a swarm (whose block runs the per-site
@@ -19686,13 +19768,17 @@ async function main() {
           // Freeze a snapshot of live telemetry each tick we're in
           // coverage — the detail panel shows THIS when the missile
           // subsequently drops out of range (no fabricated live coords).
-          mutateEvent(event.id, {
-            lastKnownPosition: {
-              lat: p.lat, lon: p.lon, alt: Math.round(p.alt),
-              speed: p.speed, heading: Math.round(p.heading),
-              siteId: bestSid, timestamp: new Date().toISOString(),
-            },
-          });
+          // A single drone's cases take theirs from their own site only,
+          // in the site flow below, so no case holds another site's.
+          if (!_singleDroneSiteFlow(event, state)) {
+            mutateEvent(event.id, {
+              lastKnownPosition: {
+                lat: p.lat, lon: p.lon, alt: Math.round(p.alt),
+                speed: p.speed, heading: Math.round(p.heading),
+                siteId: bestSid, timestamp: new Date().toISOString(),
+              },
+            });
+          }
           // First ever entry into any sensor coverage → this is THE
           // detection moment. Promote event from pre-detection to detected
           // so the receiver inbox + alert strip surface it.
@@ -19774,63 +19860,35 @@ async function main() {
             && !event.awaitingNeutralization
             && !f35Chasing
             && !missileChasing) {
-          // "No chase" means no unit still pursuing the AIR track.
-          // Ground units pinned to wreckage (holding-cordon, or any
-          // dispatch with an assigned wreckage) are guarding debris,
-          // not chasing: they must never hold a dead-air event open.
-          // Field-found: AMK stayed LIVE forever with zero detections
-          // because cordon cars never reach 'complete'.
-          // Consequence responders are never chasing either. They are
-          // treating casualties or fighting a fire at a fixed scene, so
-          // they must not hold a dead-air event open. Without this an
-          // event stayed LIVE with zero detections for the whole
-          // on-scene task: 5 minutes for an ambulance, 15 for a
-          // Beredskabsstyrelsen rescue team. Same failure the cordon
-          // clause above was added for.
-          //
-          // Read off the mirrored kind, because event.counterDispatches
-          // entries carry no profile.
-          const noChase = !Array.isArray(event.counterDispatches)
-            || event.counterDispatches.every(c =>
-                 c.state === 'complete'
-                 || c.state === 'holding-cordon'
-                 || c.state === 'rtb_home'
-                 || c.state === 'rtb_via_last_known'
-                 || !!c.assignedWreckageId
-                 || !!c.sceneWreckageId
-                 // A live unit whose tracker has gone quiet is frozen
-                 // by design. Without this it reads as permanently
-                 // en route and the event can never auto-close.
-                 || c.telemetryStale === true
-                 || leavesSceneUnassisted(CD_PROFILE[c.kind]));
+          // "No chase" means no unit still pursuing the AIR track. Who
+          // counts as chasing, and why, is at _noUnitChasing.
+          const noChase = _noUnitChasing(event);
           const linkedActive = Array.isArray(event.linkedEventIds)
             && event.linkedEventIds.some(lid => {
               const le = getEvent(lid);
               return le && le.status === 'active';
             });
-          // A single drone's crossed-site cases (_singleDroneSiteFlow) do
-          // not hold its first case open: it closes on the timing it always
-          // had, and takes them with it below.
-          if (inAnyCoverage === false && noChase && (!linkedActive || _singleDroneSiteFlow(event, state))) {
+          // A SINGLE DRONE'S CASES CLOSE ON THEIR OWN SITES' LOSS, in the
+          // site flow further down (solo_site_cases.js). Its track ends
+          // here once it is out of every sensor's range and none of its
+          // cases is still open, with no countdown of its own and nothing
+          // written to a case that has closed.
+          if (_singleDroneSiteFlow(event, state)) {
+            if (inAnyCoverage === false && noChase && !_soloCases(event).some(c => c.status === 'active')) {
+              state.closedAt = monoNow();
+              if (!_trackContinuesAfterClose(event)) markTrackClosed(p.eventId);
+              toast(`Sim auto-ended · ${event.droneType || 'track'} left all sensor coverage with no active pursuit.`, 'info');
+              updateContributingRings();
+              renderAlertStrip();
+            }
+          } else if (inAnyCoverage === false && noChase && !linkedActive) {
             // Classify the loss the first tick coverage drops. Result
             // stored on event.temporaryLoss so the detail panel can
             // render the countdown section, and the same graceMs is
             // reused every subsequent tick so the countdown is stable.
             if (!state._outOfAllCoverageSinceMs) {
               state._outOfAllCoverageSinceMs = monoNow();
-              const loss = _classifyDetectionLoss(event);
-              mutateEvent(event.id, {
-                temporaryLoss: {
-                  firstAt: new Date().toISOString(),
-                  classification: loss.classification,
-                  graceMs: loss.graceMs,
-                  reason: loss.reason,
-                  distanceM: loss.distanceM ?? null,
-                  lastSpeed: loss.lastSpeed ?? null,
-                  lastHeading: loss.lastHeading ?? null,
-                  graceSeconds: loss.graceSeconds ?? Math.round(loss.graceMs / 1000),
-                },
-              });
+              mutateEvent(event.id, { temporaryLoss: _temporaryLossFor(event) });
             }
             const activeGraceMs = event.temporaryLoss?.graceMs || _LOSS_GRACE_FLOOR_MS;
             if (monoNow() - state._outOfAllCoverageSinceMs >= activeGraceMs) {
@@ -19843,7 +19901,6 @@ async function main() {
               mutateEvent(event.id, { exit: exitPoint });
               if (!_trackContinuesAfterClose(event)) markTrackClosed(p.eventId);
               closeEvent(p.eventId, exitPoint, { autoOutcome: 'left coverage' });
-              if (_singleDroneSiteFlow(event, state)) _closeSoloSiteCases(event);
               toast(`Sim auto-ended · ${event.droneType || 'track'} left all sensor coverage with no active pursuit.`, 'info');
               updateContributingRings();
               renderAlertStrip();
@@ -19951,7 +20008,10 @@ async function main() {
         //    the number then follows the sensors at the capped rate.
         //  - peakConfidence is kept beside it, because the report's
         //    "peak confidence" was reading whatever the value was at close.
-        if (_fcOn && leadInCov && !state.closedAt) {
+        // Not on a single drone's first case once it has closed: the track
+        // flies on under its other sites' cases (solo_site_cases.js).
+        if (_fcOn && leadInCov && !state.closedAt
+            && (event.status === 'active' || !_singleDroneSiteFlow(event, state))) {
           if (state._fcBase == null) state._fcBase = _fcTpl.confidence ?? event.confidence ?? 0.85;
           const _raw = _fusedMemberConfidence({
             id: event.id,
@@ -20363,7 +20423,10 @@ async function main() {
             speed: p.speed, heading: Math.round(p.heading),
             rangeToPerim: rangeM, eta: null,
           },
-          duration: Math.round(p.tSec),
+          // A single drone's first case keeps the duration it closed with:
+          // the track flies on under its other sites' cases.
+          ...((event.status === 'active' || !_singleDroneSiteFlow(event, state))
+            ? { duration: Math.round(p.tSec) } : {}),
         });
 
         // ── Cross cueing: project trajectory forward, find impacted infra.
@@ -20376,15 +20439,30 @@ async function main() {
         // line JUMPS to the new direction, revealing that the missile's
         // real course diverges from the initial projection.
         const hasLiveContact = inAnyCoverage === null ? true : inAnyCoverage;
-        if (event.classification === 'hostile' && event.status === 'active' && p.speed > 0) {
-          if (hasLiveContact) {
-            mutateEvent(event.id, { projectionSnapshot: { lat: p.lat, lon: p.lon, heading: p.heading, speed: p.speed } });
+        // A single drone's projection lives on the case currently tracking
+        // it, the open case whose own site saw it last, and is snapshotted
+        // only while that site sees it (solo_site_cases.js). Every other
+        // case of it has its line taken off the map. Every other track
+        // keeps its projection on its own event, as before.
+        const _soloProj = _singleDroneSiteFlow(event, state);
+        const _projEv = _soloProj ? (currentCase(_soloCases(event), state._soloSiteSeenMs) || event) : event;
+        const _projLive = _soloProj
+          ? (_projEv.detected !== false && _soloSitesSeeing(state, p).has(_projEv.siteId))
+          : hasLiveContact;
+        if (_soloProj) {
+          for (const c of _soloCases(event)) {
+            if (c !== _projEv || c.status !== 'active') removeProjectedTrajectoryEntity(c.id);
           }
-          if (event.projectionSnapshot) {
-            mutateEvent(event.id, { projectedPath: projectImpacts(event.projectionSnapshot, event.siteId) });
-            updateProjectedTrajectoryEntity(event);
+        }
+        if (event.classification === 'hostile' && _projEv.status === 'active' && p.speed > 0) {
+          if (_projLive) {
+            mutateEvent(_projEv.id, { projectionSnapshot: { lat: p.lat, lon: p.lon, heading: p.heading, speed: p.speed } });
           }
-        } else {
+          if (_projEv.projectionSnapshot) {
+            mutateEvent(_projEv.id, { projectedPath: projectImpacts(_projEv.projectionSnapshot, _projEv.siteId) });
+            updateProjectedTrajectoryEntity(_projEv);
+          }
+        } else if (!_soloProj) {
           mutateEvent(event.id, { projectedPath: null });
           removeProjectedTrajectoryEntity(event.id);
         }
@@ -21319,37 +21397,79 @@ async function main() {
         _handlePerSiteLifecycle(event, state, currentGroupSites);
       } } catch (err) { console.error('[SWARM tick error]', err); }
 
-      // ONE DRONE, A CASE AT EVERY SITE IT CROSSES, AS A SWARM HAS (Lucas,
-      // 2026-11-03: "Just make the drone swarm flow match into the sole
-      // event flow").
+      // ONE DRONE, A CASE AT EVERY SITE WHOSE SENSORS SAW IT, AS A SWARM
+      // HAS (Lucas, 2026-11-03: "Just make the drone swarm flow match into
+      // the sole event flow"). Each case is one site's view of the drone,
+      // the first case included (solo_site_cases.js):
       //
-      // A swarm opens a linked case at each site whose coverage it enters.
-      // A single drone only noted the second site on its first case and
-      // sent an automatic message to every national tier, so a Shahed
-      // crossing Amager Koblingsstation never reached Energinet's ledger
-      // and its report had no linked event.
+      //  - every open case takes its last known position from its own site
+      //    only, so the airport's case never holds Amager's detections;
+      //  - the first case ends when its own site has lost the drone for
+      //    the loss grace its panel counts down, unless a unit is chasing
+      //    it. It used to stay open until the drone had left every site,
+      //    so a Geran-3 striking Amalienborg, where no sensor stands, was
+      //    recorded on it as an observed impact;
+      //  - every other site gets a linked case on entry, closed
+      //    SOLO_SITE_EXIT_GRACE_MS after the drone was last seen there, so
+      //    a drone flickering at a coverage edge keeps one case;
+      //  - a return to a site whose case has closed, the first site
+      //    included, opens a new related case. Never a reopened one.
       //
-      // The FIRST case keeps exactly the lifecycle it had: its own site is
-      // left out here, so detection, the close when the drone has left all
-      // coverage, and a warhead impact ending all behave as before. The
-      // first attempt ran the whole swarm lifecycle and closed the first
-      // case at the airport's edge, which cost Geran-3 and Shahed-238
-      // their impact ending and consequence cascade (verifier, 2026-11-03).
-      //
-      // A crossed site's case closes SOLO_SITE_EXIT_GRACE_MS after the
-      // drone was last seen there, not on the first missed tick: a drone
-      // flickering at a coverage edge would otherwise open a new case on
-      // every return. Sim clock, so a paused scene does not age it.
+      // Sim clock, so a paused scene does not age any of it.
       try {
         if (_singleDroneSiteFlow(event, state)) {
           const now = monoNow();
           if (!state._soloSiteSeenMs) state._soloSiteSeenMs = {};
           const seen = state._soloSiteSeenMs;
+          const seeing = _soloSitesSeeing(state, p);
+          for (const sid of seeing) seen[sid] = now;
           if (p?.lat != null) {
-            for (const sid of _aggregateGroupSites([{ lat: p.lat, lon: p.lon, alt: typeof p.alt === 'number' ? p.alt : 0 }])) seen[sid] = now;
+            for (const c of _soloCases(event)) {
+              if (c.status !== 'active' || c.detected === false || !seeing.has(c.siteId)) continue;
+              mutateEvent(c.id, {
+                lastKnownPosition: {
+                  lat: p.lat, lon: p.lon, alt: Math.round(p.alt),
+                  speed: p.speed, heading: Math.round(p.heading),
+                  siteId: c.siteId, timestamp: new Date().toISOString(),
+                },
+              });
+            }
           }
-          const crossed = new Set(Object.keys(seen).filter(sid => sid !== event.siteId && now - seen[sid] < SOLO_SITE_EXIT_GRACE_MS));
-          _handlePerSiteLifecycle(event, state, crossed);
+          if (event.status === 'active' && event.detected === true) {
+            const step = siteLossStep({
+              ownSees: seeing.has(event.siteId),
+              pursued: _trackPursued(event),
+              now,
+              lossSinceMs: state._ownLossSinceMs ?? null,
+              graceMs: event.temporaryLoss?.graceMs || _LOSS_GRACE_FLOOR_MS,
+            });
+            if (step === 'clear') {
+              state._ownLossSinceMs = null;
+              if (event.temporaryLoss) mutateEvent(event.id, { temporaryLoss: null });
+            } else if (step === 'start') {
+              state._ownLossSinceMs = now;
+              mutateEvent(event.id, { temporaryLoss: _temporaryLossFor(event) });
+            } else if (step === 'close') {
+              const lk = event.lastKnownPosition;
+              const exitPoint = lk
+                ? { lat: lk.lat, lon: lk.lon, alt: lk.alt, timestamp: new Date().toISOString(),
+                    heading: lk.heading, leftCoverageOf: event.siteId }
+                : (event.exit || null);
+              mutateEvent(event.id, { exit: exitPoint });
+              closeEvent(event.id, exitPoint, { autoOutcome: 'left coverage' });
+              addNote(event.id, leftCoverageNote(SITES[event.siteId]?.name || event.siteId), 'AUTO-CORRELATOR');
+              removeProjectedTrajectoryEntity(event.id);
+              // A sighting there from now on is a return, and opens a
+              // related case through the per-site lifecycle below.
+              delete seen[event.siteId];
+              updateContributingRings();
+              renderAlertStrip();
+              if (getSelectedEventId() === event.id) renderDetailPanel();
+            }
+          }
+          const sites = new Set(Object.keys(seen).filter(sid =>
+            (sid !== event.siteId || event.status !== 'active') && now - seen[sid] < SOLO_SITE_EXIT_GRACE_MS));
+          _handlePerSiteLifecycle(event, state, sites);
         }
       } catch (err) { console.error('[single-drone site flow]', err); }
 
@@ -21420,7 +21540,11 @@ async function main() {
         }
         return false;
       })();
-      if (p.completed && !state.closedAt && event.status === 'active' && !event.awaitingNeutralization && !_resolvingEngagement) {
+      // A single drone's track ends here even after its first case has
+      // closed: its other cases may still be open, and its last point
+      // still has to be accounted for (solo_site_cases.js).
+      const _soloEnd = _singleDroneSiteFlow(event, state);
+      if (p.completed && !state.closedAt && (event.status === 'active' || _soloEnd) && !event.awaitingNeutralization && !_resolvingEngagement) {
         state.closedAt = monoNow();
         markTrackClosed(p.eventId);
         // Terminal impact: attack-profile templates (Shahed, Geran-3)
@@ -21431,8 +21555,16 @@ async function main() {
         // track never reaches p.completed — interceptor kill freezes
         // its waypoints via awaitingNeutralization or downed state).
         const _tplDone = TEMPLATES[event.templateKey];
-        const _didImpact = !!_tplDone?.terminalImpact;
+        // WHO SAW IT. A single drone's end is recorded on the case whose
+        // own site's sensors cover the point it ended at, and on none when
+        // no sensor does: Amalienborg has none, so a Geran-3 striking it is
+        // not an impact the network observed, and nothing is drawn or sent
+        // for it (Lucas, 2026-11-03). Every other track keeps its own event.
+        const _impEv = _soloEnd ? caseSeeing(_soloCases(event), _soloSitesSeeing(state, p)) : event;
+        const _didImpact = !!_tplDone?.terminalImpact && !!_impEv;
         if (_didImpact && p.lat != null && p.lon != null) {
+          // Every write below lands on the case that saw it.
+          const event = _impEv;
           _playExplosionSequence(p.lon, p.lat, Math.max(25, p.alt || 30));
           toast(`IMPACT · ${event.droneType || 'weapon'} detonated at target.`, 'warn');
           // CODE RED ground response: the impact point enters the
@@ -21555,11 +21687,14 @@ async function main() {
           if (!_perEventMarkers.has(event.id)) _perEventMarkers.set(event.id, []);
           _perEventMarkers.get(event.id).push(_impactEnt);
         }
-        closeEvent(p.eventId, event.exit || null, { autoOutcome: _didImpact ? 'target impact' : 'left coverage' });
-        // A single drone's crossed-site cases first, each with what its
-        // own site saw: one the drone had already left records that it
-        // left, not that contact was lost there.
-        if (_singleDroneSiteFlow(event, state)) _closeSoloSiteCases(event, { endedAt: p, outcome: 'lost contact' });
+        if (_soloEnd) {
+          // Every case still open ends with what its own site saw, the
+          // first one included: the impact where a site saw it, else that
+          // the drone had left it.
+          _closeSoloSiteCases(event, { endedAt: p, outcome: _didImpact ? 'target impact' : 'lost contact', withFirst: true });
+        } else {
+          closeEvent(p.eventId, event.exit || null, { autoOutcome: _didImpact ? 'target impact' : 'left coverage' });
+        }
         // Also close any linked/secondary events (e.g. swarm's shadow
         // event at AMK) so they don't linger as active in the inbox.
         const linkedIds = event.linkedEventIds || [];

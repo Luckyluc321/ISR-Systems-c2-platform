@@ -50,22 +50,45 @@ Companion: docs/testing/historical-pattern-test-plan.md covers the hands-on test
 
 Drone dips in and out of coverage repeatedly. One event = one full lifecycle (entry → track → loss → re-entry → exit); re-acquisition inside the detection window continues the SAME event (`src/events.js:1-3`, `_fireReacquisition` in main.js). Coverage gaps hide the object on the map (sensors-observe-only rule) but never split the event. History gets exactly one record per flight. Test 5 in the test plan.
 
-**A single drone crossing ANOTHER site (2026-11-03).** The first case still
-holds the whole flight, exactly as above. In addition, each other site whose
-coverage the drone enters gets a linked case of its own, owned by that site's
-operator, as a swarm's crossed sites always did (`_singleDroneSiteFlow` in
-main.js). That case closes 30 s after the drone was last seen at that site
-(`SOLO_SITE_EXIT_GRACE_MS`), so a drone flickering at that site's edge keeps
-one case. If the track ends first, the case closes with it, with what that
-site's own sensors saw (`_closeSoloSiteCases`): a drone shot down inside the
-site's coverage closes it as neutralised, as a swarm's site case does; a site
-the drone had already left records that it left. The case carries
-`soloSiteCaseOf`, and the unobserved-case sweeper leaves it alone while the
-drone flies: its swarm rule read a single drone, which has no swarm members,
-as "every airframe down" and closed the case as neutralised 15 s after the
-drone left. The automatic message to every national tier on re-acquisition
-is gone for single drones; the "sites crossed" record and the evasion alert
-stay. Missiles are unchanged. Gated by `check:single-drone-flow`.
+**A single drone crossing several sites (2026-11-03).** A threat is detected
+while a sensor has it in range, so a single drone gets one case per site
+whose sensors saw it, as a swarm does (`_singleDroneSiteFlow` in main.js,
+the rules in `src/solo_site_cases.js`):
+
+- Each case holds only its own site's view. Its last known position comes
+  from its own site's sensors, never another site's.
+- The first case ends when its own site has lost the drone for the loss
+  grace its panel counts down (`_classifyDetectionLoss`), unless a unit is
+  still chasing it. Inside that grace, contact again continues the same
+  case, as above. It used to stay open until the drone had left every
+  site, so the airport's case carried Amager's detections.
+- Every other site gets a linked case on entry, owned by that site's
+  operator. It closes 30 s after the drone was last seen there
+  (`SOLO_SITE_EXIT_GRACE_MS`), so a drone flickering at a coverage edge
+  keeps one case.
+- A return to a site whose case has closed, the first site included,
+  opens a new related case. A closed case is never reopened.
+- The projected path lives on the case currently tracking the drone.
+- When the track ends, each case still open closes with what its own
+  site saw (`_closeSoloSiteCases`): shot down or struck inside its
+  coverage reads as neutralised or target impact, and a site the drone had
+  already left records that it left. An impact no sensor covers is not
+  recorded on any case: nothing is drawn and no consequence cascade goes
+  out. Amalienborg has no sensor, so a Geran-3 or Shahed-238 striking it
+  ends with its cases closed as left coverage.
+- The track itself ends once it is out of every range with none of its
+  cases open. Nothing is written to a case after it has closed.
+
+Cases a single drone's site flow opened carry `soloSiteCaseOf`. The
+unobserved-case sweeper leaves them alone while the drone flies: its swarm
+rule read a single drone, which has no swarm members, as "every airframe
+down" and closed such a case as neutralised 15 s after the drone left. The
+automatic message to every national tier on re-acquisition is gone for
+single drones; the "sites crossed" record and the evasion alert stay.
+Missiles are unchanged. Gated by `check:single-drone-flow`.
+
+Known gap, shared with swarms: a unit dispatched from a linked case finds no
+live target, because dispatches look the drone up by their own case's id.
 
 #### How long the grace lasts, and why it branches
 
