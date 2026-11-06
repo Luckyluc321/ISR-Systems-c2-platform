@@ -112,16 +112,13 @@ check('a linked site case copies no kinematics from the first site, and the live
   /kinematics: \{ lat: null, lon: null, alt: null, heading: null, speedMs: null \},\s*formationOffset: \{ \.\.\.mt\.formationOffset \},\s*inCoverage: false,/.test(main)
   && /function _syncMemberEverywhere\(event, memberId, k\) \{(?:\s*\/\/[^\n]*)*\s*if \(caseAccepts\(event, event\.siteId\) && _siteSees\(event\.siteId, k\.lat, k\.lon,[^\n]*\n\s*syncMemberTrack\(event\.id, memberId, k\);/.test(main)
   && (main.match(/_setMemberStatusEverywhere\(/g) || []).length >= 5);
-check('a kill lands on the case that sent the unit (the response layer), and a loss on the open cases that held the member',
-  /function _setMemberStatusEverywhere\(event, memberId, status, extra, where, ownerCaseId = null\) \{\s*const took = \[\];\s*if \(!event\) return took;\s*if \(ownerCaseId && setMemberStatus\(ownerCaseId, memberId, status, extra\)\) took\.push\(ownerCaseId\);/.test(main)
-  && /_setMemberStatusEverywhere\(getEventForEngine\(d\.eventId\), sw\.memberId, 'neutralised', \{ reason: 'interceptor kill' \}, _liveTargetPositionFor\(d\), d\.eventId\);/.test(main)
-  && /_setMemberStatusEverywhere\(event, sw\.memberId, 'neutralised', \{ reason: 'jamming forced landing' \}, pos, event\.id\);/.test(main)
+check('the first case takes every member verdict and its note, open or closed, as main; another open site case only where its own sensors saw or held the member',
+  /function _setMemberStatusEverywhere\(event, memberId, status, extra, where\) \{\s*const mirrored = \[\];\s*if \(!event\) return mirrored;\s*setMemberStatus\(event\.id, memberId, status, extra\);/.test(main)
+  && /if \(m && \(where \|\| m\.kinematics\?\.lat != null\) && setMemberStatus\(ev\.id, m\.memberId, status, extra\)\) mirrored\.push\(ev\.id\);/.test(main)
+  && /_setMemberStatusEverywhere\(getEventForEngine\(d\.eventId\), sw\.memberId, 'neutralised', \{ reason: 'interceptor kill' \}, _liveTargetPositionFor\(d\)\);/.test(main)
   && /_setMemberStatusEverywhere\(event, sw\.memberId, 'lost', \{\s*reason: 'no sensor or responder holds it',\s*\}, null\)/.test(main)
-  && /if \(m && \(where \|\| m\.kinematics\?\.lat != null\) && setMemberStatus\(ev\.id, m\.memberId, status, extra\)\) took\.push\(ev\.id\);/.test(main));
-check('a member note goes where its status went: never to a closed case, never for a breakaway the case\'s sensors did not see',
-  /for \(const cid of _took\) appendEventArray\(cid, 'notes', \{[\s\S]{0,300}?broke formation/.test(main)
-  && /for \(const cid of _took\) appendEventArray\(cid, 'notes', \{[\s\S]{0,300}?lost\. `/.test(main)
-  && !/appendEventArray\(event\.id, 'notes', \{\s*timestamp: new Date\(\)\.toISOString\(\),\s*author: 'AUTO-CORRELATOR',\s*text: `\$\{sw\.role \|\| sw\.memberId \|\| 'A (detached )?member'\} (broke formation|lost)/.test(main));
+  && /for \(const cid of \[event\.id, \.\.\._mirrored\]\) appendEventArray\(cid, 'notes', \{[\s\S]{0,300}?broke formation/.test(main)
+  && /for \(const cid of \[event\.id, \.\.\._mirrored\]\) appendEventArray\(cid, 'notes', \{[\s\S]{0,300}?lost\. `/.test(main));
 
 console.log('\n[one close per case, and the track still ends]');
 check('the track-level branch ends the track and closes only a single-case track (the missile)',
@@ -183,8 +180,13 @@ check('the impact is recorded only on an open first case', /const _didImpact = !
 check('a single-case track records the whole track on its one case',
   /const whole = !!event\?\.multiSiteTrack && event\.platform === 'missile';[\s\S]{0,200}fieldsFor\(ev, sid, whole\);[\s\S]{0,120}whole \? null : position, fields\);/.test(main));
 check('the evasion check reads the track', /const prevSnap = getTrack\(event\.id\)\?\.projectionSnapshot \|\| event\.projectionSnapshot;\s*const nowHeading = trackPosition\(event\.id\)\?\.heading \?\? event\.lastPosition\?\.heading;/.test(main));
-check('the projection line is drawn under the open site case whose sensors see the track',
-  /const _seeing = \[\.\.\._siteCasesOf\(event\)\.values\(\)\]\.find\(\(c\) => _siteSees\(c\.siteId, p\.lat, p\.lon, p\.alt\)\) \|\| null;/.test(main));
+check('the projection is main\'s: drawn under the first case while open, frozen in a gap, off when it closes; the panel and the advisory read the case\'s own path',
+  /if \(event\.classification === 'hostile' && event\.status === 'active' && p\.speed > 0\) \{[\s\S]{0,700}?mutateEvent\(event\.id, \{ projectedPath: _path \}\);\s*updateProjectedTrajectoryEntity\(event\);/.test(main)
+  && /if \(!\(_singleDroneSiteFlow\(event, state\) && event\.status !== 'active'\)\) mutateEvent\(event\.id, \{ projectedPath: null \}\);\s*removeProjectedTrajectoryEntity\(event\.id\);/.test(main)
+  && /function updateProjectedTrajectoryEntity\(event\) \{\s*const pp = event\.projectedPath;/.test(main)
+  && /const projected = \(e\.projectedPath && e\.projectedPath\.impacts && e\.projectedPath\.impacts\.length\)/.test(main)
+  && /if \(!ev\.projectedPath \|\| !ev\.projectedPath\.impacts\) return false;/.test(main)
+  && !/getTrack\([^)]*\)\?\.projectedPath/.test(main));
 check('a site case\'s exit is where the last live drone left its coverage', /const oor = \(ev\.perSiteCrossings \|\| \[\]\)\.filter\(\(c\) => c\.kind === 'oor' && c\.siteId === ev\.siteId\)\.pop\(\);/.test(main));
 check('the live track is kept past the teardown and dropped on cancel', (main.match(/removeTrack\(eventId\);/g) || []).length === 1);
 check('the sweeper\'s single-drone verdict and the chain\'s terminal sample come from the track\'s end',
@@ -195,9 +197,9 @@ console.log('\n[frozen at close, and the one other writer]');
 check('the archived report is a deep copy', /e\.postIncidentReport = structuredClone\(report\);/.test(events));
 check('the live sensor writes its single-site case only while it is open and its own',
   /if \(liveEvent\.status === 'active' && liveEvent\.siteId === siteId\) \{\s*mutateEvent\(liveEvent\.id, \{\s*confidence:/.test(live));
-check('the recording stays whole under the track id and each sample says which sites saw it',
-  /sites_seen: sensors\.map\(\(s\) => s\.site_id \?\? s\.siteId\)/.test(main)
-  && /'event_id', 'site_id', 'sites_seen', 'detection_state', 'sensors_detecting',/.test(main)
+check('the recording stays whole under the track id, with main\'s export columns',
+  !/sites_seen/.test(main)
+  && /'event_id', 'site_id', 'detection_state', 'sensors_detecting',/.test(main)
   && /_persistRecording\(p\.eventId\);/.test(main));
 
 

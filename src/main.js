@@ -4949,8 +4949,8 @@ async function main() {
     };
   }
 
-  function updateProjectedTrajectoryEntity(event, path = getTrack(_trackIdFor(event?.id))?.projectedPath ?? event?.projectedPath) {
-    const pp = path;
+  function updateProjectedTrajectoryEntity(event) {
+    const pp = event.projectedPath;
     if (!pp) { removeProjectedTrajectoryEntity(event.id); return; }
     if (!overlayState.projections) { removeProjectedTrajectoryEntity(event.id); return; }
     let entities = projectedTrajectoryEntities.get(event.id);
@@ -4972,15 +4972,13 @@ async function main() {
         });
       };
       // The case's own site scopes it: an operator never sees another
-      // owner's case projected (operator_map_scope.js). The path is the
-      // track's, read under the track id, resolved once and not per frame.
-      const _projTrackId = _trackIdFor(event.id);
+      // owner's case projected (operator_map_scope.js).
       const line = viewer.entities.add({
         properties: { siteId: event.siteId },
         show: _viewerSeesCase(event),
         polyline: {
           positions: new Cesium.CallbackProperty(() => {
-            const pp2 = getTrack(_projTrackId)?.projectedPath ?? event.projectedPath;
+            const pp2 = event.projectedPath;
             if (!pp2) return [];
             const endPt2 = pp2.impacts && pp2.impacts.length
               ? pp2.impacts[pp2.impacts.length - 1]
@@ -5921,14 +5919,14 @@ async function main() {
     // Previously the latch was _breakawayChildId, which only existed
     // because a child was created.
     sw._brokenAway = true;
-    // The note goes where the status went: a case whose sensors did not
-    // see the breakaway, or that has closed, gets neither.
-    const _took = sw.memberId
+    // The first case takes the status and the note, as main always has;
+    // an open site case whose own sensors saw the breakaway, both too.
+    const _mirrored = sw.memberId
       ? _setMemberStatusEverywhere(event, sw.memberId, 'broken-away', {
         reason: 'sustained formation deviation',
       }, pos)
       : [];
-    for (const cid of _took) appendEventArray(cid, 'notes', {
+    for (const cid of [event.id, ..._mirrored]) appendEventArray(cid, 'notes', {
       timestamp: new Date().toISOString(),
       author: 'AUTO-CORRELATOR',
       text: `${sw.role || sw.memberId || 'A member'} broke formation. Tracking as a detached member of this event.`,
@@ -11083,7 +11081,7 @@ async function main() {
         sw._neutralisedAt = new Date().toISOString();
         // Swarm Phase 1: source-of-truth status transition. The sw
         // flag above stays as the render-cache fast path.
-        if (sw.memberId) _setMemberStatusEverywhere(getEventForEngine(d.eventId), sw.memberId, 'neutralised', { reason: 'interceptor kill' }, _liveTargetPositionFor(d), d.eventId);
+        if (sw.memberId) _setMemberStatusEverywhere(getEventForEngine(d.eventId), sw.memberId, 'neutralised', { reason: 'interceptor kill' }, _liveTargetPositionFor(d));
         // No child event to close. A detached member's fate is the
         // member status set just above, on this event.
         // Clear any lingering jamming visuals from other counter-
@@ -14673,31 +14671,25 @@ async function main() {
       if (m) syncMemberTrack(ev.id, m.memberId, { ...k, inCoverage: seen });
     }
   }
-  // A member's status: on the live group, and on every open site case
-  // whose sensors see where it happened (a drone downed over Amager is
-  // Amager's observation). `where` is the member's position, or null for
-  // a loss, which no sensor saw: then the open cases whose own sensors
-  // held the member take it. `ownerCaseId` is the case the unit that
-  // made a kill was dispatched on: the kill is that case's own outcome
-  // (the response layer) and lands there whatever the case's state or
-  // its sensors, as before the split. Other cases stay gated. Returns
-  // the cases that took it, so a note about it goes where it went.
-  function _setMemberStatusEverywhere(event, memberId, status, extra, where, ownerCaseId = null) {
-    const took = [];
-    if (!event) return took;
-    if (ownerCaseId && setMemberStatus(ownerCaseId, memberId, status, extra)) took.push(ownerCaseId);
-    // A status is a verdict made where the member was: the first case
-    // takes it only while open and only if its own sensors saw the place.
-    if (caseAccepts(event, event.siteId) && (!where || _siteSees(event.siteId, where.lat, where.lon, typeof where.alt === 'number' ? where.alt : 0))) {
-      if (setMemberStatus(event.id, memberId, status, extra)) took.push(event.id);
-    }
+  // A member's status. The first case takes every verdict (kill, jam
+  // landing, breakaway, loss), open or closed, exactly as main always
+  // has: a status is the drone's story, not another site's observation
+  // (Lucas, 2026-11-06, "lost" stays on the case that was tracking it).
+  // Every OTHER open site case also takes it where its own sensors saw
+  // it (`where`), or, for a loss (`where` null), when its own sensors
+  // held the member. Returns those other cases, so the note goes there
+  // too.
+  function _setMemberStatusEverywhere(event, memberId, status, extra, where) {
+    const mirrored = [];
+    if (!event) return mirrored;
+    setMemberStatus(event.id, memberId, status, extra);
     for (const [sid, ev] of _siteCasesOf(event)) {
       if (ev.id === event.id) continue;
       if (where && !_siteSees(sid, where.lat, where.lon, typeof where.alt === 'number' ? where.alt : 0)) continue;
       const m = (ev.memberTracks || []).find((t) => t.sourceMemberId === memberId);
-      if (m && (where || m.kinematics?.lat != null) && setMemberStatus(ev.id, m.memberId, status, extra)) took.push(ev.id);
+      if (m && (where || m.kinematics?.lat != null) && setMemberStatus(ev.id, m.memberId, status, extra)) mirrored.push(ev.id);
     }
-    return took;
+    return mirrored;
   }
   // A crossing row (entry, exit, detected, out of range) is the
   // observation of the site it names: it goes to that site's open case,
@@ -15324,10 +15316,6 @@ async function main() {
       formation_role: role,
       event_id: event.id,
       site_id: event.siteId,
-      // The sites whose sensors saw this sample. A sample in an overlap
-      // is seen by two sites, so one site_id is wrong by construction;
-      // site_id stays the track's first site for every reader of it.
-      sites_seen: sensors.map((s) => s.site_id ?? s.siteId).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i),
       detection_state: detState,
       // PROVENANCE. Every sample says where it came from.
       //
@@ -15687,7 +15675,7 @@ async function main() {
       'acoustic_peak_db', 'acoustic_dominant_hz', 'acoustic_signature',
       'visual_match_model', 'visual_match_confidence',
       'drone_model', 'formation_role',
-      'event_id', 'site_id', 'sites_seen', 'detection_state', 'sensors_detecting',
+      'event_id', 'site_id', 'detection_state', 'sensors_detecting',
       // Provenance travels with the evidence. A CSV handed to an agency
       // that cannot say whether a row was observed or simulated is not
       // evidence, and this file leaves the platform.
@@ -15871,8 +15859,8 @@ async function main() {
   // sample for a given drone was pushed into whichever event's tick
   // loop actually owned it, and that has only ever been the primary.
   // It is the LIVE TRACK's recording, kept whole under the first case's
-  // id on purpose; each sample says which sites saw it (sites_seen),
-  // and a site's view is cut on read (docs/track-and-site-case-architecture.md).
+  // id on purpose, and a site's view is cut on read
+  // (docs/track-and-site-case-architecture.md).
   // Returns the ancestor EVENT OBJECT (not just its id) so callers can
   // also source ITS OWN terminal/exit coordinate correctly.
   function _resolveChainPrimaryEvent(event) {
@@ -20724,36 +20712,32 @@ async function main() {
         // site re-acquires with a new heading, the snapshot updates and the
         // line JUMPS to the new direction, revealing that the missile's
         // real course diverges from the initial projection.
-        // THE PROJECTION IS THE TRACK'S. It says where the track goes,
-        // which is not a site's observation. The track holds the snapshot
-        // and the path and the line is drawn under the track id; an open
-        // site case whose sensors see the track mirrors the snapshot it
-        // was taken from, so its panel and report can show the projected
-        // heading, and the receiver advisory reads the path from the
-        // track behind the case the receiver is on.
+        // WHAT A CUSTOMER SEES IS MAIN'S (Lucas, 2026-11-06): the first
+        // case carries the path while it is open, the line is drawn under
+        // it and freezes at the last snapshot in a gap, and comes off the
+        // map when that case closes. The track keeps the same snapshot
+        // for the evasion check; an open site case mirrors the snapshot
+        // only from its own sightings.
         const hasLiveContact = inAnyCoverage === null ? true : inAnyCoverage;
         const _trkP = ensureTrack(event.id, event.siteId);
-        if (event.classification === 'hostile' && !_trkP.ended && p.speed > 0) {
+        if (event.classification === 'hostile' && event.status === 'active' && p.speed > 0) {
           if (hasLiveContact) {
             const _snap = { lat: p.lat, lon: p.lon, heading: p.heading, speed: p.speed };
             setTrackProjection(event.id, _snap, undefined);
             _recordObservation(event, trackPosition(event.id), () => ({ projectionSnapshot: _snap }));
           }
           if (_trkP.projectionSnapshot) {
-            setTrackProjection(event.id, undefined, projectImpacts(_trkP.projectionSnapshot, event.siteId));
-            // Drawn under the OPEN site case whose sensors see the track
-            // (the first case while it is open, then the next site's), so
-            // an operator sees the line over its own site and never over
-            // another company's; nothing is drawn once no open case sees it.
-            const _seeing = [..._siteCasesOf(event).values()].find((c) => _siteSees(c.siteId, p.lat, p.lon, p.alt)) || null;
-            for (const id of projectedTrajectoryEntities.keys()) if (id !== _seeing?.id && _trackIdFor(id) === event.id) removeProjectedTrajectoryEntity(id);
-            if (_seeing) updateProjectedTrajectoryEntity(_seeing, _trkP.projectedPath);
+            const _path = projectImpacts(_trkP.projectionSnapshot, event.siteId);
+            setTrackProjection(event.id, undefined, _path);
+            mutateEvent(event.id, { projectedPath: _path });
+            updateProjectedTrajectoryEntity(event);
           }
         } else {
-          // The track has nothing to project. A closed case keeps the
-          // snapshot it recorded; its line comes off the map.
+          // As main: a single drone's closed first case keeps the path it
+          // was projecting when it closed. Its line still comes off the map.
           setTrackProjection(event.id, undefined, null);
-          for (const id of projectedTrajectoryEntities.keys()) if (_trackIdFor(id) === event.id) removeProjectedTrajectoryEntity(id);
+          if (!(_singleDroneSiteFlow(event, state) && event.status !== 'active')) mutateEvent(event.id, { projectedPath: null });
+          removeProjectedTrajectoryEntity(event.id);
         }
 
 
@@ -21262,10 +21246,8 @@ async function main() {
               sw._jamFallLanded = true;
               sw.neutralised = true;
               sw._neutralisedAt = new Date().toISOString();
-              // Swarm Phase 1: source-of-truth status transition. The
-              // jammer was dispatched on this case: only a dispatch on the
-              // first case reaches the live group (_initiateJamFall).
-              if (sw.memberId) _setMemberStatusEverywhere(event, sw.memberId, 'neutralised', { reason: 'jamming forced landing' }, pos, event.id);
+              // Swarm Phase 1: source-of-truth status transition.
+              if (sw.memberId) _setMemberStatusEverywhere(event, sw.memberId, 'neutralised', { reason: 'jamming forced landing' }, pos);
               // No child event to close. A detached member's fate is the
               // member status set just above, on this event.
               // Drop a small downed-drone marker at the landing spot so
@@ -21580,15 +21562,17 @@ async function main() {
               if (!sw._bwOorSince) sw._bwOorSince = nowMs;
               if ((nowMs - sw._bwOorSince) >= _LOSS_GRACE_FLOOR_MS) {
                 sw._memberLostAt = nowMs;
-                // No sensor sees a lost member, so there is no place to
-                // check: the open cases that held it take the verdict, and
-                // its note.
-                const _took = sw.memberId
+                // "Lost" stays on the case that was tracking it, open or
+                // closed, with its note, as main always has (Lucas,
+                // 2026-11-06). No sensor sees a lost member, so there is
+                // no place to check: an open site case whose own sensors
+                // held it takes both too.
+                const _mirrored = sw.memberId
                   ? _setMemberStatusEverywhere(event, sw.memberId, 'lost', {
                     reason: 'no sensor or responder holds it',
                   }, null)
                   : [];
-                for (const cid of _took) appendEventArray(cid, 'notes', {
+                for (const cid of [event.id, ..._mirrored]) appendEventArray(cid, 'notes', {
                   timestamp: new Date().toISOString(),
                   author: 'AUTO-CORRELATOR',
                   text: `${sw.role || sw.memberId || 'A detached member'} lost. `
@@ -28131,14 +28115,11 @@ async function main() {
         </div>
       </div>` : '';
 
-    // The track's projection, shown on an open case only: where the
-    // track goes is the track's, not a closed case's record.
-    const _ePath = (e.status === 'active' ? getTrack(_trackIdFor(e.id))?.projectedPath : null) || null;
-    const projected = (_ePath && _ePath.impacts && _ePath.impacts.length) ? `
+    const projected = (e.projectedPath && e.projectedPath.impacts && e.projectedPath.impacts.length) ? `
       <div class="dp-section">
-        <div class="dp-section-title">Projected Path · ${_ePath.impacts.length} downstream</div>
+        <div class="dp-section-title">Projected Path · ${e.projectedPath.impacts.length} downstream</div>
         <div class="pp-list">
-          ${_ePath.impacts.slice(0, 6).map((imp, i) => `
+          ${e.projectedPath.impacts.slice(0, 6).map((imp, i) => `
             <div class="pp-row">
               <span class="pp-idx">${String(i + 1).padStart(2, '0')}</span>
               <span class="pp-name">${imp.name}</span>
@@ -33705,12 +33686,10 @@ async function main() {
     const advisories = EVENTS.filter(ev => {
       if (ev.status !== 'active') return false;
       if (receivedEventIds.has(ev.id)) return false;
-      const _pp = getTrack(_trackIdFor(ev.id))?.projectedPath;
-      if (!_pp || !_pp.impacts) return false;
-      return _pp.impacts.some(imp => imp.kind === 'site' && receiverSites.has(imp.id));
+      if (!ev.projectedPath || !ev.projectedPath.impacts) return false;
+      return ev.projectedPath.impacts.some(imp => imp.kind === 'site' && receiverSites.has(imp.id));
     }).map(ev => {
-      const _pp = getTrack(_trackIdFor(ev.id))?.projectedPath;
-      const relevantImpact = _pp.impacts.find(imp => imp.kind === 'site' && receiverSites.has(imp.id));
+      const relevantImpact = ev.projectedPath.impacts.find(imp => imp.kind === 'site' && receiverSites.has(imp.id));
       const originSite = SITES[ev.siteId];
       return { ev, impact: relevantImpact, originName: originSite ? originSite.name : ev.siteId };
     });

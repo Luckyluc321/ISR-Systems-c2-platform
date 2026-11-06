@@ -87,12 +87,12 @@ There is no second path. `check:site-case-scope` holds it.
 | `subject.kinematics` written in place | the track's; a case's `subject` is a copy at close | the archived report must not change after close |
 | crossing and out-of-range rows for every site | each row goes to the case of the site it names | a row naming site B is B's observation |
 | member tracks copied at spawn with site A's kinematics | copied with `kinematics` nulled and `inCoverage: false`. While site B's case is open, the live track mirrors each member's kinematics, coverage and status to it through `sourceMemberId`, only when B's sensors see that member | the reverse leak, and a linked case that today never learns a member was downed |
-| recording samples stamped `site_id: primary.siteId` | the recording is the LIVE TRACK's and stays whole under the track id, as admin's and receivers' whole-encounter replay, the debrief and the linked slices all depend on. Each sample gains `sites_seen: [...]` (a sample in the overlap is seen by two sites, so one `site_id` is wrong by construction). Operators are scoped on read, as today (`scopedTrajectoryFor`, `_scopeRecordingForActiveRole`); the operator's meta and CSV `site_id` column read `sites_seen`. The chain's terminal sample comes from the track's end position | nothing downstream breaks, and the overlap is recorded honestly |
+| recording samples stamped `site_id: primary.siteId` | the recording is the LIVE TRACK's and stays whole under the track id, as admin's and receivers' whole-encounter replay, the debrief and the linked slices all depend on. Operators are scoped on read, as today (`scopedTrajectoryFor`, `_scopeRecordingForActiveRole`). The export keeps main's columns (round 4 removed a `sites_seen` column added here). The chain's terminal sample comes from the track's end position | nothing downstream breaks, and the overlap is recorded honestly |
 | `lastPosition.rangeToPerim` measured against the track's template site | measured against the case's own site | a linked case's range was to the wrong fence |
 | `_reacquiredSites` (sites crossed), `_prevCoverageSite`, `_prevInCoverage`, `_siteAgg`, `_droneCovState`, `_droneInsideState`, `_droneTransitionLog` | on the live track; a case's "sites crossed" is derived from its links | engine bookkeeping that named other sites on the case |
 | `_fireReacquisition` escalating the first case to national tiers | the escalation is unchanged; listed under routing (Lucas, 2026-11-05: operator-designed routing, not yet). Only its `_reacquiredSites` write moves, see above | the set is data, the escalation is routing |
-| `projectedPath` and `projectionSnapshot` | on the live track; drawn under the track id; an open site case mirrors the snapshot only from its own sightings. The receiver advisory reads the track through the case the receiver is on | a projection is a statement about where the track goes, not a site's observation |
-| member status written after close on the first case (jam landing, broken away, lost) with their notes | a kill (interceptor, jam landing) on the case the unit was dispatched on, whatever its state, as the response layer below; and on every other OPEN site case whose sensors saw it go down, through `sourceMemberId`. A breakaway on the open cases whose sensors saw it. A loss, which no sensor sees, on the open cases whose own sensors held the member. The note goes where the status went | a member downed over site B after site A's case closed is B's observation; the kill is the unit's own case's outcome |
+| `projectedPath` and `projectionSnapshot` | what a customer sees is main's (round 4): the first case carries `projectedPath` while open, the line is drawn under it, freezes at the last snapshot in a gap and comes off the map when it closes (a single drone's closed first case keeps its path in the panel); the panel and the receiver advisory read the case's own `projectedPath`. The track keeps the same snapshot for the evasion check; an open site case mirrors the snapshot only from its own sightings | the projection is product behaviour (Lucas, 2026-11-06) |
+| member status written after close on the first case (jam landing, broken away, lost) with their notes | unchanged on the first case: every member verdict (kill, jam landing, breakaway, loss) and its note land there, open or closed, exactly as main (round 4). Added: every other OPEN site case also takes a verdict its own sensors saw (a loss: a member its sensors held), with the note, through `sourceMemberId` | a status is the drone's story, not another site's observation (Lucas, 2026-11-06); site B's case still learns what B's sensors saw |
 | the archived report built at close with live references | built from a deep copy (`structuredClone`; the report holds no Maps). `linkedAfterClose` is still appended to the copy, as today | frozen at close. Known limit, as today: a kill seconds after close is not in the archive, which is built once |
 
 **`track.position`** carries `lat, lon, alt, speed, heading, timestamp,
@@ -119,12 +119,14 @@ RTB past four live drones" failure its own comment records for
 breakaways. A unit follows the track through `_trackPositionFor`, and
 its case stays the one it was dispatched on.
 
-**Response-layer writes after close are allowed, and are the only
-ones.** A dispatch's outcome, kill, wreckage, miss note, last spotted
-location, dispatch mirror, cordon escalation and the late-kill
-supersede are written to the dispatch's own case whenever they happen,
-as today. They are the response's record, not a sensor observation,
-and Lucas's rule is about sensors. `check:site-case-scope` names these
+**Response-layer writes after close are allowed, and so are the first
+case's member verdicts.** A dispatch's outcome, kill, wreckage, miss
+note, last spotted location, dispatch mirror, cordon escalation and the
+late-kill supersede are written to the dispatch's own case whenever
+they happen, as today. They are the response's record, not a sensor
+observation, and Lucas's rule is about sensors. A member's verdict on
+the first case (kill, breakaway, loss) and its note also land open or
+closed, exactly as main (round 4). `check:site-case-scope` names these
 writers as the exemption; nothing else may write a closed case.
 
 **Link metadata at spawn** (the domain union, the archived report's
@@ -221,7 +223,8 @@ tracks are written only while open and seen; a site case's exit is its
 own OUT OF RANGE row, where the last live drone left its coverage,
 with the lead's last sighting as the fallback; the evasion check and the
 projection read the track, and the line is drawn under the open site
-case whose sensors see it; a return's first DETECTED row lands on the
+case whose sensors see it (the drawing reverted to main in round 4); a
+return's first DETECTED row lands on the
 case the return opened; the live track is kept past the teardown so the
 chain debrief, the sweeper and the correlator keep its last sighting;
 an open case's duration is sim seconds since its own start.
@@ -256,10 +259,12 @@ did not list:
   whatever its state. Proven live: Rigspolitiet acknowledges and
   dispatches from its own screen, four drones go down over Amager, and
   the airport case reads four "neutralised" on the fix as on main.
-- **A loss goes to the open cases that held the member.** Round 2
+- **A loss goes to the open cases that held the member** (reverted in
+  round 4). Round 2
   checked the lost member's position against the site's sensors, which
   by definition do not see it, so "lost" was never recorded anywhere.
-- **A member note goes where its status went.** The breakaway and loss
+- **A member note goes where its status went** (reverted in round 4).
+  The breakaway and loss
   notes went to the first case always, also after it closed, so a closed
   airport case gained "lost" in its notes while its roster said
   "broken-away". Main wrote both after close; under this rule neither
@@ -267,7 +272,7 @@ did not list:
 - **The missile's single case names the site that saw it**
   (`bestSid`), as main did. Round 2 named its origin site always.
 - A linked case's projection line reads the track under the track id,
-  resolved once and not per frame; the return's DETECTED row has the
+  resolved once and not per frame (reverted in round 4); the return's DETECTED row has the
   detected colour; the teardown comment no longer claims a reset that
   does not exist.
 
@@ -287,6 +292,29 @@ Listed, not done:
 - A linked case lists every member of the group from its spawn. A
   member its sensors never saw reads "tracked" with no position, as on
   main.
+
+## Round 4, member verdicts back to main
+
+Lucas, 2026-11-06: drone statuses are product behaviour, not the bug.
+The bug was another site's observations landing on the airport case
+after it closed. Rounds 2 and 3 applied the same rule to member
+verdicts, so a drone that escaped the interceptors ended as "broke
+formation" on the airport case, where main says "lost". Reverted: the
+first case takes every member verdict (kill, jam landing, breakaway,
+loss) and its note, open or closed, exactly as main does. One addition
+stays: another open site case whose own sensors saw a verdict (for a
+loss, whose sensors held the member) takes it too, with the note, so
+Amager's roster no longer reads "tracked" for drones shot down in
+front of its own sensors.
+
+Two more product changes from round 2 are reverted the same way. The
+projection line: main draws it under the first case while that case is
+open and freezes it at the last snapshot in a sensor gap; round 2 hid it
+in a gap and carried it on under Amager's case. Main's behaviour is
+back, and the panel and the receiver advisory read the case's own path
+again. The recording export: round 1 added a `sites_seen` column after
+`site_id`, which moved every later column; it is gone, and the export
+has main's columns.
 
 ## Stale text corrected in the same change
 
