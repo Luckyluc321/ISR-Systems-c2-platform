@@ -45,7 +45,7 @@ export const SITE_CONTEXT = {
       // 22L 55.625446/12.667644.
       { id: 'runway_04R_22L', name: 'Runway 04R/22L (parallel)', center: { lat: 55.614265, lon: 12.650338 }, criticality: 'critical', verified: 'high',
         thresholds: [{ id: '04R', lat: 55.603084, lon: 12.633033 }, { id: '22L', lat: 55.625446, lon: 12.667644 }],
-        reason: 'Parallel arrival axis. Simultaneous ops with 04L; obstruction cascades to full airfield closure.' },
+        reason: 'Parallel arrival axis. Simultaneous operations with 04L; obstruction cascades to full airfield closure.' },
       // OSM way 361451323, ref 12/30, length 2800 m. Still OPERATIONAL, used
       // when crosswind on the parallels exceeds roughly 15-20 kt. Paved
       // surface extends ~340 m past the 12 threshold and ~250 m past 30 as
@@ -137,7 +137,7 @@ export const SITE_CONTEXT = {
       { id: 'ils_22R',         name: 'ILS glidepath site 22R (access road)',               location: { lat: 55.609419, lon: 12.633499 }, asset_type: 'ils_ground_installation', criticality: 'high', verified: 'approximate',
         reason: 'Reciprocal approach guidance. Same sensitivity as 04L.' },
       { id: 'atis_broadcast',  name: 'ATIS broadcast antenna',           location: { lat: 55.61240, lon: 12.65810 }, asset_type: 'nav_broadcast', criticality: 'medium', verified: 'unverified',
-        reason: 'Continuous weather / operations broadcast. Loss forces manual radio queries.' },
+        reason: 'Continuous weather / operations broadcast. Loss forces manual radiofrequency queries.' },
       // Maintenance + hangars (3)
       { id: 'sas_hangar_141',  name: 'Hangar 141 (maintenance)',         location: { lat: 55.61289, lon: 12.65980 }, asset_type: 'maintenance_facility', criticality: 'medium', verified: 'unverified',
         reason: 'Deep maintenance of Nordic fleet. Fire risk and jet fuel storage.' },
@@ -169,7 +169,7 @@ export const SITE_CONTEXT = {
       // Renamed and moved 2026-09-22, was 1231 m out.
       // OSM way 31578010, amenity=fire_station, name=Brandstation Vest.
       { id: 'fire_station_s',  name: 'Brandstation Vest (west)',       location: { lat: 55.607135, lon: 12.622049 }, asset_type: 'emergency_response', criticality: 'high', verified: 'high',
-        reason: 'Southern CFR. Covers 04R/22L runway ops.' },
+        reason: 'Southern CFR. Covers 04R/22L runway operations.' },
       // Border + gov — Vilhelm Lauritzen Terminal (W1 stand) — OSM relation
       // 2956891, Wikidata Q121069544. VIP / state visits / royals.
       // NB: Wikipedia's coordinate for this building (12.6543) is INCORRECT;
@@ -306,7 +306,7 @@ export const SITE_CONTEXT = {
         { name: 'Runway 30 approach (from SE)', from_bearing: 120, typical_altitude_ft: 2000 },
       ],
       maintenance_windows: 'Runway sweep 02:00-04:00 local. ILS calibration first Tuesday of month.',
-      civilian_drone_activity: 'None permitted within 5 km CTR. Police, coastguard, and airport-authorised photographic ops occur E of perimeter with prior clearance.',
+      civilian_drone_activity: 'None permitted within 5 km CTR. Police, coastguard, and airport-authorised photographic operations occur E of perimeter with prior clearance.',
       routine_helicopter_activity: 'Politi helicopter overflight ~2x daily. Rigshospitalet medevac transits N perimeter.',
     },
 
@@ -334,7 +334,7 @@ export const SITE_CONTEXT = {
         'Any airborne track descending below 100m AGL over runway thresholds',
         'RF signature matching civilian consumer platform without airport clearance manifest',
         'Track proximity < 200m to any aircraft_of_interest with high-value or diplomatic manifest',
-        'Multiple simultaneous tracks over separate piers suggests coordinated recon',
+        'Multiple simultaneous tracks over separate piers suggests coordinated reconnaissance',
         'Track over Vilhelm Lauritzen Terminal (W1) during confirmed state visit → immediate Tier 4 escalation',
         'Ingress vector from N perimeter aligned with Amager Koblingsstation axis suggests cross-cued asset',
       ],
@@ -376,7 +376,7 @@ export const SITE_CONTEXT = {
     site_type: 'hv_switching_station',
     schema_version: '1.0',
     generated_at: '2026-08-05T00:00:00Z',
-    generated_by: 'Agent A (stub, replaced by Mistral post-demo)',
+    generated_by: 'Agent A (stub, to be replaced by Mistral)',
 
     critical_areas: [
       // OSM way 316459619, ref AMK, voltage 132000;30000, location=indoor.
@@ -436,7 +436,7 @@ export const SITE_CONTEXT = {
       ],
       unusual_pattern_flags: [
         'Any airborne contact within perimeter regardless of altitude',
-        'Multiple simultaneous contacts (swarm) indicate coordinated recon or targeting',
+        'Multiple simultaneous contacts (swarm) indicate coordinated reconnaissance or targeting',
         'RF telemetry consistent with FPV camera platform = active surveillance',
       ],
     },
@@ -460,7 +460,7 @@ export const SITE_CONTEXT = {
     site_type: 'hv_substation_with_hvdc',
     schema_version: '1.0',
     generated_at: '2026-08-05T00:00:00Z',
-    generated_by: 'Agent A (stub, replaced by Mistral post-demo)',
+    generated_by: 'Agent A (stub, to be replaced by Mistral)',
 
     critical_areas: [
       // OSM way 95840891, ref KAS, voltage 400000;150000. Secondary is
@@ -534,7 +534,7 @@ export const SITE_CONTEXT = {
     site_type: 'hv_substation',
     schema_version: '1.0',
     generated_at: '2026-08-05T00:00:00Z',
-    generated_by: 'Agent A (stub, replaced by Mistral post-demo)',
+    generated_by: 'Agent A (stub, to be replaced by Mistral)',
 
     critical_areas: [
       // OSM way 26953215, name "Bjaeverskov HVDC Kontek", voltage 400000.
@@ -615,7 +615,7 @@ export const SITE_CONTEXT = {
     site_type: 'port_offshore_wind_hub',
     schema_version: '1.0',
     generated_at: '2026-08-05T00:00:00Z',
-    generated_by: 'Agent A (stub, replaced by Mistral post-demo)',
+    generated_by: 'Agent A (stub, to be replaced by Mistral)',
     // Anchor for reconciler bbox lookups (cooperative-traffic + future
     // spatial queries). Centroid of the operational port area.
     port_reference_point: { lat: 55.4680, lon: 8.4500 },
@@ -686,7 +686,7 @@ export const SITE_CONTEXT = {
     ],
 
     normal_patterns: {
-      operating_hours: '24/7 for commercial + offshore wind ops.',
+      operating_hours: '24/7 for commercial + offshore wind operations.',
       typical_ambient_activity: 'Continuous cargo + vessel movement. Wind O&M helicopter routes over harbour.',
       civilian_drone_activity: 'Port-authorised inspection drones over quays; recreational drones prohibited within 3 NM.',
     },
@@ -748,7 +748,7 @@ export const SITE_CONTEXT = {
     site_type: 'container_port',
     schema_version: '1.0',
     generated_at: '2026-10-24T00:00:00Z',
-    generated_by: 'Agent A (stub, replaced by Mistral post-demo)',
+    generated_by: 'Agent A (stub, to be replaced by Mistral)',
     port_reference_point: { lat: 56.1508, lon: 10.2284 },
 
     critical_areas: [
@@ -853,7 +853,7 @@ export const SITE_CONTEXT = {
         // The landing thresholds sit ~148 m INSIDE the physical pavement
         // at both ends. Anything reasoning about "near the runway end"
         // wants the pavement ends (9.132422 W / 9.181723 E), not these.
-        reason: 'Single runway. Any obstruction closes the airport entirely — no parallel to fall back on.' },
+        reason: 'Single runway. Any obstruction closes the airport entirely. No parallel to fall back on.' },
       { id: 'terminal_passenger',     name: 'Passenger terminal (T1 + T2)', center: { lat: 55.746014, lon: 9.147362 }, criticality: 'high', verified: 'high',
         // OSM way 96215030, aeroway=terminal. The previous coordinate
         // was 1017 m south-east of the actual building.
@@ -906,7 +906,7 @@ export const SITE_CONTEXT = {
         // confirmed on chba.dk. An address point is a plot access point
         // rather than a building centroid, so expect 10 to 40 m offset
         // from the building centre.
-        reason: 'Cargo Handling Billund Airport — largest DK air cargo operator. High-value goods throughput.' },
+        reason: 'Cargo Handling Billund Airport. Largest DK air cargo operator. High-value goods throughput.' },
       { id: 'cargo_bws',              name: 'Blue Water Shipping airside office', location: { lat: 55.735378, lon: 9.150589 }, asset_type: 'maintenance_facility', criticality: 'medium', verified: 'medium',
         // Stratusvej 12, the company's own current published address,
         // via the Danish address register. Third-party directories still
@@ -953,7 +953,7 @@ export const SITE_CONTEXT = {
     ],
 
     normal_patterns: {
-      operating_hours: 'Scheduled passenger ops broadly 06:00-23:00 local; cargo + Sun-Air business ops extend into night.',
+      operating_hours: 'Scheduled passenger operations broadly 06:00-23:00 local; cargo + Sun-Air business operations extend into night.',
       typical_ambient_activity: 'Continuous scheduled + charter passenger arrivals/departures. Cargo movements concentrated overnight. Occasional LEGO corporate charter activity.',
       civilian_drone_activity: 'None permitted inside CTR / aerodrome. Restricted airspace over BLL per Trafikstyrelsen.',
     },

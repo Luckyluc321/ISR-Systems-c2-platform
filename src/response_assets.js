@@ -75,7 +75,7 @@ export const ASSETS = [
   // Source: nordicdefencesector.com, Grokipedia (Guard Hussar Regiment).
   { id: 'army-slagelse-isr', name: 'Gardehusarregimentet · ISR-drone platoon (Slagelse)',
     kind: 'army-isr-drone', lat: 55.4033, lon: 11.3540,
-    response: 'Own recon drone dispatch for visual verify',
+    response: 'Own reconnaissance drone dispatch for visual verify',
     verified: 'public_reporting',
     source: 'Danish Army modernisation programme, GHR drone trials 2026' },
   { id: 'army-slagelse-cuas', name: 'Gardehusarregimentet · C-UAS team (Slagelse)',
@@ -91,7 +91,7 @@ export const ASSETS = [
     kind: 'army-ground', lat: 55.8722, lon: 12.3947,
     response: 'Ground reinforcement north Zealand',
     verified: 'confirmed',
-    source: 'Livgardens Kaserne, Høvelte — confirmed location' },
+    source: 'Livgardens Kaserne, Høvelte. Confirmed location' },
 
   // Efterretningsregimentet (Intel/EW Regiment). Varde Kaserne.
   // ISR + electronic warfare specialisation.
@@ -99,7 +99,7 @@ export const ASSETS = [
     kind: 'army-isr-drone', lat: 55.6215, lon: 8.5253,
     response: 'Tactical ISR + EW support',
     verified: 'confirmed',
-    source: 'Efterretningsregimentet at Varde Kaserne — confirmed' },
+    source: 'Efterretningsregimentet at Varde Kaserne. Confirmed' },
   { id: 'army-varde-cuas', name: 'Efterretningsregimentet · C-UAS RF team (Varde)',
     kind: 'army-c-uas', lat: 55.6215, lon: 8.5253,
     response: 'RF-based counter-UAS detect + disrupt',
@@ -112,7 +112,7 @@ export const ASSETS = [
     kind: 'army-c-uas', lat: 55.1272, lon: 14.8703,
     response: 'Island-based counter-UAS + air defense radar',
     verified: 'representative',
-    source: 'Almegård Kaserne — confirmed location; C-UAS attribution representative' },
+    source: 'Almegård Kaserne. Confirmed location; C-UAS attribution representative' },
 
   // Hærens Kampskole. Oksbøl. Training + doctrine + reserve counter-UAS
   // instructor cadre.
@@ -120,7 +120,7 @@ export const ASSETS = [
     kind: 'army-c-uas', lat: 55.6167, lon: 8.2833,
     response: 'Training + reserve C-UAS deployment',
     verified: 'representative',
-    source: 'HKS at Oksbøl — confirmed; C-UAS instructor role representative' },
+    source: 'HKS at Oksbøl. Confirmed; C-UAS instructor role representative' },
 
   // ══════════════════════════════════════════════════════════════
   // AIR FORCE — helicopter intercept, tactical air
@@ -132,7 +132,7 @@ export const ASSETS = [
     kind: 'helicopter-intercept', lat: 56.2975, lon: 9.1247,
     response: 'EH-101 / Fennec airborne intercept for slow movers',
     verified: 'confirmed',
-    source: 'Helicopter Wing Karup — confirmed base + fleet' },
+    source: 'Helicopter Wing Karup. Confirmed base + fleet' },
 
   // ══════════════════════════════════════════════════════════════
   // SOF — Special Operations, tactical response
@@ -144,7 +144,7 @@ export const ASSETS = [
     kind: 'sof-tactical', lat: 57.0928, lon: 9.9200,
     response: 'SOF tactical response, loitering-munition interdiction',
     verified: 'public_reporting',
-    source: 'Jægerkorpset at Aalborg — public reporting, exact deployment classified' },
+    source: 'Jægerkorpset at Aalborg. Public reporting, exact deployment classified' },
 
   // ══════════════════════════════════════════════════════════════
   // POLICE — C-UAS teams (Rigspolitiet)
@@ -162,7 +162,7 @@ export const ASSETS = [
     kind: 'counter-drone-swarm', lat: 55.6215, lon: 8.5253,
     response: 'Airborne counter-drone kinetic package',
     verified: 'representative',
-    source: 'Danish MoD C-UAS procurement 2024-2026, unit assignment representative for demo' },
+    source: 'Danish MoD C-UAS procurement 2024-2026, representative unit assignment' },
 
   // Forward-deployed counter-drone capability, inner Copenhagen.
   //
@@ -408,7 +408,7 @@ export function tacticalKindsForSubject(subject) {
       // added as a kinetic option — Ukrainian forces routinely engage
       // Shahed with interceptor drones so this is real-world doctrine,
       // not a swarm-only asset.
-      return { kinds: ['police-c-uas', 'counter-drone-swarm', 'army-c-uas', 'helicopter-intercept', 'sof-tactical'], rationale: 'Loitering munition. Police counter drone patrol as first ground layer, counter drone interceptor pack for airborne kinetic engagement, army counter drone jammer for radio frequency disruption, tactical air intercept, special operations interdiction. F-35 held in reserve if terminal-phase sprint detected.' };
+      return { kinds: ['police-c-uas', 'counter-drone-swarm', 'army-c-uas', 'helicopter-intercept', 'sof-tactical'], rationale: 'Loitering munition. Police counter drone patrol as first ground layer, counter drone interceptor pack for airborne kinetic engagement, army counter drone jammer for radiofrequency disruption, tactical air intercept, special operations interdiction. F-35 held in reserve if terminal-phase sprint detected.' };
     }
     // Cruise / ballistic / hypersonic — peer-level airborne intercept
     return { kinds: ['air-force-qra'], rationale: 'Kinetic weapon. F-35 QRA is the only asset with the closure rate. NASAMS coordination if in-range.' };
@@ -542,7 +542,7 @@ export const RESPONSE_OPTION_DETAILS = {
   'army-isr-drone': {
     displayName: 'Own ISR Drone Visual Verify',
     includes: [
-      'Own recon quadcopter launched from unit',
+      'Own reconnaissance quadcopter launched from unit',
       'Flies to threat area, orbits for visual confirmation',
       'Live video feed to command',
       'Handoff to kinetic asset once verified',

@@ -45,8 +45,8 @@ for (const id of ['sb-sensors', 'sb-site-scope', 'sb-model', 'sb-latency', 'sb-b
 }
 
 console.log('\nAbsence renders as absence, never as a plausible number');
-check('unmeasured latency is an em dash',
-  latencyLabel(null) === '—' && latencyLabel(undefined) === '—' && latencyLabel(-1) === '—',
+check('unmeasured latency is a plain hyphen, never an em dash',
+  latencyLabel(null) === '-' && latencyLabel(undefined) === '-' && latencyLabel(-1) === '-',
   `got ${latencyLabel(null)}. A number nothing measured is the single most `
   + 'damaging thing this bar can show, because it cannot be told apart from one '
   + 'that was measured.');
@@ -62,7 +62,7 @@ check('a mock feed is not reported as live',
 console.log('\nThe cells say what is actually true');
 check('the session is the person and org, never a username',
   sessionLabel({ person: 'M. Sørensen', org: 'CPH Airports A/S' }) === 'M. Sørensen · CPH Airports A/S'
-  && sessionLabel(null) === '—',
+  && sessionLabel(null) === '-',
   sessionLabel({ person: 'M. Sørensen', org: 'CPH Airports A/S' }));
 check('an all-mock fleet is reported as mock',
   modelLabel(['cph'], { cph: { source: 'mock' } }) === 'mock',

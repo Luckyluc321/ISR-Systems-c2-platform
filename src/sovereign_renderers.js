@@ -37,7 +37,7 @@ export class AisShipRenderer {
     if (!viewer || !feedProvider) return;
     if (this._viewer) this.stop();
     this._Cesium = this._Cesium || CesiumModule;
-    if (!this._Cesium) { console.warn('[AisShipRenderer] Cesium not loaded — start aborted.'); return; }
+    if (!this._Cesium) { console.warn('[AisShipRenderer] Cesium not loaded. Start aborted.'); return; }
     this._viewer = viewer;
     this._dataSource = new this._Cesium.CustomDataSource('sovereign-ais-ships');
     viewer.dataSources.add(this._dataSource);
@@ -159,13 +159,13 @@ export class AirspaceRenderer {
   render(viewer, airspacesPack) {
     if (this._viewer) this.clear();
     this._Cesium = this._Cesium || CesiumModule;
-    if (!this._Cesium) { console.warn('[AirspaceRenderer] Cesium not loaded — render aborted.'); return 0; }
+    if (!this._Cesium) { console.warn('[AirspaceRenderer] Cesium not loaded. Render aborted.'); return 0; }
     this._viewer = viewer;
     const C = this._Cesium;
     this._dataSource = new C.CustomDataSource('sovereign-airspaces');
     viewer.dataSources.add(this._dataSource);
     const items = airspacesPack?.data?.items || airspacesPack?.data || [];
-    if (!items.length) console.warn('[AirspaceRenderer] no items in pack — provider envelope may have changed');
+    if (!items.length) console.warn('[AirspaceRenderer] no items in pack. Provider envelope may have changed');
     for (const a of items) this._addAirspace(a);
     return items.length;
   }
@@ -281,7 +281,7 @@ export class TrafficEventRenderer {
   render(viewer, trafficPack) {
     if (this._viewer) this.clear();
     this._Cesium = this._Cesium || CesiumModule;
-    if (!this._Cesium) { console.warn('[TrafficEventRenderer] Cesium not loaded — render aborted.'); return { situations: 0, plotted: 0 }; }
+    if (!this._Cesium) { console.warn('[TrafficEventRenderer] Cesium not loaded. Render aborted.'); return { situations: 0, plotted: 0 }; }
     this._viewer = viewer;
     const C = this._Cesium;
     this._dataSource = new C.CustomDataSource('sovereign-traffic');
@@ -289,7 +289,7 @@ export class TrafficEventRenderer {
     // Vejdirektoratet Dataudveksleren SHOULD return DATEX II XML; a few
     // endpoints occasionally serve JSON. Warn loudly if xml is missing.
     const xml = trafficPack?.data?.xml || '';
-    if (!xml) console.warn('[TrafficEventRenderer] no XML in trafficPack.data.xml — endpoint may have returned JSON. Check Content-Type:', trafficPack?.data?.contentType);
+    if (!xml) console.warn('[TrafficEventRenderer] no XML in trafficPack.data.xml. Endpoint may have returned JSON. Check Content-Type:', trafficPack?.data?.contentType);
     const situations = parseDatexIISituations(xml);
     let plotted = 0;
     for (const ev of situations) {
@@ -344,7 +344,7 @@ export class TrafficEventRenderer {
   // entities with the same id are replaced (dedup on situation id).
   upsertFromXml(viewer, situationXml) {
     const ds = this._ensureDataSource(viewer);
-    if (!ds) { console.warn('[TrafficEventRenderer] Cesium not loaded — upsert aborted.'); return { situations: 0, plotted: 0 }; }
+    if (!ds) { console.warn('[TrafficEventRenderer] Cesium not loaded. Upsert aborted.'); return { situations: 0, plotted: 0 }; }
     const C = this._Cesium;
     const situations = parseDatexIISituations(situationXml || '');
     let plotted = 0;

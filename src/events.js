@@ -107,7 +107,7 @@ export const EVENTS = [
   },
   {
     id: 'DET-20260724-0329',
-    siteId: 'esbjerg',
+    siteId: 'aarhus_harbour',
     classification: 'resolved',
     threat: null,
     droneType: 'False positive, bird flock',
@@ -122,7 +122,7 @@ export const EVENTS = [
     exit: null,
     lastPosition: null,
     contributingSensors: [
-      { id: 'N02', confidence: 0.52 },
+      { id: 'AAR-N02', confidence: 0.52 },
     ],
     evidence: { modality: 'Acoustic only', note: 'Single sensor detection, no RF signature, classifier flagged as biological (birds)' },
   },
@@ -153,7 +153,7 @@ export const EVENTS = [
   // ── YESTERDAY ──
   {
     id: 'DET-20260723-0417',
-    siteId: 'esbjerg',
+    siteId: 'aarhus_harbour',
     classification: 'hostile',
     threat: 'high',
     droneType: 'DJI Mavic 3 Pro',
@@ -164,15 +164,15 @@ export const EVENTS = [
     startTime: '2026-07-23T22:14:07Z',
     endTime: '2026-07-23T22:15:37Z',
     duration: 90,
-    entry: { lat: 55.4720, lon: 8.4256, timestamp: '2026-07-23T22:14:07Z', heading: 200, sensorIds: ['N01', 'N02'] },
-    exit:  { lat: 55.4632, lon: 8.4489, timestamp: '2026-07-23T22:15:37Z', heading: 20 },
+    entry: { lat: 56.1560, lon: 10.2400, timestamp: '2026-07-23T22:14:07Z', heading: 200, sensorIds: ['AAR-N01', 'AAR-N02'] },
+    exit:  { lat: 56.1500, lon: 10.2520, timestamp: '2026-07-23T22:15:37Z', heading: 20 },
     lastPosition: null,
     contributingSensors: [
-      { id: 'N01', confidence: 0.88 },
-      { id: 'N02', confidence: 0.91 },
-      { id: 'N03', confidence: 0.85 },
+      { id: 'AAR-N01', confidence: 0.88 },
+      { id: 'AAR-N02', confidence: 0.91 },
+      { id: 'AAR-N03', confidence: 0.85 },
     ],
-    evidence: { rfCarrier: '2.412 GHz', rfBandwidth: '20 MHz OFDM', rfMatch: 'OcuSync 3 94%', modality: 'RF + acoustic + visual', evidenceSize: '412.8 MB', note: 'Confirmed hostile. Evidence handed to Port Authority and Politi Sydvestjylland.' },
+    evidence: { rfCarrier: '2.412 GHz', rfBandwidth: '20 MHz OFDM', rfMatch: 'OcuSync 3 94%', modality: 'RF + acoustic + visual', evidenceSize: '412.8 MB', note: 'Confirmed hostile. Evidence handed to Port Authority and Østjyllands Politi.' },
   },
   {
     id: 'DET-20260930-0402',
@@ -723,7 +723,7 @@ export function setEscalationOverdue(eventId, escalationId) {
   e.notes.push({
     timestamp: rec.overdueAt,
     author: 'SLA sweep',
-    text: `Escalation ${rec.id} to ${rec.destinationId} passed its SLA window without acknowledgement. No auto-cascade fired — operator judgement required.`,
+    text: `Escalation ${rec.id} to ${rec.destinationId} passed its SLA window without acknowledgement. No auto-cascade fired. Operator judgement required.`,
     type: 'sla-overdue',
   });
   _notify(eventId);
@@ -896,8 +896,8 @@ const _seedNote = (id, ts, author, text) => {
   const e = EVENTS.find(x => x.id === id);
   if (e) e.notes.push({ timestamp: ts, author, text, type: 'note' });
 };
-_seedNote('DET-20260723-0417', '2026-07-23T22:15:52Z', 'L. Flindt', 'Reviewed camera feed at 22:15:40Z. Positive visual on DJI Mavic 3 Pro overhead Sønderhavn quay. Escalating to Politi.');
-_seedNote('DET-20260724-0311', '2026-07-24T09:26:15Z', 'L. Flindt', 'Same loiter pattern as 2026-07-19 event (Autel). Suspected reconnaissance behavior. Filed with CPH security ops.');
+_seedNote('DET-20260723-0417', '2026-07-23T22:15:52Z', 'L. Flindt', 'Reviewed camera feed at 22:15:40Z. Positive visual on DJI Mavic 3 Pro over the container terminal quay. Escalating to Politi.');
+_seedNote('DET-20260724-0311', '2026-07-24T09:26:15Z', 'L. Flindt', 'Same loiter pattern as 2026-07-19 event (Autel). Suspected reconnaissance behavior. Filed with CPH security operations.');
 
 // Seed a demo escalation record on the historical hostile so the log section renders
 const _seedEscalation = (eventId, records) => {
@@ -905,7 +905,7 @@ const _seedEscalation = (eventId, records) => {
   if (e) e.escalations = records;
 };
 _seedEscalation('DET-20260723-0417', [
-  { id: 'ESC-20260723-0001', destinationId: 'esb-t1-sec-ops', initiatedBy: 'L. Flindt', initiatedAt: '2026-07-23T22:14:50Z',
+  { id: 'ESC-20260723-0001', destinationId: 'aar-t1-sec-ops', initiatedBy: 'L. Flindt', initiatedAt: '2026-07-23T22:14:50Z',
     payload: 'summary', message: 'Confirmed hostile, requesting internal response.',
     status: 'acknowledged',
     statusHistory: [
@@ -914,9 +914,9 @@ _seedEscalation('DET-20260723-0417', [
       { timestamp: '2026-07-23T22:15:04Z', status: 'read' },
       { timestamp: '2026-07-23T22:15:21Z', status: 'acknowledged' },
     ],
-    response: { receivedAt: '2026-07-23T22:15:21Z', respondedBy: 'M. Sørensen', text: 'On it, dispatching security patrol to Sønderhavn.' },
+    response: { receivedAt: '2026-07-23T22:15:21Z', respondedBy: 'M. Sørensen', text: 'On it, dispatching security patrol to the container terminal.' },
   },
-  { id: 'ESC-20260723-0002', destinationId: 'esb-t2-politi', initiatedBy: 'L. Flindt', initiatedAt: '2026-07-23T22:16:12Z',
+  { id: 'ESC-20260723-0002', destinationId: 'aar-t2-politi', initiatedBy: 'L. Flindt', initiatedAt: '2026-07-23T22:16:12Z',
     payload: 'full', message: 'Hostile drone incursion confirmed with visual. Handing full evidence pack.',
     status: 'acknowledged',
     statusHistory: [
@@ -925,7 +925,7 @@ _seedEscalation('DET-20260723-0417', [
       { timestamp: '2026-07-23T22:19:03Z', status: 'read' },
       { timestamp: '2026-07-23T22:24:47Z', status: 'acknowledged' },
     ],
-    response: { receivedAt: '2026-07-23T22:24:47Z', respondedBy: 'Politi Vagtcentral', text: 'Received. Assigning case 2026-EBJ-1147. Officers en route to port for statement.' },
+    response: { receivedAt: '2026-07-23T22:24:47Z', respondedBy: 'Politi Vagtcentral', text: 'Received. Assigning case 2026-AAR-1147. Officers en route to port for statement.' },
   },
 ]);
 

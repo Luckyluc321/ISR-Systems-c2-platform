@@ -46,7 +46,7 @@ export const CONFIDENCE = {
 export const CONFIDENCE_LABEL = {
   confirmed: 'Confirmed',
   public_reporting: 'Reported',
-  representative: 'Representative — unverified',
+  representative: 'Representative. Unverified',
 };
 
 /**

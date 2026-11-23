@@ -137,7 +137,7 @@ export function createMeshedSiteBasemap({
         : pinned ? `pinned ${pinned}`
         : e.box ? `over ${e.box.build}, alt ${Math.round(e.height)} m`
         : 'no mesh here';
-      console.log(`[basemap] ${want ? 'SDFI GeoDanmark' : 'Bing'} — ${why}`
+      console.log(`[basemap] ${want ? 'SDFI GeoDanmark' : 'Bing'}, ${why}`
         + (reason ? ` (${reason})` : ''));
     }
     return e;

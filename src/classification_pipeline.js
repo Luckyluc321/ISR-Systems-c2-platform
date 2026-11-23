@@ -140,7 +140,7 @@ export function evaluateClassificationPipeline(event, ctx = {}) {
       && subject.class_confidence >= PIPELINE_THRESHOLDS.COMMERCIAL_DOWNGRADE_CONFIDENCE
       && COMMERCIAL_IDENTIFIABLE_CLASSES.has(subject.class)) {
     _transition(event, state, 'commercial-identified', 'hostile', 'medium',
-      `NN identified platform as ${subject.subclass || subject.class} (confidence ${Math.round(subject.class_confidence * 100)}%). Commercial platform, intent unclear — downgraded from precautionary.`);
+      `NN identified platform as ${subject.subclass || subject.class} (confidence ${Math.round(subject.class_confidence * 100)}%). Commercial platform, intent unclear. Downgraded from precautionary.`);
   }
 
   // Any non-weapon state → friendly-matched (cooperative-traffic match)

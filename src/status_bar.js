@@ -39,8 +39,8 @@ export function formatUptime(ms) {
 /** Who is signed in, as the status bar should say it.
  *  Never a username: the account's person and organisation. */
 export function sessionLabel(role) {
-  if (!role) return '—';
-  const who = role.person || role.label || role.id || '—';
+  if (!role) return '-';
+  const who = role.person || role.label || role.id || '-';
   const org = role.org && role.org !== who ? ` · ${role.org}` : '';
   return `${who}${org}`;
 }
@@ -48,7 +48,7 @@ export function sessionLabel(role) {
 /** What is actually driving detections for the sites in scope.
  *  siteSources maps siteId -> 'mock' | something else. */
 export function modelLabel(siteIds, siteSources, forceAllMock = false) {
-  if (!Array.isArray(siteIds) || !siteIds.length) return '—';
+  if (!Array.isArray(siteIds) || !siteIds.length) return '-';
   if (forceAllMock) return 'mock';
   const kinds = new Set(siteIds.map(sid => (siteSources?.[sid]?.source) || 'mock'));
   if (kinds.size === 1) return [...kinds][0];
@@ -100,7 +100,7 @@ export function escapeHtml(v) {
 
 /** Latency is only real when something measured it. */
 export function latencyLabel(ms) {
-  if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) return '—';
+  if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) return '-';
   return `${Math.round(ms)} ms`;
 }
 

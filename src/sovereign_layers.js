@@ -154,7 +154,7 @@ export const SOVEREIGN_LAYERS = [
     enabledByDefault: false,
     _needsVerification: true,
     _hidden: true, // EPSG:25832 tile matrix; needs custom TilingScheme.
-    _notes: 'Datafordeler publicerer Skærmkortet Klassisk WMTS + Skærmkortet Dæmpet WMTS. Aktuelt DAF proxy-navn er topo_skaermkort_DAF. GetCapabilities kræver gyldig token — verify with live token before demo.',
+    _notes: 'Datafordeler publicerer Skærmkortet Klassisk WMTS + Skærmkortet Dæmpet WMTS. Aktuelt DAF proxy-navn er topo_skaermkort_DAF. GetCapabilities kræver gyldig token. Verify with live token before demo.',
   },
 
   {
@@ -188,7 +188,7 @@ export const SOVEREIGN_LAYERS = [
     provider: 'SDFI',
     authority: 'SDFI',
     name: 'Skråfoto (oblique)',
-    description: 'Skråfotografier fra 4 verdenshjørner. Giver facadesyn på bygninger — værdifuldt for konstruktions- og trusselskontekst.',
+    description: 'Skråfotografier fra 4 verdenshjørner. Giver facadesyn på bygninger. Værdifuldt for konstruktions- og trusselskontekst.',
     type: 'external-viewer',   // Cesium can't natively consume the tiled
                                 // oblique format — needs a separate iframe
                                 // viewer or a custom Cesium primitive.
@@ -198,7 +198,7 @@ export const SOVEREIGN_LAYERS = [
     enabledByDefault: false,
     _needsVerification: true,
     _hidden: true, // external-viewer: not a map overlay. Needs separate "Open Skråfoto" button, not a layer checkbox. Toggling it just logs a warning.
-    _notes: 'Skråfoto er ikke en standard WMTS. Kræver enten (a) iframe embed når bruger klikker på lokation, (b) SDFI Skråfoto API + custom Cesium primitiv, eller (c) prebuilt tileset. Tier A stub — implementation deferred to sprint hvor UI-panel wires det op.',
+    _notes: 'Skråfoto er ikke en standard WMTS. Kræver enten (a) iframe embed når bruger klikker på lokation, (b) SDFI Skråfoto API + custom Cesium primitiv, eller (c) prebuilt tileset. Tier A stub. Implementation deferred to sprint hvor UI-panel wires det op.',
   },
 
   // ══════════════════════════════════════════════════════════════════════
@@ -227,7 +227,7 @@ export const SOVEREIGN_LAYERS = [
     docsUrl: 'https://datafordeler.dk/dataoversigt/danmarks-administrative-geografiske-inddeling-dagi/',
     enabledByDefault: false,
     _needsVerification: false,
-    _notes: 'LIVE-VERIFICERET 2026-09-02. Direct Datafordeler WFS via wfs.datafordeler.dk/DAGI/DAGI_WFS/1.0.0/WFS. Typename dagi_v001:kommuneinddeling_current. Auth = tjenestebruger username+password. srsname=EPSG:4326 giver WGS84 direkte til Cesium. Bemærk: SDFI proxy (api.dataforsyningen.dk/DAGI_10MULTIGEOM_GMLSFP_DAF) fungerer ikke pålideligt uden separat DAGI-adgang på SDFI-token. Direct Datafordeler er den anbefalede vej. REST DAGI udfases 15. jan 2026 → migrer til GraphQL. Payload ~30MB fuld dansk kommunegrænse — bør caches client-side.',
+    _notes: 'LIVE-VERIFICERET 2026-09-02. Direct Datafordeler WFS via wfs.datafordeler.dk/DAGI/DAGI_WFS/1.0.0/WFS. Typename dagi_v001:kommuneinddeling_current. Auth = tjenestebruger username+password. srsname=EPSG:4326 giver WGS84 direkte til Cesium. Bemærk: SDFI proxy (api.dataforsyningen.dk/DAGI_10MULTIGEOM_GMLSFP_DAF) fungerer ikke pålideligt uden separat DAGI-adgang på SDFI-token. Direct Datafordeler er den anbefalede vej. REST DAGI udfases 15. jan 2026 → migrer til GraphQL. Payload ~30MB fuld dansk kommunegrænse. Bør caches client-side.',
   },
 
   {
@@ -338,7 +338,7 @@ export const SOVEREIGN_LAYERS = [
     enabledByDefault: false,
     _needsVerification: true,
     _hidden: true, // DMI radar is HDF5 STAC — needs server-side HDF5→PNG tiler before Cesium can consume it. Toggle does nothing today.
-    _notes: 'DMI radar er STAC API - Features (HDF5-filer), ikke WMS. Endpoint: opendataapi.dmi.dk/v1/radardata/collections/{composite|pseudo|volume}/items. dmigw.govcloud.dk retired 2026-06-30. In-map render kræver server-side HDF5→PNG tiler — ingen drop-in Cesium provider.',
+    _notes: 'DMI radar er STAC API - Features (HDF5-filer), ikke WMS. Endpoint: opendataapi.dmi.dk/v1/radardata/collections/{composite|pseudo|volume}/items. dmigw.govcloud.dk retired 2026-06-30. In-map render kræver server-side HDF5→PNG tiler. Ingen drop-in Cesium provider.',
   },
 ];
 
@@ -462,7 +462,7 @@ class SovereignLayerManager {
     else if (entry.type === 'wms') ref = this._addWms(entry);
     else if (entry.type === 'geojson') ref = await this._addGeoJson(entry);
     else if (entry.type === 'external-viewer') {
-      console.log(`[sovereign_layers] "${layerId}" is external-viewer type — no in-map render, use entry.url in a companion panel.`);
+      console.log(`[sovereign_layers] "${layerId}" is external-viewer type. No in-map render, use entry.url in a companion panel.`);
       return null;
     }
     else if (entry.type === 'external-processing-required') {
@@ -520,7 +520,7 @@ class SovereignLayerManager {
 let _instance = null;
 
 export async function initSovereignLayers(viewer, tokens = {}) {
-  if (_instance) { console.warn('[sovereign_layers] already initialised — returning existing instance.'); return _instance; }
+  if (_instance) { console.warn('[sovereign_layers] already initialised. Returning existing instance.'); return _instance; }
   _instance = new SovereignLayerManager(viewer, tokens);
 
   // Auto-enable any layer marked enabledByDefault (that isn't already

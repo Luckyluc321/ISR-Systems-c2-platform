@@ -64,7 +64,7 @@ export const DK_SERVICES = {
     baseUrl: 'https://services.datafordeler.dk/BBR/BBRPublic/1/rest',
     docsUrl: 'https://datafordeler.dk/dataoversigt/bbr',
     _needsVerification: false,
-    _notes: 'LIVE-VERIFICERET 2026-09-01: 10km bbox omkring Billund returnerede 350 rigtige bygninger med fuld BBR-data (byg021Anvendelse, byg026Opførelsesår, byg041BebyggetAreal etc.). Bbox pattern (Nord/Syd/Oest/Vest i EPSG:25832) bekræftet. Auth username+password bekræftet. Inline wgs84ToEtrs89Utm32 transform har ~500-1000m nordlig drift — halfSideMeters default 500m giver et brugbart "bygninger i klik-området" view. For pinpoint precision: chain gennem DAWA reverse-geocode → brug adgangspunkt.koordinater direkte, eller install proj4js. REST BBR udfases ultimo 2026 → migrer til BBR GraphQL.',
+    _notes: 'LIVE-VERIFICERET 2026-09-01: 10km bbox omkring Billund returnerede 350 rigtige bygninger med fuld BBR-data (byg021Anvendelse, byg026Opførelsesår, byg041BebyggetAreal etc.). Bbox pattern (Nord/Syd/Oest/Vest i EPSG:25832) bekræftet. Auth username+password bekræftet. Inline wgs84ToEtrs89Utm32 transform har ~500-1000m nordlig drift. HalfSideMeters default 500m giver et brugbart "bygninger i klik-området" view. For pinpoint precision: chain gennem DAWA reverse-geocode → brug adgangspunkt.koordinater direkte, eller install proj4js. REST BBR udfases ultimo 2026 → migrer til BBR GraphQL.',
   },
 
   dar: {
@@ -91,7 +91,7 @@ export const DK_SERVICES = {
     baseUrl: 'https://opendataapi.dmi.dk/v2/metObs/collections/observation',
     docsUrl: 'https://opendatadocs.dmi.govcloud.dk',
     _needsVerification: false,
-    _notes: 'DMI Open Data fuldt offentligt siden dec. 2025 på opendataapi.dmi.dk — ingen auth, ingen api-key, ingen headers. Gammel dmigw.govcloud.dk retired 2026-06-30. OGC API Features. bbox = minLon,minLat,maxLon,maxLat i WGS84. Fair-use limit 500 req/5s.',
+    _notes: 'DMI Open Data fuldt offentligt siden dec. 2025 på opendataapi.dmi.dk. Ingen auth, ingen api-key, ingen headers. Gammel dmigw.govcloud.dk retired 2026-06-30. OGC API Features. bbox = minLon,minLat,maxLon,maxLat i WGS84. Fair-use limit 500 req/5s.',
   },
 
   // ── DMI Oceanographic + Tidewater ───────────────────────────────────
@@ -114,7 +114,7 @@ export const DK_SERVICES = {
     provider: 'DMI · Open Data',
     authority: 'Danmarks Meteorologiske Institut',
     name: 'DMI lynnedslag',
-    description: 'Lynnedslag realtime + historisk. Kritisk for RF-false-positive filtering — lyn genererer bredspektret RF-støj der kan trigge detektionsalarmer.',
+    description: 'Lynnedslag realtime + historisk. Kritisk for RF-false-positive filtering. Lyn genererer bredspektret RF-støj der kan trigge detektionsalarmer.',
     tokenScope: null,   // DMI Open Data is fully public since Dec 2025 — no auth, no key, no headers. Fair-use limit 500 req/5s.
     baseUrl: 'https://opendataapi.dmi.dk/v2/lightningdata/collections/observation',   // v2 verified 2026-09-02
     docsUrl: 'https://opendatadocs.dmi.govcloud.dk',
@@ -156,7 +156,7 @@ export const DK_SERVICES = {
     provider: 'DMI · Open Data',
     authority: 'Danmarks Meteorologiske Institut',
     name: 'DMI prognosedata (EDR)',
-    description: 'Environmental Data Retrieval API — samme prognosemodeller som STAC, men punkt-query interface. Vind + nedbør + sigtbarhed for et enkelt lat/lon over en tidsperiode.',
+    description: 'Environmental Data Retrieval API. Samme prognosemodeller som STAC, men punkt-query interface. Vind + nedbør + sigtbarhed for et enkelt lat/lon over en tidsperiode.',
     tokenScope: null,   // DMI Open Data is fully public since Dec 2025 — no auth, no key, no headers. Fair-use limit 500 req/5s.
     baseUrl: 'https://opendataapi.dmi.dk/v1/forecastedr/collections',
     docsUrl: 'https://opendatadocs.dmi.govcloud.dk',
@@ -170,12 +170,12 @@ export const DK_SERVICES = {
     provider: 'openAIP',
     authority: 'openAIP community (mirror of EAD / Eurocontrol AIXM)',
     name: 'Airspace-klassifikationer (openAIP)',
-    description: 'Danske luftrumsklassifikationer (TMA, CTR, restricted areas, danger areas) som GeoJSON. Community-curated mirror af Eurocontrol EAD / AIXM 5.1. Naviair publicerer ikke direkte GeoJSON — EAD kræver signeret aftale, så openAIP er den pragmatiske sti. Kritisk kontekst: "er dronen i kontrolleret luftrum?" → automatisk tier-1 eskalation.',
+    description: 'Danske luftrumsklassifikationer (TMA, CTR, restricted areas, danger areas) som GeoJSON. Community-curated mirror af Eurocontrol EAD / AIXM 5.1. Naviair publicerer ikke direkte GeoJSON, EAD kræver signeret aftale, så openAIP er den pragmatiske sti. Kritisk kontekst: "er dronen i kontrolleret luftrum?" → automatisk tier-1 eskalation.',
     tokenScope: TOKEN_SCOPE.OPENAIP,
     baseUrl: 'https://api.core.openaip.net/api/airspaces',
     docsUrl: 'https://docs.openaip.net',
     _needsVerification: true,
-    _notes: 'Free tier + API key required (register at openaip.net → Settings → API keys). Header: "x-openaip-client-id: <key>". Filter with country=DK for Danish airspaces only. Community-curated — fine for visualisation/context, NOT airworthiness-authoritative. Charts on Naviair change every AIRAC cycle (28 days) — set periodic refresh (weekly or per-cycle).',
+    _notes: 'Free tier + API key required (register at openaip.net → Settings → API keys). Header: "x-openaip-client-id: <key>". Filter with country=DK for Danish airspaces only. Community-curated. Fine for visualisation/context, NOT airworthiness-authoritative. Charts on Naviair change every AIRAC cycle (28 days), set periodic refresh (weekly or per-cycle).',
   },
 
   // ── Vejdirektoratet: live road traffic events (DATEX II) ────────────
@@ -191,7 +191,7 @@ export const DK_SERVICES = {
     docsUrl: 'https://du-portal-ui.dataudveksler.app.vd.dk/',
     authScheme: 'websocket-proxy',
     _needsVerification: true,
-    _notes: 'Vejdirektoratet Dataudveksleren distributes DATEX II Situations EXCLUSIVELY over Azure Service Bus AMQP 1.0 (verified 2026-09-02 via portal servicekonto detail page). No REST data endpoint exists — earlier REST PDF referred to the AMQP payload envelope, not delivery. Auth = Azure AD service principal (client_credentials, scope=https://servicebus.azure.net/.default) → SASL to sb-<ns>.servicebus.windows.net topic subscription. Browser cannot open AMQP nor auth to Azure AD, so scripts/vd-amqp-proxy/ holds the persistent AMQP connection server-side and rebroadcasts to browsers as WebSocket {type:"traffic-event"|"traffic-batch"} messages. Frontend consumer lives in sovereign_live_feeds.js VejdirektoratetTrafficProvider and calls parseDatexIISituations() (sovereign_renderers.js) on situationXml. Deploy proxy to Scaleway (mirror ais-proxy pattern). Env: VITE_VD_TRAFFIC_WS_URL empty = feature disabled.',
+    _notes: 'Vejdirektoratet Dataudveksleren distributes DATEX II Situations EXCLUSIVELY over Azure Service Bus AMQP 1.0 (verified 2026-09-02 via portal servicekonto detail page). No REST data endpoint exists. Earlier REST PDF referred to the AMQP payload envelope, not delivery. Auth = Azure AD service principal (client_credentials, scope=https://servicebus.azure.net/.default) → SASL to sb-<ns>.servicebus.windows.net topic subscription. Browser cannot open AMQP nor auth to Azure AD, so scripts/vd-amqp-proxy/ holds the persistent AMQP connection server-side and rebroadcasts to browsers as WebSocket {type:"traffic-event"|"traffic-batch"} messages. Frontend consumer lives in sovereign_live_feeds.js VejdirektoratetTrafficProvider and calls parseDatexIISituations() (sovereign_renderers.js) on situationXml. Deploy proxy to Scaleway (mirror ais-proxy pattern). Env: VITE_VD_TRAFFIC_WS_URL empty = feature disabled.',
   },
 
 
@@ -229,7 +229,7 @@ export const DK_SERVICES = {
     id: 'bbr_fortrolig',
     provider: 'Datafordeler',
     authority: 'Boligministeriet',
-    name: 'BBR Fortrolig (does not exist — see notes)',
+    name: 'BBR Fortrolig (does not exist. See notes)',
     description: 'IKKE ET REELT SERVICE PATH. BBR er Sikkerhedszone 0 uden fortrolig tier. Brug EJF (Ejerfortegnelsen) for ejerforhold eller VUR (Vurderingsstyrelsen) for vurderinger. Se _notes.',
     tokenScope: null,
     baseUrl: null,
@@ -381,14 +381,14 @@ export async function lookupBBR({ lat, lon, halfSideMeters = 50 }, { signal } = 
       if (Array.isArray(k) && k.length >= 2) {
         east = k[0]; north = k[1]; viaDawa = true;
       } else {
-        console.info(`[bbr] DAWA had no address at ${lat.toFixed(4)},${lon.toFixed(4)} — falling back to inline UTM transform (bbox widened to 500m).`);
+        console.info(`[bbr] DAWA had no address at ${lat.toFixed(4)},${lon.toFixed(4)}, falling back to inline UTM transform (bbox widened to 500m).`);
       }
     } else {
       dawaError = `HTTP ${dawaRes.status}`;
     }
   } catch (err) { dawaError = err.message; }
   if (!viaDawa) {
-    if (dawaError) console.warn(`[bbr] DAWA unavailable (${dawaError}) — using inline UTM transform with widened bbox.`);
+    if (dawaError) console.warn(`[bbr] DAWA unavailable (${dawaError}), using inline UTM transform with widened bbox.`);
     const t = wgs84ToEtrs89Utm32(lon, lat);
     east = t.east; north = t.north;
     halfSideMeters = Math.max(halfSideMeters, 500);
@@ -558,7 +558,7 @@ export async function lookupBBRFortrolig(_args, _opts) {
   throw new Error(
     '[sovereign_services] BBR Fortrolig does not exist as a Datafordeler service. ' +
     'BBR is Sikkerhedszone 0 (no restricted tier). For the data you probably want:\n' +
-    '  - Ejerforhold  → EJF (Ejerfortegnelsen) — has Fortrolig-tier\n' +
+    '  - Ejerforhold  → EJF (Ejerfortegnelsen), has Fortrolig-tier\n' +
     '  - Vurdering    → VUR (Vurderingsstyrelsen)\n' +
     '  - Personoplysninger → CPR (adgangsbegrænset)\n' +
     'See DK_SERVICES.bbr_fortrolig._notes.'

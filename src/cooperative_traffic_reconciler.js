@@ -241,7 +241,7 @@ function _formatBlock(state) {
     if (state.site_expects_traffic) {
       lines.push('Confidence uplift on NON-cooperative hypothesis: HIGH (site normally sees cooperative traffic).');
     } else {
-      lines.push('Confidence uplift on non-cooperative hypothesis: NONE (site does not normally see cooperative traffic — absence tells us nothing).');
+      lines.push('Confidence uplift on non-cooperative hypothesis: NONE (site does not normally see cooperative traffic. Absence tells us nothing).');
     }
   }
 

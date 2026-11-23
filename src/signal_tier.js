@@ -397,7 +397,7 @@ function _modulationFrom(carrierType) {
 function _summarise(band, centerHz, emissionType, emission) {
   if (emissionType === EMISSION.SILENT) return 'No emission';
   const left = band ? band.label : (centerHz ? formatHz(centerHz) : null);
-  if (!left) return emissionType === EMISSION.UNKNOWN ? 'No radio-frequency data' : emission.label;
+  if (!left) return emissionType === EMISSION.UNKNOWN ? 'No radiofrequency data' : emission.label;
   if (emissionType === EMISSION.UNKNOWN) return left;
   return `${left} · ${emission.label}`;
 }

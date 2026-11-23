@@ -51,7 +51,7 @@ function buildCaseFileMessages(event, site, siteDigest, cooperativeCheckBlock) {
   const systemPrompt = [
     'You are an intelligence analyst producing a concise live-event briefing for a Danish critical-infrastructure operator.',
     '',
-    'The DETECTION SUBJECT block below is the fused output of the sensor mesh neural network. Every field is a distinct NN output head — trust the labeled values, do not confabulate around missing ones. Ground your briefing in the specific class, cardinality, formation, behavior, and sensor evidence provided.',
+    'The DETECTION SUBJECT block below is the fused output of the sensor mesh neural network. Every field is a distinct NN output head. Trust the labeled values, do not confabulate around missing ones. Ground your briefing in the specific class, cardinality, formation, behavior, and sensor evidence provided.',
     '',
     'Writing rules:',
     '- ' + WRITING_RULES,
@@ -68,7 +68,7 @@ function buildCaseFileMessages(event, site, siteDigest, cooperativeCheckBlock) {
   const parsedCount = _countMatch ? parseInt(_countMatch[1], 10) : null;
   const platformLabelLine = `Platform label (as classified by operator): ${droneTypeStr}`;
   const platformCountLine = parsedCount && parsedCount > 1
-    ? `Platform count: ${parsedCount} distinct drones in this event. This is a MULTI-DRONE FORMATION — describe it as a formation / swarm, not a single drone.`
+    ? `Platform count: ${parsedCount} distinct drones in this event. This is a MULTI-DRONE FORMATION. Describe it as a formation / swarm, not a single drone.`
     : `Platform count: as indicated by platform label above.`;
 
   // Cooperative traffic cross-check block — preformatted by
@@ -90,7 +90,7 @@ function buildCaseFileMessages(event, site, siteDigest, cooperativeCheckBlock) {
     subjectDigest,
     ...cooperativeSection,
     '',
-    'Produce the operator briefing using the rules and format above. Lead the body with what the sensor mesh actually saw (class, cardinality, formation, behavior). Match the platform count exactly. When a COOPERATIVE TRAFFIC CROSS-CHECK block is present, ground your classification narrative in it — matched tracks imply friendly, absence at expected-traffic sites strengthens the non-cooperative hypothesis. Do not restate the site name in the recommendation.',
+    'Produce the operator briefing using the rules and format above. Lead the body with what the sensor mesh actually saw (class, cardinality, formation, behavior). Match the platform count exactly. When a COOPERATIVE TRAFFIC CROSS-CHECK block is present, ground your classification narrative in it. Matched tracks imply friendly, absence at expected-traffic sites strengthens the non-cooperative hypothesis. Do not restate the site name in the recommendation.',
   ].join('\n');
 
   return [

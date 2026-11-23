@@ -105,7 +105,7 @@ const _cache = {
 // DAGI layer entries in sovereign_layers.js — expects VITE_DATAFORDELER_CREDS
 // to be set (which is required for BBR already).
 async function _fetchDagi(typename, credsToken) {
-  if (!credsToken) throw new Error('Datafordeler creds missing — set VITE_DATAFORDELER_CREDS in .env.local.');
+  if (!credsToken) throw new Error('Datafordeler creds missing. Set VITE_DATAFORDELER_CREDS in .env.local.');
   const [user, pass] = String(credsToken).split(':');
   if (!user || !pass) throw new Error('Datafordeler creds must be "user:pass".');
   const params = new URLSearchParams({

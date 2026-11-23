@@ -78,7 +78,7 @@ const LENS_ARCHETYPE_DIRECTIVES = {
   'kinetic-response': [
     'LEAD with the threat state, dispatchable-asset relevance, and engagement envelope. Frame the incident as a tactical picture: what is airborne, where is it going, what response has been ordered, what remains open.',
     'VOCABULARY: engagement envelope, dispatchable asset, cordon, intercept vector, ROE, standoff, terminal phase, denial, seizure.',
-    'OMIT compliance framing, hospital load, public messaging tone — a kinetic-response receiver needs to make a dispatch call, not draft a press release.',
+    'OMIT compliance framing, hospital load, public messaging tone. A kinetic-response receiver needs to make a dispatch call, not draft a press release.',
     'KEY_TERMS example: "engagement envelope, cordon, intercept vector, denial"',
   ].join(' '),
 
@@ -92,7 +92,7 @@ const LENS_ARCHETYPE_DIRECTIVES = {
   'intelligence-attribution': [
     'LEAD with the attribution picture: platform class, signature indicators, operator tradecraft cues, temporal pattern relative to prior events at this or adjacent sites, and any state-actor signature the base narrative already noted.',
     'VOCABULARY: attribution, tradecraft, signature, tasking, tempo, pattern-of-life, precedent, operator profile, control-link.',
-    'OMIT tactical engagement details and public-safety impact — intelligence cares about who and why, not how the response was executed.',
+    'OMIT tactical engagement details and public-safety impact. Intelligence cares about who and why, not how the response was executed.',
     'CRITICAL: If the base narrative marked a fact as classified or redacted (state-actor speculation, cleared compartments, foreign methods), keep the redaction. Do NOT infer beyond what the base explicitly asserts.',
     'KEY_TERMS example: "attribution, tradecraft, tasking, pattern-of-life, control-link"',
   ].join(' '),
@@ -293,7 +293,7 @@ export function streamNarrativeLens(event, archetype, callbacks, opts = {}) {
     return;
   }
   if (!event?.narrativeCache?.body) {
-    callbacks.onError?.(new Error('No base narrative — lens requires a completed Agent B run'));
+    callbacks.onError?.(new Error('No base narrative. Lens requires a completed Agent B run'));
     return;
   }
   if (!LENS_ARCHETYPE_DIRECTIVES[archetype]) {

@@ -1090,7 +1090,7 @@ async function main() {
       const g2d = await Cesium.Google2DImageryProvider.fromUrl({ mapType: 'satellite' });
       bingLayer = viewer.imageryLayers.addImageryProvider(g2d);
       _baseBilled = true;
-      console.log('[imagery] Google 2D satellite via OUR OWN Google key — no ion imagery session');
+      console.log('[imagery] Google 2D satellite via OUR OWN Google key. No ion imagery session');
       // A free backdrop UNDER Google's 2D: Cesium's bundled Natural Earth,
       // served from this app. Over Denmark the basemap rule switches
       // Google's layer off and the Danish orthophoto is drawn instead.
@@ -1113,7 +1113,7 @@ async function main() {
     } else {
       const bing = await Cesium.IonImageryProvider.fromAssetId(2);
       bingLayer = viewer.imageryLayers.addImageryProvider(bing);
-      console.log('[imagery] Bing Aerial via ion asset 2 — this is the session the quota counts');
+      console.log('[imagery] Bing Aerial via ion asset 2, this is the session the quota counts');
     }
   } catch (err) {
     // Held back in development, a failure stays offline: falling back
@@ -1211,7 +1211,7 @@ async function main() {
   window.__isr_manhattan = () => activateManhattanDemo(viewer);
   window.__isr_manhattanExit = () => deactivateManhattanDemo(viewer);
   window.__isr_manhattanChase = (on) => setManhattanChase(viewer, !!on);
-  console.log('[manhattan_demo] window.__isr_manhattan() available — visual skyscraper drone demo.');
+  console.log('[manhattan_demo] window.__isr_manhattan() available. Visual skyscraper drone demo.');
 
   // ── Precedent index seed ──
   // Cross-session persistence via IndexedDB (write-through cache
@@ -1281,7 +1281,7 @@ async function main() {
       const sovBuildings = await Cesium.Cesium3DTileset.fromUrl(`${_cityTilesUrl}/tileset.json`);
       viewer.scene.primitives.add(sovBuildings);
       console.log(`[render_profile] sovereign: self-hosted 3D buildings from ${_cityTilesUrl}`);
-    } catch (err) { console.warn('Sovereign 3D Tiles failed — falling back to Google Photoreal:', err); }
+    } catch (err) { console.warn('Sovereign 3D Tiles failed. Falling back to Google Photoreal:', err); }
   }
   if (!_cityTilesUrl || _renderProfile === 'photoreal') {
     try {
@@ -1315,7 +1315,7 @@ async function main() {
         // Held back in development (google_tiles_guard.js): no tileset, so
         // no root request and no session. Every reader of googlePhotoreal
         // already handles null; OSM buildings draw unclipped in its place.
-        console.log('[3d_tiles] Google Photorealistic held back in development — add ?google=1 to load it');
+        console.log('[3d_tiles] Google Photorealistic held back in development. Add ?google=1 to load it');
       } else if (_gKey) {
         Cesium.GoogleMaps.defaultApiKey = _gKey;
         // THE SECOND ARGUMENT IS NOT OPTIONAL IN PRACTICE.
@@ -1355,7 +1355,7 @@ async function main() {
         }
       } else {
         googlePhotoreal = await Cesium.Cesium3DTileset.fromIonAssetId(2275207);
-        console.log('[3d_tiles] Google Photorealistic via ion asset 2275207 — set VITE_GOOGLE_MAP_TILES_KEY to go direct and stop burning ion quota');
+        console.log('[3d_tiles] Google Photorealistic via ion asset 2275207, set VITE_GOOGLE_MAP_TILES_KEY to go direct and stop burning ion quota');
       }
       if (googlePhotoreal) {
         viewer.scene.primitives.add(googlePhotoreal);
@@ -1375,7 +1375,7 @@ async function main() {
   let osmBuildings = null;
   try {
     osmBuildings = await Cesium.Cesium3DTileset.fromIonAssetId(96188);
-    console.log('[osm_buildings] loaded successfully — extruded blocks should render for OSM-mapped buildings globally');
+    console.log('[osm_buildings] loaded successfully. Extruded blocks should render for OSM-mapped buildings globally');
     // Warm off-white tint reads as building geometry against DK's green
     // fields + grey asphalt. Previous dark navy #1a2733 was invisible
     // against Bing at rural sites. Slight cyan bias keeps the tactical
@@ -1629,7 +1629,7 @@ async function main() {
           if (_tilesSeen > 0) {
             swapOnce('tiles settled');
           } else {
-            console.warn(`[site_mesh] ${siteId} settled with zero tiles — boxes left in place (mesh unreachable?)`);
+            console.warn(`[site_mesh] ${siteId} settled with zero tiles. Boxes left in place (mesh unreachable?)`);
           }
         });
       } else {
@@ -1668,7 +1668,7 @@ async function main() {
     if (!ts) return;
     if (_MESH_TINT_DIAGNOSTIC) {
       ts.style = new Cesium.Cesium3DTileStyle({ color: "color('#ff00ff')" });
-      console.warn('[site_mesh] DIAGNOSTIC TINT ON — the reconstruction is '
+      console.warn('[site_mesh] DIAGNOSTIC TINT ON. The reconstruction is '
         + 'magenta. Anything NOT magenta is not this mesh.');
       return;
     }
@@ -1845,7 +1845,7 @@ async function main() {
           const ax = [0, 3, 6].map((i) => Math.hypot(h[i], h[i + 1], h[i + 2]));
           out.boxHalfAxes = ax.map((v) => +v.toFixed(1));
           out.looksRotated = Math.min(...ax) !== ax[2]
-            ? 'YES — the smallest axis is not the vertical one. The mesh is '
+            ? 'YES. The smallest axis is not the vertical one. The mesh is '
               + 'almost certainly Z-up tiled as Y-up. Run to_yup.py before Obj2Tiles.'
             : 'no';
         }
@@ -2005,7 +2005,7 @@ async function main() {
       sdfiLayer.show = false;
     } catch (err) { console.warn('SDFI GeoDanmark failed:', err); }
   } else if (_renderProfile === 'sovereign') {
-    console.warn('[render_profile] sovereign profile active but SDFI_TOKEN missing — falling back to Bing imagery. Register at dataforsyningen.dk (My page → Token).');
+    console.warn('[render_profile] sovereign profile active but SDFI_TOKEN missing. Falling back to Bing imagery. Register at dataforsyningen.dk (My page → Token).');
   }
   window.__isr_sdfiLayer = sdfiLayer;   // exposed for workspace map mode toggle
 
@@ -2410,7 +2410,7 @@ async function main() {
                        ${l.managedElsewhere ? 'disabled' : ''} />
                 <span class="cp-sovereign-name">${l.name}</span>
                 ${l.managedElsewhere ? '<span class="cp-sovereign-tag base">base</span>' : ''}
-                ${l.needsVerification ? '<span class="cp-sovereign-tag warn" title="Endpoint not live-tested from this stack. Verify before customer demo.">unverified</span>' : ''}
+                ${l.needsVerification ? '<span class="cp-sovereign-tag warn" title="Endpoint not live-tested from this stack. Verify before customer use.">unverified</span>' : ''}
               </label>
             `).join('')}
           </div>
@@ -8265,7 +8265,7 @@ async function main() {
   }
 
   function _tierSummary(stats, rawText) {
-    return _tierFor(stats, rawText).summary || 'No radio-frequency data';
+    return _tierFor(stats, rawText).summary || 'No radiofrequency data';
   }
 
   // The hover detail. Rows are conditional, so a field nobody observed
@@ -8436,14 +8436,14 @@ async function main() {
   function _launchInboundPass(opts = {}) {
     _inboundStop();
     if (anyTrackLive()) {
-      console.warn('[inbound] a track is already live — close it first');
+      console.warn('[inbound] a track is already live. Close it first');
       toast('Inbound: close the live track first', 'warn');
       return;
     }
     const unit = [..._counterDispatches.values()]
       .find((d) => d.profile?.icon === 'helicopter' && d.curLat != null);
     if (!unit) {
-      console.warn('[inbound] no helicopter airborne — dispatch one first');
+      console.warn('[inbound] no helicopter airborne. Dispatch one first');
       toast('Inbound: dispatch a helicopter first', 'warn');
       return;
     }
@@ -8603,7 +8603,7 @@ async function main() {
     const unit = [..._counterDispatches.values()]
       .find((d) => d.profile?.icon === 'helicopter' && d.curLat != null);
     if (!unit) {
-      console.warn('[gunTest] no helicopter airborne — dispatch one first');
+      console.warn('[gunTest] no helicopter airborne. Dispatch one first');
       toast('Gun test: dispatch a helicopter first', 'warn');
       return;
     }
@@ -11215,7 +11215,7 @@ async function main() {
         sw._neutralisedAt = new Date().toISOString();
         // Swarm Phase 1: source-of-truth status transition. The sw
         // flag above stays as the render-cache fast path.
-        if (sw.memberId) setMemberStatus(d.eventId, sw.memberId, 'neutralised', { reason: 'interceptor kill' });
+        if (sw.memberId) setMemberStatus(d.eventId, sw.memberId, 'neutralised', { reason: 'brought down by interceptor' });
         // No child event to close. A detached member's fate is the
         // member status set just above, on this event.
         // Clear any lingering jamming visuals from other counter-
@@ -11268,7 +11268,7 @@ async function main() {
           d.targetLon = Cesium.Math.toDegrees(nc.longitude);
           d.assignedTargetCoord = { lat: d.targetLat, lon: d.targetLon };
         }
-        if (_viewerSeesCase(event)) toast(`${d.assetName} kill confirmed. Pursuing remaining hostile.`, 'info');
+        if (_viewerSeesCase(event)) toast(`${d.assetName} confirms the target is down. Pursuing remaining hostile.`, 'info');
         return;   // Skip group-outcome + fade/RTB. Chase continues.
       }
       // Group-level outcome — set on last group member complete
@@ -11313,7 +11313,7 @@ async function main() {
           setDispatchOutcome(event.id, d.id, {
             outcomeId: 'engagement_unsuccessful',
             outcomeLabel: 'Engagement unsuccessful. No hostiles downed.',
-            notes: 'Interceptor group completed its engagement cycle without a confirmed kill. Targets remained airborne.',
+            notes: 'Interceptor group completed its engagement cycle without bringing a target down. Targets remained airborne.',
             confirmedAt: new Date().toISOString(),
             confirmedBy: 'system_auto',
           });
@@ -12392,7 +12392,7 @@ async function main() {
       const records = escalateEvent(event.id, {
         destinationIds: autoDests,
         payload: 'summary',
-        message: `AUTO — track reacquired at ${site ? site.name : siteId} sensor coverage. Escalating to national tiers.`,
+        message: `AUTO. Track reacquired at ${site ? site.name : siteId} sensor coverage. Escalating to national tiers.`,
         operator: 'System (auto reacquisition)',
         operatorRoleId: 'system-auto',
       });
@@ -15315,7 +15315,7 @@ async function main() {
     // operator-confirmed (2026-11-05).
     flags.push(...linkFlags(linkKinds(event, _openLinkedEvents(event)), event.correlationScore));
     if (event.platform === 'non-identifiable') {
-      flags.push('Radio signature does not match anything in the threat library');
+      flags.push('Radiofrequency signature does not match anything in the threat library');
     }
     if (event.platform === 'missile') {
       flags.push('Missile signature. Targeting profile.');
@@ -21880,7 +21880,7 @@ async function main() {
           const _casPoliceIds = localPoliceDestinationIds(event);
           if (!_casPoliceIds.length) {
             console.warn('[impact cascade] no tier-2 Politikreds destination for site', event.siteId,
-              '— consequence agencies will be alerted with no scene commander.');
+              ', consequence agencies will be alerted with no scene commander.');
           }
           try {
             // Resolved from the site: its regional medical
@@ -22581,7 +22581,7 @@ async function main() {
     if (!c) { console.log('combo must be 0..7, or null to reset'); return; }
     t.modelOverride = { ...(t.modelOverride || {}), ...c };
     console.log(`[quad axes] combo ${n}:`, JSON.stringify(c),
-      '— applies immediately, no relaunch. Straight leg: nose DOWN, wings LEVEL,'
+      ', applies immediately, no relaunch. Straight leg: nose DOWN, wings LEVEL,'
       + ' and turning the camera must not change either.');
   };
 
@@ -22870,7 +22870,7 @@ async function main() {
     if (!seconds) return read();
     let n = 0;
     const t = setInterval(() => { read(); if (++n >= seconds) clearInterval(t); }, 1000);
-    return `sampling for ${seconds} s — compare rotorAngleDeg between readings`;
+    return `sampling for ${seconds} s. Compare rotorAngleDeg between readings`;
   };
 
   window.__isr_attitude = (seconds = 0) => {
@@ -22989,7 +22989,7 @@ async function main() {
         sensors: cs.map(s => `${s.id}=${(s.confidence || 0).toFixed(2)}(peak ${(s.peakConfidence || 0).toFixed(2)})`).join('  '),
       };
     });
-    console.log('CASE LEVEL — the union across every member. This is what '
+    console.log('CASE LEVEL. The union across every member. This is what '
       + 'the alert strip and the case file read.');
     console.table(rows);
 
@@ -23043,7 +23043,7 @@ async function main() {
         });
       }
     }
-    console.log(`PER MEMBER — which sensors hold each airframe. Panel is `
+    console.log(`PER MEMBER. Which sensors hold each airframe. Panel is `
       + `showing ${_panelRows} case row(s) and ${_memberPanelRows} member row(s).`);
     if (memberRows.length) console.table(memberRows);
     else console.log('no live case carries a per-member store yet '
@@ -23352,7 +23352,7 @@ async function main() {
       ? `${Math.max(1, Math.round((distToTarget / 1000) / speedKmh * 60))} min ETA · ${distToTarget} m out`
       : d.state === 'engaging' ? (d.profile?.stagesAtScene ? 'Staging at scene perimeter' : 'On station, engaging target')
       : d.state === 'complete' ? 'Engagement complete'
-      : d.state === 'rtb_via_last_known' ? 'Signal lost, RTB via last-known coord'
+      : d.state === 'rtb_via_last_known' ? 'Signal lost, returning to base via last-known position'
       : d.state === 'rtb_home' ? 'Returning to base'
       : d.state === 'holding-cordon' ? 'On cordon, securing wreckage perimeter'
       : '';
@@ -24403,7 +24403,7 @@ async function main() {
   const THREAT_MENU = {
     cph: [
       { key: 'cph_quad_hostile', threat: 'Quadcopter, hostile', pathLabel: 'Perimeter ingress' },
-      { key: 'cph_fixedwing_hostile', threat: 'Fixed-wing UAS', pathLabel: 'Recon transit' },
+      { key: 'cph_fixedwing_hostile', threat: 'Fixed-wing UAS', pathLabel: 'Reconnaissance transit' },
       { key: 'cph_recon_hostile', threat: 'Mohajer-2 reconnaissance', pathLabel: 'High-altitude loiter', cls: 'recon' },
       { key: 'cph_jet_friendly', threat: 'Plane, friendly', pathLabel: 'Filed airliner route', cls: 'friendly' },
       { key: 'cph_jet_goaround', threat: 'Plane, friendly', pathLabel: 'Missed approach, 04R', cls: 'friendly' },
@@ -24411,7 +24411,7 @@ async function main() {
       { key: 'cph_jet_goaround_atc', threat: 'Plane, friendly', pathLabel: 'ATC-warned missed approach, 398 m at 7.6 km', cls: 'friendly' },
       { key: 'cph_missile_hostile', threat: 'Cruise missile', pathLabel: 'Baltic sea ingress', cls: 'critical' },
       { key: 'cph_missile_inbound_sw', threat: 'Cruise missile', pathLabel: 'SW continuation ingress', cls: 'critical' },
-      { key: 'swarm_recon_cph_amk', threat: '5-drone recon swarm', pathLabel: 'CPH → Amager transit', cls: 'critical' },
+      { key: 'swarm_recon_cph_amk', threat: '5-drone reconnaissance swarm', pathLabel: 'CPH → Amager transit', cls: 'critical' },
       { key: 'cph_swarm_runway_incursion', threat: '5-drone incursion swarm', pathLabel: 'Øresund → ATC core → 04R threshold', cls: 'critical' },
       // COMBINED. Not a template, a pair with an offset. The swarm reaches
       // the 04R threshold at its own t = 480.6 s and the airliner's
@@ -24479,7 +24479,7 @@ async function main() {
       // 54 s, together for 144 s, never closer than 1120 m, 174 degrees
       // apart. The recon spawns outside coverage and flies in, so it is
       // not drawn before a sensor hears it.
-      { key: '__combo_cph_two_hostiles', threat: '5-drone swarm + fixed-wing recon', pathLabel: 'Two hostiles, opposite sides, both detected within a minute', cls: 'critical',
+      { key: '__combo_cph_two_hostiles', threat: '5-drone swarm + fixed-wing reconnaissance', pathLabel: 'Two hostiles, opposite sides, both detected within a minute', cls: 'critical',
         combo: [
           { key: 'cph_swarm_runway_incursion' },
           { key: 'cph_recon_hostile_west', atTSec: 0 },
@@ -24500,7 +24500,7 @@ async function main() {
       { key: 'cph_shahed_amalienborg', threat: 'Shahed-136 / Geran-2', pathLabel: 'Øresund → CPH → Amalienborg', cls: 'critical' },
       { key: 'cph_geran3_amalienborg', threat: 'Geran-3 (jet)', pathLabel: 'Øresund → CPH → Amalienborg', cls: 'critical' },
       { key: 'cph_shahed238_amalienborg', threat: 'Shahed-238 (jet)', pathLabel: 'Øresund → CPH → Amalienborg', cls: 'critical' },
-      { key: 'cph_quad_recon_apron', threat: 'Quadcopter recon', pathLabel: 'Cargo apron loiter' },
+      { key: 'cph_quad_recon_apron', threat: 'Quadcopter reconnaissance', pathLabel: 'Cargo apron loiter' },
       { key: 'cph_dji_flight_demo', threat: 'DJI Air 3', pathLabel: 'Airframe demonstration, central apron' },
       { key: 'cph_dji_hobbyist', threat: 'DJI hobbyist', pathLabel: 'Perimeter stray' },
     ],
@@ -24521,14 +24521,14 @@ async function main() {
     ],
     billund: [
       { key: 'billund_quad_hostile', threat: 'Quadcopter, hostile (low pass over terminal + cargo)' },
-      { key: 'billund_fixedwing_hostile', threat: 'Fixed wing recon (E-W runway axis)' },
-      { key: 'billund_swarm_recon', threat: 'SWARM · 4-drone recon over CHBA cargo apron', cls: 'critical' },
+      { key: 'billund_fixedwing_hostile', threat: 'Fixed wing reconnaissance (E-W runway axis)' },
+      { key: 'billund_swarm_recon', threat: 'SWARM · 4-drone reconnaissance over CHBA cargo apron', cls: 'critical' },
       // The benign counterpart to the line above, over the same ground.
       // Shown next to it on purpose: the pair is what demonstrates the
       // platform tells them apart, and either alone demonstrates nothing.
       { key: 'billund_commercial_survey', threat: 'SWARM · 3-drone pavement survey, authorised', cls: 'friendly' },
       { key: 'billund_missile_hostile', threat: 'Cruise missile from S, critical', cls: 'critical' },
-      { key: 'billund_lego_recon', threat: 'LEGO adjacency recon (transits BLL → LEGO HQ)', cls: 'recon' },
+      { key: 'billund_lego_recon', threat: 'LEGO adjacency reconnaissance (transits BLL → LEGO HQ)', cls: 'recon' },
       { key: 'billund_geran2_north', threat: 'Geran-2 (piston, 185 km/h)', pathLabel: 'N transit, BLL → Karup → Skagen', cls: 'critical' },
       { key: 'billund_geran4_north', threat: 'Geran-4 (jet, 320 km/h)', pathLabel: 'N transit, BLL → Karup → Skagen', cls: 'critical' },
       { key: 'billund_geran5_north', threat: 'Geran-5 (jet, 525 km/h)', pathLabel: 'N transit, BLL → Karup → Skagen', cls: 'critical' },
@@ -24565,7 +24565,7 @@ async function main() {
       // Site is configured but no threat templates have been authored
       // yet (e.g. Billund pre-scenario). Show a placeholder so the
       // dropdown selection isn't left mysteriously empty.
-      simPanel.innerHTML = `<div class="cp-empty" style="padding:12px;font-family:var(--font-mono);font-size:var(--fs-2xs);color:var(--text-dim);letter-spacing:0.08em;">No threat scenarios authored for this site yet. Site config, sensor grid, and receiver routing are live — drone-path templates land next.</div>`;
+      simPanel.innerHTML = `<div class="cp-empty" style="padding:12px;font-family:var(--font-mono);font-size:var(--fs-2xs);color:var(--text-dim);letter-spacing:0.08em;">No threat scenarios authored for this site yet. Site config, sensor grid, and receiver routing are live. Drone-path templates land next.</div>`;
       return;
     }
     // ── Sim composer: threat and path DROPDOWNS ────────────────
@@ -25050,7 +25050,7 @@ async function main() {
         </div>
         <div id="update-status-reason-wrap" style="padding: 0 var(--space-4) var(--space-3); display: none;">
           <div class="c-section-eyebrow" style="margin-bottom: 6px;">Reason</div>
-          <input id="update-status-reason" type="text" placeholder="Waiting on warrant. Radio comms down. Unit unavailable. etc."
+          <input id="update-status-reason" type="text" placeholder="Waiting on warrant. Radiofrequency communications down. Unit unavailable. etc."
             style="width: 100%; padding: 10px 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border); border-radius: 2px; color: var(--text); font-family: var(--font-body); font-size: var(--fs-sm); box-sizing: border-box;" />
         </div>
         <div style="padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px;">
@@ -26095,7 +26095,7 @@ async function main() {
           <button id="observer-picker-close" style="background: transparent; border: 1px solid #2a3340; color: var(--text-dim); padding: 4px 10px; border-radius: 2px; cursor: pointer; font-family: var(--font-mono); font-size: var(--fs-2xs);">CLOSE</button>
         </div>
         <div style="padding: var(--space-3) var(--space-4);">
-          <input id="observer-picker-search" type="search" placeholder="Search 242 receiver profiles — org, id, or description..." autocomplete="off" spellcheck="false"
+          <input id="observer-picker-search" type="search" placeholder="Search 242 receiver profiles. Org, id, or description..." autocomplete="off" spellcheck="false"
             style="width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.35); border: 1px solid #1e2530; border-radius: 2px; color: var(--text); font-family: var(--font-body); font-size: var(--fs-sm); box-sizing: border-box;" />
           <div id="observer-picker-count" style="font-size: var(--fs-2xs); color: var(--text-dim); margin-top: 6px; font-family: var(--font-mono); letter-spacing: 0.08em;">${pool.length} profiles available</div>
         </div>
@@ -27931,7 +27931,7 @@ async function main() {
         </div>` : (hasTimeseries ? '' : `
         <div class="mc-row">
           <div class="mc-k">Dwell analysis</div>
-          <div class="mc-v mc-dim">No trajectory recording. Post-demo retrofit will backfill for all event types.</div>
+          <div class="mc-v mc-dim">No trajectory recording. A later update adds it for all event types.</div>
         </div>`);
       const flagsBlock = flags.length ? `
         <div class="mc-row">
@@ -28265,7 +28265,7 @@ async function main() {
       // it doesn't silently masquerade as an operator-initiated
       // escalation.
       const orphanChip = esc._isOrphanCascade
-        ? `<span class="esc-orphan-chip" title="Requester has no incoming escalation on this event — cascade rooted here as fallback">ORPHAN</span>`
+        ? `<span class="esc-orphan-chip" title="Requester has no incoming escalation on this event. Cascade rooted here as fallback">ORPHAN</span>`
         : '';
       const kids = _cascadeTree.childrenByParentId.get(esc.id) || [];
       return `
@@ -31566,7 +31566,7 @@ async function main() {
   // Admin-only maintenance action: withdraw a bogus closed event
   // (sensor artifact, duplicate, test residue) from the precedent
   // history index so it stops polluting "prior activity" counts and
-  // Agent B's precedent block. Deliberately NOT a delete — the event
+  // Agent B's precedent block. Deliberately NOT a delete. The event
   // and its Post-Incident Report remain untouched; only the history
   // index entry is removed. The annulment itself is audit-logged to
   // the feedback log (who, when, why). Receiver and operator tiers
@@ -31663,7 +31663,7 @@ async function main() {
       <div style="padding:6px 0;border-top:1px solid var(--border);font-size:var(--fs-2xs);">
         <div style="display:flex;gap:var(--space-2);"><span style="color:var(--text);flex:1 1 auto;">${a.destinationName}</span><span style="color:var(--text-dim);font-family:var(--font-mono);">${(a.receivedAt || '').slice(11,19)}Z</span></div>
         <div style="color:var(--text-dim);margin-top:2px;line-height:1.5;">"${a.text}"</div>
-        <div style="color:var(--text-dim);font-family:var(--font-mono);margin-top:2px;">— ${a.respondedBy}</div>
+        <div style="color:var(--text-dim);font-family:var(--font-mono);margin-top:2px;">, ${a.respondedBy}</div>
       </div>
     `).join('');
 
@@ -32008,7 +32008,7 @@ async function main() {
       : 'Position unknown';
     const insideCph = pos && _isInsideCphBbox(pos.lat, pos.lon);
     const threeDTip = insideCph
-      ? 'Copenhagen 3D city model (free, sovereign). Coming after demo.'
+      ? 'Copenhagen 3D city model (free, sovereign). Coming later.'
       : 'Paid EU 3D provider (Hexagon or Airbus). Coming after contract.';
     return `
       <div class="rws-map-shell">
@@ -33056,16 +33056,16 @@ async function main() {
       body = `Track ${event.id} was detected at ${siteName}. Classification is in progress, so its type and intent are not known yet.`;
       recommendation = 'Hold until the track is identified. This case updates by itself when it is.';
     } else if (isMissile) {
-      body = `Track ${event.id} shows a cruise-missile-class signature moving toward ${siteName} with ${conf}% confidence. Radio, acoustic, and visual sensors agree across ${event.sensorsTop?.length || 3} independent nodes. No matching flight plan on file. Approach vector suggests a low-altitude ingress from the southwest. Under a minute to the inner perimeter.`;
+      body = `Track ${event.id} shows a cruise-missile-class signature moving toward ${siteName} with ${conf}% confidence. Radiofrequency, acoustic, and visual sensors agree across ${event.sensorsTop?.length || 3} independent nodes. No matching flight plan on file. Approach vector suggests a low-altitude ingress from the southwest. Under a minute to the inner perimeter.`;
       recommendation = `Immediate national escalation warranted. Alert the on-call fighter squadron and prepare shelter posture at the affected site. Downstream agencies should acknowledge and stand by for coordination.`;
     } else if (isHostile) {
-      body = `Track ${event.id} looks like a hostile ${platform} approaching ${siteName} with ${conf}% confidence. Radio, acoustic, and visual sensors give consistent readings across ${event.sensorsTop?.length || 3} nodes. No matching transponder or filed flight plan. The behaviour pattern reads as deliberate rather than accidental commercial drift.`;
+      body = `Track ${event.id} looks like a hostile ${platform} approaching ${siteName} with ${conf}% confidence. Radiofrequency, acoustic, and visual sensors give consistent readings across ${event.sensorsTop?.length || 3} nodes. No matching transponder or filed flight plan. The behaviour pattern reads as deliberate rather than accidental commercial drift.`;
       recommendation = `Alert site security straight away. Loop in the local police district within the next minute or two. If the platform looks capable enough to suggest state-level intent, notify defence intelligence as well.`;
     } else if (isFriendly) {
       body = `Track ${event.id} looks like a friendly ${platform} at ${siteName} with ${conf}% confidence. The signature matches a registered inspection asset and cross-references cleanly against the active flight plan and operator schedule.`;
       recommendation = `Log for the audit record. No response action needed. Continue passive monitoring in case behaviour changes.`;
     } else {
-      body = `Track ${event.id} at ${siteName} sits at ${conf}% confidence. Sensor picture is mixed — radio, acoustic, and visual agree in part but not enough to lock a classification.`;
+      body = `Track ${event.id} at ${siteName} sits at ${conf}% confidence. Sensor picture is mixed. Radiofrequency, acoustic, and visual agree in part but not enough to lock a classification.`;
       recommendation = `Hold on classifying until another sensor read comes in. If the track persists past a minute, request additional optics from the nearest node.`;
     }
     return { body, recommendation, generatedAgo: 4 };
@@ -35108,7 +35108,7 @@ async function main() {
           toast('Regenerating synthesis via Mistral Large 2', 'info');
         }
       }
-      else if (action === 'map-layer-locked') { toast('3D layer is disabled for this demo. See project map architecture for the sovereign rollout plan.', 'info'); }
+      else if (action === 'map-layer-locked') { toast('The 3D layer is not enabled here yet.', 'info'); }
       else if (action === 'map-layer') { /* 2D active — no-op */ }
       else {
         // The chain above had no terminal branch, so an action string with
@@ -35297,7 +35297,7 @@ async function main() {
     }));
     if (ids.length) console.log(`[recording_store] pre-loaded ${ids.length} recording(s) into in-memory cache`);
   } catch (err) {
-    console.warn('[recording_store] boot-time migration/preload failed — sync recording reads may miss until first async ensureRecording call.', err);
+    console.warn('[recording_store] boot-time migration/preload failed. Sync recording reads may miss until first async ensureRecording call.', err);
   }
 
   console.log('ISR C2 Platform initialized. To wipe stored sim data: await window.__isr_clearAllSimData()');

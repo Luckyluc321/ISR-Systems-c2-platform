@@ -342,7 +342,7 @@ function _blockInvolvementSummary(role, event) {
         <span class="chapter-involvement-archetypes-hdr">Populated archetypes</span>
         ${populatedLabels.length
           ? populatedLabels.map(l => `<span class="chapter-involvement-arch-chip">${esc(l)}</span>`).join('')
-          : `<span class="chapter-involvement-arch-empty">none — the role touched the case but did not populate any archetype sub-section</span>`
+          : `<span class="chapter-involvement-arch-empty">none. The role touched the case but did not populate any archetype sub-section</span>`
         }
       </div>
     </section>`;

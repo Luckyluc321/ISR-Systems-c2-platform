@@ -429,7 +429,7 @@ export function streamCompletionValidated(messages, callbacks, opts = {}) {
             model_version: `${result.model_version || 'unknown'}-fallback`,
           });
         } else {
-          console.warn('[mistral] validation failed and no fallback provided — forwarding non-compliant output');
+          console.warn('[mistral] validation failed and no fallback provided. Forwarding non-compliant output');
           callbacks.onDone?.(result);
         }
       },

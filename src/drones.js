@@ -1731,7 +1731,7 @@ export const TEMPLATES = {
     classification: 'hostile',
     threat: 'high',
     platform: 'quadcopter',
-    droneType: '4x Sibiryachok-5 + 1x DJI Mavic 3 (recon formation)',
+    droneType: '4x Sibiryachok-5 + 1x DJI Mavic 3 (reconnaissance formation)',
     // HIGH, and deliberately so. A swarm reporting 14 to 17 per cent
     // says the network has no idea what it is looking at, which is the
     // opposite of the story. Five airframes holding a formation on a
@@ -1750,13 +1750,13 @@ export const TEMPLATES = {
       rfCarrier: '847 MHz right now, hopping between 720 and 1020 MHz on four of the emitters. The fifth is fixed at 5780 MHz.',
       rfBandwidth: 'Frequency hopping (FHSS) on four of the five. All four hop in step. The fifth holds a steady OcuSync link.',
       rfMatch: 'Four-airframe formation link + one OcuSync emitter, 94%',
-      modality: 'Fused. Radio, sound and camera combined into one estimate.',
+      modality: 'Fused. Radiofrequency, acoustics and visual combined into one estimate.',
       evidenceSize: '412 MB',
       // Short enough to read in three seconds. The reasoning sits in
       // noteDetail behind a Show more, because an operator scanning a
       // live panel needs the finding, not the argument for it.
       note: 'Five drones flying in formation from the Oresund to the 04R threshold, past the control tower. Four of them are hopping between 720 and 1020 MHz, all four in step. The fifth sits on one fixed frequency, 5780 MHz. All five are hostile.',
-      noteDetail: 'The frequency is what gives them away. Military drones are built to hop, and they do it low, between 700 and 1000 MHz. Drones you can buy sit at 2.4 and 5.8 GHz. A system that only listens there would hear one of these five. We hear all five because we listen across the whole spectrum.\n\nNothing in our library matches the hopping signal. We can see all four clearly. We cannot say what they are. The fifth is a Chinese quadcopter being flown for reconnaissance. It was bought rather than built, so it carries a stock radio we recognise in seconds. The difference is where they got the drone, not what they are doing with it.\n\nThis is one estimate, not three. Airport noise wrecks the sound channel and we still use it. The cameras lose them at range and pick them up again over the tower. None of the three would be enough on its own.',
+      noteDetail: 'The frequency is what gives them away. Military drones are built to hop, and they do it low, between 700 and 1000 MHz. Drones you can buy sit at 2.4 and 5.8 GHz. A system that only listens there would hear one of these five. We hear all five because we listen across the whole spectrum.\n\nNothing in our library matches the hopping signal. We can see all four clearly. We cannot say what they are. The fifth is a Chinese quadcopter being flown for reconnaissance. It was bought rather than built, so it carries a stock radiofrequency we recognise in seconds. The difference is where they got the drone, not what they are doing with it.\n\nThis is one estimate, not three. Airport noise wrecks the sound channel and we still use it. The cameras lose them at range and pick them up again over the tower. None of the three would be enough on its own.',
     },
     swarm: {
       size: 5,
@@ -1785,7 +1785,7 @@ export const TEMPLATES = {
         { role: 'wingman-BL', model: 'Sibiryachok-5',  rfMHz:  764, offset: { forward:  -54, right:  -36, up:  -3 } },
         { role: 'wingman-BR', model: 'Sibiryachok-5',  rfMHz:  905, offset: { forward:  -54, right:   36, up:  +2 } },
         { role: 'wingman-L',  model: 'Sibiryachok-5',  rfMHz:  977, offset: { forward: -102, right:  -72, up:  +5 } },
-        { role: 'overwatch',  model: 'DJI Mavic 3 (Chinese-built, military recon use)', rfMHz: 5780, offset: { forward: -138, right:   84, up: +17 } },
+        { role: 'overwatch',  model: 'DJI Mavic 3 (Chinese-built, military reconnaissance use)', rfMHz: 5780, offset: { forward: -138, right:   84, up: +17 } },
       ],
     },
     waypoints: [
@@ -2026,7 +2026,7 @@ export const TEMPLATES = {
       rfMatch: 'Loiter signature 71%',
       modality: 'RF passive + IR thermal',
       evidenceSize: '84.6 MB',
-      note: 'Tactical recon platform. Ingressed at 800 m, initial pass detected clearly by passive fused mesh. Climbed to 3,000 m loiter altitude, exceeding the sensor grid ceiling around 2 km. Track lost as it climbed past the passive-sensor detection envelope. Active radar hardware required for sustained detection above 2 km.',
+      note: 'Tactical reconnaissance platform. Ingressed at 800 m, initial pass detected clearly by passive fused mesh. Climbed to 3,000 m loiter altitude, exceeding the sensor grid ceiling around 2 km. Track lost as it climbed past the passive-sensor detection envelope. Active radar hardware required for sustained detection above 2 km.',
     },
     waypoints: _RECON_ROUTE,
     durationSec: Math.round(_RECON_ROUTE[_RECON_ROUTE.length - 1].tSec),
@@ -2462,7 +2462,7 @@ export const TEMPLATES = {
       { id: 'N15', confidence: 0.68 },
       { id: 'N13', confidence: 0.55 },
     ],
-    evidence: { rfCarrier: '433 MHz LoRa telemetry', rfMatch: 'Unknown transmitter, 62% pattern match to naval USV comms', modality: 'RF + acoustic (hull noise)', evidenceSize: '54.2 MB', note: 'Low altitude surface vessel. RF signature extremely small. Detected primarily by acoustic hull signature.' },
+    evidence: { rfCarrier: '433 MHz LoRa telemetry', rfMatch: 'Unknown transmitter, 62% pattern match to naval USV communications', modality: 'RF + acoustic (hull noise)', evidenceSize: '54.2 MB', note: 'Low altitude surface vessel. RF signature extremely small. Detected primarily by acoustic hull signature.' },
     waypoints: [
       { lat: 55.45000, lon: 8.48800, alt: 47, heading: 285, tSec: 0  },
       { lat: 55.45100, lon: 8.48000, alt: 47, heading: 285, tSec: 10 },
@@ -2625,7 +2625,7 @@ export const TEMPLATES = {
     classification: 'hostile',
     threat: 'high',
     platform: 'quadcopter',
-    droneType: '4x DJI Matrice formation (recon swarm)',
+    droneType: '4x DJI Matrice formation (reconnaissance swarm)',
     confidence: 0.88,
     confidenceTrend: 'Immediate 0.68 to 0.88 (multi-drone RF fingerprint + formation geometry)',
     contributingSensors: [
@@ -2777,7 +2777,7 @@ export const TEMPLATES = {
       { id: 'BLL-N08', confidence: 0.92 },
       { id: 'BLL-N06', confidence: 0.89 },
     ],
-    evidence: { rfCarrier: 'Passive, no active emitter', modality: 'RF + acoustic + visual', evidenceSize: '162 MB', note: 'CRITICAL. Cruise missile signature transiting BLL from S at 40m AGL. Bearing 000° consistent with direct impact on runway 09/27. No transponder, no comms.' },
+    evidence: { rfCarrier: 'Passive, no active emitter', modality: 'RF + acoustic + visual', evidenceSize: '162 MB', note: 'CRITICAL. Cruise missile signature transiting BLL from S at 40m AGL. Bearing 000° consistent with direct impact on runway 09/27. No transponder, no communications.' },
     waypoints: [
       { lat: 55.7180, lon: 9.15800, alt: 150, heading:   0, tSec:  0 },   // ingress from S at low alt
       { lat: 55.7280, lon: 9.15800, alt: 145, heading:   0, tSec:  6 },
@@ -2987,7 +2987,7 @@ export const TEMPLATES = {
     classification: 'unknown',
     threat: 'medium',
     platform: 'quadcopter',
-    droneType: 'DJI Mavic 3 (corporate recon suspected)',
+    droneType: 'DJI Mavic 3 (corporate reconnaissance suspected)',
     confidence: 0.71,
     confidenceTrend: 'Held 0.65 to 0.74',
     contributingSensors: [
@@ -3207,7 +3207,7 @@ Object.assign(TEMPLATES, {
     classification: 'hostile',
     threat: 'high',
     platform: 'quadcopter',
-    droneType: '5x DJI Matrice formation (recon swarm)',
+    droneType: '5x DJI Matrice formation (reconnaissance swarm)',
     confidence: 0.89,
     confidenceTrend: 'Immediate 0.72 to 0.89 (multi-drone RF fingerprint + formation geometry)',
     contributingSensors: [
@@ -3223,7 +3223,7 @@ Object.assign(TEMPLATES, {
       rfMatch: 'DJI Matrice 300 formation 89%',
       modality: 'RF + acoustic + visual',
       evidenceSize: '287 MB',
-      note: 'CRITICAL. Coordinated 5-drone formation crossing CPH airport airspace on E-W vector. Loose V pattern, 25 m/s cruise, 120 m AGL. Approach from Øresund. Recon profile: predictable pass over runway 04L, continues NW toward mainland Amager. Pattern consistent with peer-competitor reconnaissance doctrine.',
+      note: 'CRITICAL. Coordinated 5-drone formation crossing CPH airport airspace on E-W vector. Loose V pattern, 25 m/s cruise, 120 m AGL. Approach from Øresund. Reconnaissance profile: predictable pass over runway 04L, continues NW toward mainland Amager. Pattern consistent with peer-competitor reconnaissance doctrine.',
     },
     // 5-drone loose-V formation. Offsets are relative to lead drone in the
     // ground frame: `forward` = along heading vector, `right` = perpendicular
@@ -3396,7 +3396,7 @@ Object.assign(TEMPLATES, {
       classification: 'hostile',
       threat: 'high',
       platform: 'quadcopter',
-      droneType: '5x DJI Matrice formation (recon swarm) — cross-cued from CPH',
+      droneType: '5x DJI Matrice formation (reconnaissance swarm), cross-cued from CPH',
       confidence: 0.94,
       confidenceTrend: 'High confidence 0.94 on entry (RF fingerprint pre-loaded from CPH detection)',
       contributingSensors: [

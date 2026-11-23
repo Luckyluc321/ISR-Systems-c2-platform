@@ -42,7 +42,7 @@ const MANIFEST_SCHEMA = {
   customChecks: [
     (obj) => {
       const hasBoundary = BOUNDARY_ALIASES.some(name => Array.isArray(obj[name]) && obj[name].length >= 3);
-      return hasBoundary ? null : '$.boundary: required — declare via `boundary`, `perimeter`, or `siteBoundary` with at least 3 vertices';
+      return hasBoundary ? null : '$.boundary: required. Declare via `boundary`, `perimeter`, or `siteBoundary` with at least 3 vertices';
     },
   ],
   properties: {

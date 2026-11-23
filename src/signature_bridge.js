@@ -87,10 +87,10 @@ export function explainSignature(input) {
   const notes = [];
   if (!input) notes.push('input was null / undefined');
   else {
-    if (!input.nn_family) notes.push('no nn_family provided — defaulted to UNKNOWN');
-    else if (result.source === 'nn-off-list') notes.push(`nn_family '${input.nn_family}' not in FAMILIES enum — treated as UNKNOWN`);
-    if (input.nn_confidence == null) notes.push('no nn_confidence provided — coerced to 0');
-    if (!input.raw_signature) notes.push('no raw_signature provided — signature_hash is null (precedent retrieval will not group this detection)');
+    if (!input.nn_family) notes.push('no nn_family provided. Defaulted to UNKNOWN');
+    else if (result.source === 'nn-off-list') notes.push(`nn_family '${input.nn_family}' not in FAMILIES enum. Treated as UNKNOWN`);
+    if (input.nn_confidence == null) notes.push('no nn_confidence provided. Coerced to 0');
+    if (!input.raw_signature) notes.push('no raw_signature provided. Signature_hash is null (precedent retrieval will not group this detection)');
   }
   return { ...result, _debug: { notes } };
 }

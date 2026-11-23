@@ -308,7 +308,7 @@ export function emphasisForBranch(branch) {
     },
     region: {
       lead: 'Medical readiness',
-      focus: 'Ambulance standby, hospital triage prep, casualty count.',
+      focus: 'Ambulance standby, hospital triage preparation, casualty count.',
     },
     kommune: {
       lead: 'Municipal impact + public communication',

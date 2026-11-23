@@ -60,7 +60,7 @@ export const FAMILY_LIBRARY = {
     escalation_posture: 'immediate-national-tier',
     response_time_secs: 60,
     recommended_observers: ['pet', 'fe', 'forsvarskmd', 'flv-skrydstrup', 'flv-karup', 'rigspoliti', 'min-fors', 'min-just', 'nato-caoc-uedem'],
-    dispatch_hint: 'F-35 QRA priority. Ground evacuation of impact-radius sites. No visual-verify assets — this class is confirmed hostile on family label alone.',
+    dispatch_hint: 'F-35 QRA priority. Ground evacuation of impact-radius sites. No visual-verify assets. This class is confirmed hostile on family label alone.',
     attribution_elaboration: [
       'Iranian-manufactured Shahed-136 / Shahed-238 class. Widely fielded by state and non-state actors since 2022.',
       'Rotary-engine acoustic signature (70-90 Hz fundamental) is diagnostic; RF silent in cruise phase.',
@@ -74,7 +74,7 @@ export const FAMILY_LIBRARY = {
     escalation_posture: 'immediate-national-tier',
     response_time_secs: 30,
     recommended_observers: ['pet', 'fe', 'forsvarskmd', 'flv-skrydstrup', 'flv-karup', 'rigspoliti', 'min-fors', 'min-just', 'nato-caoc-uedem', 'agency-cfcs'],
-    dispatch_hint: 'F-35 QRA immediate. Alert NATO NATINAMDS via CAOC Uedem. No civilian dispatch — kinetic response only.',
+    dispatch_hint: 'F-35 QRA immediate. Alert NATO NATINAMDS via CAOC Uedem. No civilian dispatch. Kinetic response only.',
     attribution_elaboration: [
       'Jet-scream acoustic signature + high subsonic transit profile.',
       'Family covers Russian Kh-101 / Kh-55 / Kalibr class and Western analogues. Attribution requires signature-database match.',
@@ -88,7 +88,7 @@ export const FAMILY_LIBRARY = {
     escalation_posture: 'national-tier-briefing',
     response_time_secs: 300,
     recommended_observers: ['pet', 'fe', 'forsvarskmd', 'agency-cfcs', 'nato-caoc-uedem'],
-    dispatch_hint: 'Track only — kinetic intercept unlikely to be authorised for this class over Danish airspace. Log SATCOM signature for FE.',
+    dispatch_hint: 'Track only. Kinetic intercept unlikely to be authorised for this class over Danish airspace. Log SATCOM signature for FE.',
     attribution_elaboration: [
       'High-altitude long-endurance ISR platform. Ku/Ka-band SATCOM RF signature is diagnostic.',
       'Family covers reconnaissance drones (RQ-4 Global Hawk class, foreign equivalents). Foreign-actor tasking requires FE handoff.',
@@ -105,7 +105,7 @@ export const FAMILY_LIBRARY = {
     dispatch_hint: 'Treat as confirmed hostile. Air response priority. Ground evacuation of impact-radius sites. No visual-verify assets.',
     attribution_elaboration: [
       'Delta-wing autonomous airframe, silent RF profile common. Family covers non-Shahed loitering munitions.',
-      'Attribution ambiguous on family label alone — signature-database match required for state-actor call.',
+      'Attribution ambiguous on family label alone. Signature-database match required for state-actor call.',
     ],
     typical_kinematics: { cruise_speed_ms: 50, cruise_altitude_m: 1200, endurance_min: 240 },
   },
@@ -119,7 +119,7 @@ export const FAMILY_LIBRARY = {
     dispatch_hint: 'Police patrol dispatch + counter-drone electronic-warfare envelope. RF triangulation on OcuSync feed to trace operator.',
     attribution_elaboration: [
       'OcuSync 2.4/5.8 GHz OFDM transmission is diagnostic for DJI Matrice / Mavic / Phantom families.',
-      'Commercial platform — most incidents are unregistered hobby flights, but sensitive-site loiter warrants operator attribution via RF.',
+      'Commercial platform. Most incidents are unregistered hobby flights, but sensitive-site loiter warrants operator attribution via RF.',
     ],
     typical_kinematics: { cruise_speed_ms: 15, cruise_altitude_m: 120, endurance_min: 30 },
   },
@@ -147,7 +147,7 @@ export const FAMILY_LIBRARY = {
     dispatch_hint: 'Sub-DJI class, unspecified. Police patrol dispatch, EW envelope, operator search.',
     attribution_elaboration: [
       'High-whine acoustic + small visual silhouette. Family covers uncatalogued hobby drones.',
-      'Attribution rarely productive at this class — focus on operator apprehension via RF triangulation.',
+      'Attribution rarely productive at this class. Focus on operator apprehension via RF triangulation.',
     ],
     typical_kinematics: { cruise_speed_ms: 12, cruise_altitude_m: 60, endurance_min: 20 },
   },

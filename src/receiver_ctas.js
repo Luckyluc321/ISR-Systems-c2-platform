@@ -335,7 +335,7 @@ export function availableCTAsForReceiver(roleId, event, ctx = {}) {
       label: 'Deploy patrol', sub: 'Local district cars', icon: '▸', tone: 'accent',
       action: 'deploy-patrol',
       category: 'dispatch',
-      tooltip: 'Dispatches district patrol cars to the incident site. Confirms via radio when on scene.',
+      tooltip: 'Dispatches district patrol cars to the incident site. Confirms via radiofrequency when on scene.',
     });
     if (_siteAllowsAction(event, 'set-cordon')) ctas.push({
       label: 'Set up perimeter cordon', sub: 'Afspær området', icon: '⚑', tone: 'accent',
@@ -385,10 +385,10 @@ export function availableCTAsForReceiver(roleId, event, ctx = {}) {
   const isHaer = roleId.startsWith('haer-') || role.parentId === 'haeren';
   if (isActive && isForsvaretBranch && isHaer) {
     if (_siteAllowsAction(event, 'army-c-uas')) ctas.push({
-      label: 'Deploy army counter drone unit', sub: 'Radio frequency and electronic warfare', icon: '↗', tone: 'neutral',
+      label: 'Deploy army counter drone unit', sub: 'Radiofrequency and electronic warfare', icon: '↗', tone: 'neutral',
       action: 'army-c-uas',
       category: 'dispatch',
-      tooltip: 'Requests army counter drone unit deployment. Radio frequency jamming and electronic warfare capability.',
+      tooltip: 'Requests army counter drone unit deployment. Radiofrequency jamming and electronic warfare capability.',
     });
     if (_siteAllowsAction(event, 'army-ground')) ctas.push({
       label: 'Deploy ground force', sub: 'Rapid reinforcement', icon: '▲', tone: 'neutral',
@@ -473,7 +473,7 @@ export function availableCTAsForReceiver(roleId, event, ctx = {}) {
     });
     if (event.classification === 'hostile' && event.threat === 'high' && _siteAllowsAction(event, 'region-triage-prep')) {
       ctas.push({
-        label: 'Casualty triage prep', sub: 'Regional hospitals', icon: '✚', tone: 'danger',
+        label: 'Casualty triage preparation', sub: 'Regional hospitals', icon: '✚', tone: 'danger',
         action: 'region-triage-prep',
         category: 'dispatch',
         tooltip: 'Alerts regional hospitals to prepare mass-casualty triage.',

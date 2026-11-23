@@ -13,7 +13,7 @@ export const ADMIN = {
   id: 'admin-isr',
   kind: 'admin',
   org: 'ISR Systems',
-  label: 'Admin — ISR Systems',
+  label: 'Admin, ISR Systems',
   person: 'L. Flindt',
   initials: 'IS',
   logo: '/isr-logo.png',
@@ -163,7 +163,7 @@ export const RECEIVERS = [
   // ── Intelligence (standalone leaves) ────────────────────────────
   {
     id: 'pet', kind: 'receiver', type: 'parent',
-    org: 'PET', label: 'PET — Politiets Efterretningstjeneste',
+    org: 'PET', label: 'PET, Politiets Efterretningstjeneste',
     person: 'K. Larsen', initials: 'KL',
     scope: 'all-sites', destinationIds: ['cph-t2-pet', 'esb-t2-pet', 'hvg-t2-pet', 'bjk-t2-pet', 'ldg-t2-pet', 'kas-t2-pet', 'frv-t2-pet', 'aar-t2-pet'],
     // Holds its endpoint at every site (auto_destinations.js), not only the eight typed out above.
@@ -206,7 +206,7 @@ export const RECEIVERS = [
   // ══════════════════════════════════════════════════════════════
   {
     id: 'forsvaret', kind: 'receiver', type: 'parent',
-    org: 'Forsvaret', label: 'Forsvaret — Danish Defence',
+    org: 'Forsvaret', label: 'Forsvaret, Danish Defence',
     initials: 'FO',
     scope: 'all-sites',
     childrenIds: ['flyvevaabnet', 'haeren', 'sovaernet', 'sok'],
@@ -217,7 +217,7 @@ export const RECEIVERS = [
   {
     id: 'flyvevaabnet', kind: 'receiver', type: 'parent',
     parentId: 'forsvaret',
-    org: 'Flyvevåbnet', label: 'Flyvevåbnet — Danish Air Force',
+    org: 'Flyvevåbnet', label: 'Flyvevåbnet, Danish Air Force',
     initials: 'FV', scope: 'aviation',
     childrenIds: ['flv-skrydstrup', 'flv-karup', 'flv-aalborg', 'flv-karup-control', 'flv-karup-ops', 'flv-skalstrup', 'flv-flyverkommandoen', 'flv-naoc'],
     description: 'Danish Air Force branch. Select a base to drill in.',
@@ -249,7 +249,7 @@ export const RECEIVERS = [
   {
     id: 'haeren', kind: 'receiver', type: 'parent',
     parentId: 'forsvaret',
-    org: 'Hæren', label: 'Hæren — Danish Army',
+    org: 'Hæren', label: 'Hæren, Danish Army',
     initials: 'HA', scope: 'all-sites',
     childrenIds: ['haer-slagelse', 'haer-hovelte', 'haer-varde', 'haer-bornholm', 'haer-oksbol', 'haer-holstebro', 'haer-haderslev', 'haer-oksbol-artillery', 'haer-skive', 'haer-fredericia', 'haer-aalborg', 'haer-bornholm-regiment'],
     description: 'Danish Army branch. Select a garrison to drill in.',
@@ -309,7 +309,7 @@ export const RECEIVERS = [
   {
     id: 'sovaernet', kind: 'receiver', type: 'parent',
     parentId: 'forsvaret',
-    org: 'Søværnet', label: 'Søværnet — Danish Navy',
+    org: 'Søværnet', label: 'Søværnet, Danish Navy',
     initials: 'SO', scope: 'maritime',
     childrenIds: ['sov-frederikshavn', 'sov-korsor', 'sov-frederikshavn-3esk', 'sov-korsor-2esk', 'sov-fromands', 'sov-svk', 'sov-1-eskadre', 'sov-2-eskadre', 'sov-3-eskadre', 'sov-4-eskadre', 'sov-vbc', 'sov-nmoc', 'sov-vts-storebalt', 'sov-vts-oeresund', 'sov-dykker', 'sov-arktisk-kmd'],
     description: 'Danish Navy branch. Select a base to drill in.',
@@ -335,7 +335,7 @@ export const RECEIVERS = [
   {
     id: 'sok', kind: 'receiver', type: 'parent',
     parentId: 'forsvaret',
-    org: 'SOK', label: 'SOK — Special Operations Command',
+    org: 'SOK', label: 'SOK, Special Operations Command',
     initials: 'SK', scope: 'all-sites',
     childrenIds: ['sok-aalborg'],
     description: 'Special Operations Command. Select a unit to drill in.',
@@ -356,7 +356,7 @@ export const RECEIVERS = [
   // ══════════════════════════════════════════════════════════════
   {
     id: 'politi', kind: 'receiver', type: 'parent',
-    org: 'Politi', label: 'Politi — Danish Police',
+    org: 'Politi', label: 'Politi, Danish Police',
     initials: 'PO', scope: 'all-sites',
     // All 12 Danish police districts + Rigspolitiet + specialist units
     // (NSK, AKS) exposed in the parent picker so a police-role login
@@ -390,7 +390,7 @@ export const RECEIVERS = [
   {
     id: 'rigspoliti', kind: 'receiver', type: 'leaf',
     parentId: 'politi',
-    org: 'Rigspolitiet', label: 'Rigspolitiet — National Police HQ',
+    org: 'Rigspolitiet', label: 'Rigspolitiet, National Police HQ',
     person: 'M. Nielsen', initials: 'MN',
     scope: 'all-sites', destinationIds: ['cph-t3-rigspoliti', 'esb-t3-rigspoliti', 'hvg-t3-rigspoliti', 'bjk-t3-rigspoliti', 'ldg-t3-rigspoliti', 'kas-t3-rigspoliti', 'frv-t3-rigspoliti', 'aar-t3-rigspoliti'],
     // Holds its endpoint at every site (auto_destinations.js), not only the eight typed out above.
@@ -508,7 +508,7 @@ export const RECEIVERS = [
   // ── Politi specialty units ──────────────────────────────────────
   {
     id: 'politi-nsk', kind: 'receiver', type: 'parent', parentId: 'politi',
-    org: 'NSK', label: 'NSK — Nationalt Særligt Kriminalpoliti', initials: 'NS',
+    org: 'NSK', label: 'NSK, Nationalt Særligt Kriminalpoliti', initials: 'NS',
     scope: 'all-sites', destinationIds: [],
     childrenIds: ['rigspoliti-ncik'],
     description: 'National organised-crime + state-actor investigative unit. NCIK sits under NSK.',
@@ -533,7 +533,7 @@ export const RECEIVERS = [
   // ══════════════════════════════════════════════════════════════
   {
     id: 'brs', kind: 'receiver', type: 'parent',
-    org: 'Beredskabsstyrelsen', label: 'Beredskabsstyrelsen — Danish Emergency Mgmt',
+    org: 'Beredskabsstyrelsen', label: 'Beredskabsstyrelsen, Danish Emergency Mgmt',
     initials: 'BR', scope: 'all-sites',
     childrenIds: ['brs-hedehusene', 'brs-naestved', 'brs-herning', 'brs-haderslev', 'brs-allinge', 'brs-thisted', 'brs-kemisk', 'brs-nukleart'],
     description: 'BRS umbrella. National + 5 centre + specialist units.',
@@ -688,7 +688,7 @@ export const RECEIVERS = [
   },
   {
     id: 'agency-cfcs', kind: 'receiver', type: 'parent', parentId: 'fe',
-    org: 'CFCS', label: 'CFCS — Center for Cybersikkerhed', initials: 'CC',
+    org: 'CFCS', label: 'CFCS, Center for Cybersikkerhed', initials: 'CC',
     scope: 'national', destinationIds: [],
     childrenIds: ['agency-cfcs-netsikkerhed'],
     description: 'Cyber security agency. Transferred from FE to Ministry of Samfundssikkerhed (SAMSIK) 2024/2025. Observer on all critical infrastructure events.',
@@ -723,7 +723,7 @@ export const RECEIVERS = [
   // ══════════════════════════════════════════════════════════════
   {
     id: 'hjv', kind: 'receiver', type: 'parent',
-    org: 'Hjemmeværnet', label: 'Hjemmeværnet — Danish Home Guard',
+    org: 'Hjemmeværnet', label: 'Hjemmeværnet, Danish Home Guard',
     initials: 'HV', scope: 'all-sites',
     childrenIds: ['hjv-vest', 'hjv-ost', 'hjv-marine', 'hjv-flyver', 'hjv-marine-hq', 'hjv-flyver-hq', 'hjv-distrikt-nordjylland', 'hjv-distrikt-midtvestjyl', 'hjv-distrikt-ostjyl', 'hjv-distrikt-sydostjyl', 'hjv-distrikt-sonderjyl', 'hjv-distrikt-fyn', 'hjv-distrikt-kbh', 'hjv-distrikt-kbh-vestegn', 'hjv-distrikt-nordsj', 'hjv-distrikt-midtvestsj', 'hjv-distrikt-sydsj-lolland', 'hjv-distrikt-bornholm'],
     description: 'National volunteer defence umbrella. Guard + patrol reinforcement.',
@@ -752,7 +752,7 @@ export const RECEIVERS = [
     org: 'Flyverhjemmeværnet', label: 'Flyverhjemmeværnet', initials: 'HF',
     scope: 'aviation', destinationIds: [],
     childrenIds: ['hjv-flyver-hve220', 'hjv-flyver-hve221', 'hjv-flyver-hve223', 'hjv-flyver-hve225', 'hjv-flyver-hve227', 'hjv-flyver-hve228', 'hjv-flyver-hve230', 'hjv-flyver-fsd231', 'hjv-flyver-hve232', 'hjv-flyver-hve233', 'hjv-flyver-hve240', 'hjv-flyver-hve242', 'hjv-flyver-hve243', 'hjv-flyver-hve260', 'hjv-flyver-hve261', 'hjv-flyver-hve265', 'hjv-flyver-hve266', 'hjv-flyver-hve270', 'hjv-flyver-hve272', 'hjv-flyver-hve273', 'hjv-flyver-hve274', 'hjv-flyver-hve275', 'hjv-flyver-hve277', 'hjv-flyver-hve280', 'hjv-flyver-hve281', 'hjv-flyver-hve282', 'hjv-flyver-hve283', 'hjv-flyver-hve284', 'hjv-flyver-hve286'],
-    description: 'Air Home Guard. Airfield + air ops reinforcement. 29 eskadriller nationwide.',
+    description: 'Air Home Guard. Airfield + air operations reinforcement. 29 eskadriller nationwide.',
   },
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -1647,7 +1647,7 @@ export const RECEIVERS = [
   { id: 'haer-holstebro', kind: 'receiver', type: 'leaf', parentId: 'haeren',
   org: 'Hæren · Holstebro', label: 'Jyske Dragonregiment (Holstebro)', initials: 'JDR',
   scope: 'all-sites', destinationIds: [],
-  description: 'Jyske Dragonregiment, Dragonkasernen Holstebro. Armoured recon + Leopard 2A7.' },
+  description: 'Jyske Dragonregiment, Dragonkasernen Holstebro. Armoured reconnaissance + Leopard 2A7.' },
   { id: 'haer-haderslev', kind: 'receiver', type: 'leaf', parentId: 'haeren',
   org: 'Hæren · Haderslev', label: 'Slesvigske Fodregiment (Haderslev)', initials: 'SLF',
   scope: 'all-sites', destinationIds: [],
@@ -1677,11 +1677,11 @@ export const RECEIVERS = [
   { id: 'sov-frederikshavn-3esk', kind: 'receiver', type: 'leaf', parentId: 'sovaernet',
   org: 'Søværnet · 1. + 3. Eskadre', label: '1. + 3. Eskadre (Flådestation Frederikshavn)', initials: 'E13',
   scope: 'maritime', destinationIds: [],
-  description: '1. Eskadre (Arctic / Greenland / Færøerne SAR + suverænitet) + 3. Eskadre (domestic maritime defence) — both based Flådestation Frederikshavn.' },
+  description: '1. Eskadre (Arctic / Greenland / Færøerne SAR + suverænitet) + 3. Eskadre (domestic maritime defence), both based Flådestation Frederikshavn.' },
   { id: 'sov-korsor-2esk', kind: 'receiver', type: 'leaf', parentId: 'sovaernet',
   org: 'Søværnet · 2. Eskadre', label: '2. Eskadre (Flådestation Korsør)', initials: 'E2',
   scope: 'maritime', destinationIds: [],
-  description: '2. Eskadre — international/expeditionary operations. Flådestation Korsør.' },
+  description: '2. Eskadre. International/expeditionary operations. Flådestation Korsør.' },
   { id: 'sov-fromands', kind: 'receiver', type: 'leaf', parentId: 'sovaernet',
   org: 'Søværnet · Frømandskorpset', label: 'Frømandskorpset (Kongsøre)', initials: 'FRK',
   scope: 'maritime', destinationIds: [],
@@ -1689,9 +1689,9 @@ export const RECEIVERS = [
 
   // ── Flyvevåbnet (additional wings) ───────────────────────────────────────
   { id: 'flv-karup-ops', kind: 'receiver', type: 'leaf', parentId: 'flyvevaabnet',
-  org: 'Flyvevåbnet · Karup Ops Support', label: 'Operations Support Wing (Karup)', initials: 'OSW',
+  org: 'Flyvevåbnet · Karup Operations Support', label: 'Operations Support Wing (Karup)', initials: 'OSW',
   scope: 'aviation', destinationIds: [],
-  description: 'Operations Support Wing, Flyvestation Karup. Force-generation + deployable ops support.' },
+  description: 'Operations Support Wing, Flyvestation Karup. Force-generation + deployable operations support.' },
   { id: 'flv-skalstrup', kind: 'receiver', type: 'leaf', parentId: 'flyvevaabnet',
   org: 'Flyvevåbnet · Skalstrup', label: 'Air Defence Wing (Skalstrup)', initials: 'ADW',
   scope: 'aviation', destinationIds: [],
@@ -1802,8 +1802,8 @@ export const RECEIVERS = [
   { id: 'hjv-flyver-hve286', kind: 'receiver', type: 'leaf', parentId: 'hjv-flyver', org: 'FHV Eskadrille 286', label: 'HVE 286 Alssund (Kliplev)', initials: '286', scope: 'aviation', destinationIds: [], description: 'Flyverhjemmeværnseskadrille 286 Alssund.' },
 
   // ── Flyvevåbnet — Eskadriller + Wing HQs + NAOC ────────────────────────
-  { id: 'flv-flyverkommandoen', kind: 'receiver', type: 'leaf', parentId: 'flyvevaabnet', org: 'Flyverkommandoen', label: 'Flyverkommandoen (Karup)', initials: 'Flv', scope: 'aviation', destinationIds: [], description: 'Flyverkommandoen — Flyvevåbnets kommandostab. Flyvestation Karup. Under Forsvarskommandoen.' },
-  { id: 'flv-naoc', kind: 'receiver', type: 'leaf', parentId: 'flyvevaabnet', org: 'National Air Operations Centre', label: 'National Air Operations Centre (Karup)', initials: 'Ops', scope: 'aviation', destinationIds: [], description: 'National Air Operations Centre — Danmarks nationale luftoperationscenter. Sidder i Operationsafdelingen under Flyverkommandoen, Flyvestation Karup.' },
+  { id: 'flv-flyverkommandoen', kind: 'receiver', type: 'leaf', parentId: 'flyvevaabnet', org: 'Flyverkommandoen', label: 'Flyverkommandoen (Karup)', initials: 'Flv', scope: 'aviation', destinationIds: [], description: 'Flyverkommandoen, Flyvevåbnets kommandostab. Flyvestation Karup. Under Forsvarskommandoen.' },
+  { id: 'flv-naoc', kind: 'receiver', type: 'leaf', parentId: 'flyvevaabnet', org: 'National Air Operations Centre', label: 'National Air Operations Centre (Karup)', initials: 'Ops', scope: 'aviation', destinationIds: [], description: 'National Air Operations Centre, Danmarks nationale luftoperationscenter. Sidder i Operationsafdelingen under Flyverkommandoen, Flyvestation Karup.' },
   { id: 'flv-esk-727', kind: 'receiver', type: 'leaf', parentId: 'flv-skrydstrup', org: 'Eskadrille 727', label: 'Eskadrille 727 (F-35, Skrydstrup)', initials: '727', scope: 'aviation', destinationIds: [], description: 'Eskadrille 727, F-35 Lightning II, Fighter Wing Skrydstrup. F-16 formally retired 18 Jan 2026.' },
   { id: 'flv-esk-722', kind: 'receiver', type: 'leaf', parentId: 'flv-karup', org: 'Eskadrille 722', label: 'Eskadrille 722 (EH-101, Karup)', initials: '722', scope: 'aviation', destinationIds: [], description: 'Eskadrille 722, EH-101 Merlin SAR + tactical transport, Helicopter Wing Karup.' },
   { id: 'flv-esk-723', kind: 'receiver', type: 'leaf', parentId: 'flv-karup', org: 'Eskadrille 723', label: 'Eskadrille 723 (MH-60R, Karup)', initials: '723', scope: 'aviation', destinationIds: [], description: 'Eskadrille 723, MH-60R Seahawk, Helicopter Wing Karup.' },
@@ -1812,54 +1812,54 @@ export const RECEIVERS = [
   { id: 'flv-esk-515', kind: 'receiver', type: 'leaf', parentId: 'flv-karup-control', org: 'Eskadrille 515', label: 'Eskadrille 515 (AIS, Værløse)', initials: '515', scope: 'aviation', destinationIds: [], description: 'Eskadrille 515, Aeronautical Information Service (AIS), Flyvestation Værløse. Air Control Wing.' },
 
   // ── Søværnet — Eskadrer + specialized centres ───────────────────────────
-  { id: 'sov-svk', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Søværnskommandoen', label: 'Søværnskommandoen (Karup)', initials: 'Søv', scope: 'maritime', destinationIds: [], description: 'Søværnskommandoen — Søværnets kommandostab. Flyvestation Karup. Efterfølger til Marinestaben (2019).' },
+  { id: 'sov-svk', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Søværnskommandoen', label: 'Søværnskommandoen (Karup)', initials: 'Søv', scope: 'maritime', destinationIds: [], description: 'Søværnskommandoen, Søværnets kommandostab. Flyvestation Karup. Efterfølger til Marinestaben (2019).' },
   { id: 'sov-1-eskadre', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Søværnet · 1. Eskadre', label: '1. Eskadre (Frederikshavn)', initials: '1E', scope: 'maritime', destinationIds: [], description: '1. Eskadre — national/inspection ships, Kongeskibet Dannebrog, opmålere. Flådestation Frederikshavn.' },
   { id: 'sov-2-eskadre', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Søværnet · 2. Eskadre', label: '2. Eskadre (Korsør)', initials: '2E', scope: 'maritime', destinationIds: [], description: '2. Eskadre — fregatter, minerydning, Dykkertjenesten. Flådestation Korsør.' },
   { id: 'sov-3-eskadre', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Søværnet · 3. Eskadre', label: '3. Eskadre (Frederikshavn)', initials: '3E', scope: 'maritime', destinationIds: [], description: '3. Eskadre — national opgaver, drift af flådestationer + overvågning. Flådestation Frederikshavn.' },
   { id: 'sov-4-eskadre', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Søværnet · 4. Eskadre', label: '4. Eskadre (uddannelse, distribueret)', initials: '4E', scope: 'maritime', destinationIds: [], description: '4. Eskadre — Søværnets uddannelseseskadre. Staff distributed across Frederikshavn, København, Korsør, Karup, Sjællands Odde.' },
-  { id: 'sov-vbc', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Center for Våben', label: 'Center for Våben (Sjællands Odde)', initials: 'Våb', scope: 'maritime', destinationIds: [], description: 'Center for Våben — Søværnets våbencenter. Gniben, 4583 Sjællands Odde. Tidligere Artilleriskolen.' },
-  { id: 'sov-nmoc', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Nationalt Maritimt Operationscenter', label: 'Nationalt Maritimt Operationscenter (Frederikshavn)', initials: 'Mar', scope: 'maritime', destinationIds: [], description: 'Nationalt Maritimt Operationscenter — Søværnets nationale maritime operationscenter. Flådestation Frederikshavn.' },
+  { id: 'sov-vbc', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Center for Våben', label: 'Center for Våben (Sjællands Odde)', initials: 'Våb', scope: 'maritime', destinationIds: [], description: 'Center for Våben, Søværnets våbencenter. Gniben, 4583 Sjællands Odde. Tidligere Artilleriskolen.' },
+  { id: 'sov-nmoc', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Nationalt Maritimt Operationscenter', label: 'Nationalt Maritimt Operationscenter (Frederikshavn)', initials: 'Mar', scope: 'maritime', destinationIds: [], description: 'Nationalt Maritimt Operationscenter, Søværnets nationale maritime operationscenter. Flådestation Frederikshavn.' },
   { id: 'sov-vts-storebalt', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Skibstrafikcenter Storebælt', label: 'Skibstrafikcenter Storebælt (Korsør)', initials: 'Str', scope: 'maritime', destinationIds: [], description: 'Skibstrafikcenter Storebælt (Vessel Traffic Service). Flådestation Korsør.' },
   { id: 'sov-vts-oeresund', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Skibstrafikcenter Øresund', label: 'Skibstrafikcenter Øresund (DK/SE fælles)', initials: 'Øre', scope: 'maritime', destinationIds: [], description: 'Skibstrafikcenter Øresund (Vessel Traffic Service). Fælles dansk/svensk drift.' },
   { id: 'sov-dykker', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Søværnets Dykkertjeneste', label: 'Søværnets Dykkertjeneste (Korsør)', initials: 'Dyk', scope: 'maritime', destinationIds: [], description: 'Søværnets Dykkertjeneste. Flådestation Korsør.' },
   { id: 'sov-arktisk-kmd', kind: 'receiver', type: 'leaf', parentId: 'sovaernet', org: 'Arktisk Kommando', label: 'Arktisk Kommando (Nuuk)', initials: 'Ark', scope: 'maritime', destinationIds: [], description: 'Arktisk Kommando. Nuuk, Grønland. Joint kommando, primært maritim.' },
 
   // ── Special police units (Rigspoliti + PET) ──────────────────────────────
-  { id: 'rigspoliti-nkc', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'Nationalt Kriminalteknisk Center', label: 'Nationalt Kriminalteknisk Center (Ejby, Glostrup)', initials: 'Krim', scope: 'all-sites', destinationIds: [], description: 'Nationalt Kriminalteknisk Center — under Rigspolitiet / Nationalt Særligt Kriminalpoliti. Ejby Industrivej 125-135, Glostrup.' },
-  { id: 'rigspoliti-nc3', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'Nationalt Cyber Crime Center', label: 'Nationalt Cyber Crime Center (Ejby, Glostrup)', initials: 'Cyb', scope: 'all-sites', destinationIds: [], description: 'Nationalt Cyber Crime Center — Rigspolitiet, co-lokaliseret med Nationalt Kriminalteknisk Center. Delvis sammenlægning med National Center for IT-relateret økonomisk Kriminalitet slut 2024.' },
+  { id: 'rigspoliti-nkc', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'Nationalt Kriminalteknisk Center', label: 'Nationalt Kriminalteknisk Center (Ejby, Glostrup)', initials: 'Krim', scope: 'all-sites', destinationIds: [], description: 'Nationalt Kriminalteknisk Center. Under Rigspolitiet / Nationalt Særligt Kriminalpoliti. Ejby Industrivej 125-135, Glostrup.' },
+  { id: 'rigspoliti-nc3', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'Nationalt Cyber Crime Center', label: 'Nationalt Cyber Crime Center (Ejby, Glostrup)', initials: 'Cyb', scope: 'all-sites', destinationIds: [], description: 'Nationalt Cyber Crime Center, Rigspolitiet, co-lokaliseret med Nationalt Kriminalteknisk Center. Delvis sammenlægning med National Center for IT-relateret økonomisk Kriminalitet slut 2024.' },
   { id: 'rigspoliti-ncik', kind: 'receiver', type: 'leaf', parentId: 'politi-nsk', org: 'National Center for IT-relateret økonomisk Kriminalitet', label: 'National Center for IT-relateret økonomisk Kriminalitet', initials: 'ITØ', scope: 'all-sites', destinationIds: [], description: 'National Center for IT-relateret økonomisk Kriminalitet. Under Nationalt Særligt Kriminalpoliti.' },
   { id: 'rigspoliti-sirene', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'SIRENE-kontoret Danmark', label: 'SIRENE-kontoret Danmark (Rigspolitiet)', initials: 'Sir', scope: 'all-sites', destinationIds: [], description: 'SIRENE-kontoret Danmark (Supplementary Information Request at the National Entries). Interpol- og Europol-nationale enheder, co-lokaliseret.' },
   { id: 'rigspoliti-dvi', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'ID-beredskabet', label: 'ID-beredskabet (identifikation af omkomne)', initials: 'ID', scope: 'all-sites', destinationIds: [], description: 'ID-beredskabet — identifikation af omkomne ved katastrofer. Rigspolitiet / Nationalt Kriminalteknisk Center.' },
   { id: 'rigspoliti-hundetjeneste', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'Politiets Hundetjeneste', label: 'Politiets Hundetjeneste (national)', initials: 'Hund', scope: 'all-sites', destinationIds: [], description: 'National patruljehundetjeneste. Rigspolitiet.' },
-  { id: 'kbh-politi-rytteri', kind: 'receiver', type: 'leaf', parentId: 'politi-kbh', org: 'Rytteriafdelingen', label: 'Rytteriafdelingen (Københavns Politi)', initials: 'Ryt', scope: 'all-sites', destinationIds: [], description: 'Københavns Politis Rytteriafdeling — organisatorisk under Københavns Politi, national beredent afdeling, København-baseret med landsdækkende indsæt.' },
-  { id: 'rigspoliti-politiskolen', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'Politiskolen', label: 'Politiskolen (Brøndby og Vejle)', initials: 'Skol', scope: 'all-sites', destinationIds: [], description: 'Politiskolen — uddannelsescenter Øst i Brøndby og uddannelsescenter Vest i Vejle. Grunduddannelse og rekruttering.' },
-  { id: 'pet-cta', kind: 'receiver', type: 'leaf', parentId: 'pet', org: 'Center for Terroranalyse', label: 'Center for Terroranalyse (PET-drevet)', initials: 'Ter', scope: 'all-sites', destinationIds: [], description: 'Center for Terroranalyse — fusionscenter bemandet af Politiets Efterretningstjeneste, Forsvarets Efterretningstjeneste, Udenrigsministeriet og Beredskabsstyrelsen.' },
-  { id: 'pet-livvagt', kind: 'receiver', type: 'leaf', parentId: 'pet', org: 'Livvagtsstyrken', label: 'Livvagtsstyrken (Politiets Efterretningstjeneste)', initials: 'Liv', scope: 'all-sites', destinationIds: [], description: 'Livvagtsstyrken — personbeskyttelsesenhed under Politiets Efterretningstjeneste.' },
+  { id: 'kbh-politi-rytteri', kind: 'receiver', type: 'leaf', parentId: 'politi-kbh', org: 'Rytteriafdelingen', label: 'Rytteriafdelingen (Københavns Politi)', initials: 'Ryt', scope: 'all-sites', destinationIds: [], description: 'Københavns Politis Rytteriafdeling. Organisatorisk under Københavns Politi, national beredent afdeling, København-baseret med landsdækkende indsæt.' },
+  { id: 'rigspoliti-politiskolen', kind: 'receiver', type: 'leaf', parentId: 'politi', org: 'Politiskolen', label: 'Politiskolen (Brøndby og Vejle)', initials: 'Skol', scope: 'all-sites', destinationIds: [], description: 'Politiskolen. Uddannelsescenter Øst i Brøndby og uddannelsescenter Vest i Vejle. Grunduddannelse og rekruttering.' },
+  { id: 'pet-cta', kind: 'receiver', type: 'leaf', parentId: 'pet', org: 'Center for Terroranalyse', label: 'Center for Terroranalyse (PET-drevet)', initials: 'Ter', scope: 'all-sites', destinationIds: [], description: 'Center for Terroranalyse. Fusionscenter bemandet af Politiets Efterretningstjeneste, Forsvarets Efterretningstjeneste, Udenrigsministeriet og Beredskabsstyrelsen.' },
+  { id: 'pet-livvagt', kind: 'receiver', type: 'leaf', parentId: 'pet', org: 'Livvagtsstyrken', label: 'Livvagtsstyrken (Politiets Efterretningstjeneste)', initials: 'Liv', scope: 'all-sites', destinationIds: [], description: 'Livvagtsstyrken. Personbeskyttelsesenhed under Politiets Efterretningstjeneste.' },
 
   // ── Cyber + intel extensions ─────────────────────────────────────────────
   { id: 'agency-samsik', kind: 'receiver', type: 'leaf', org: 'Styrelsen for Samfundssikkerhed', label: 'Styrelsen for Samfundssikkerhed', initials: 'Sam', scope: 'all-sites', destinationIds: [], description: 'Styrelsen for Samfundssikkerhed under Ministerium for Samfundssikkerhed og Beredskab. Center for Cybersikkerhed overført til ministeriet aug. 2024, indfusioneret i Styrelsen for Samfundssikkerhed jan./mar. 2025.' },
-  { id: 'agency-cfcs-netsikkerhed', kind: 'receiver', type: 'leaf', parentId: 'agency-cfcs', org: 'Netsikkerhedstjenesten', label: 'Netsikkerhedstjenesten (Forsvarets Efterretningstjeneste)', initials: 'Net', scope: 'all-sites', destinationIds: [], description: 'Netsikkerhedstjenesten — den operative defensive cyberenhed under Center for Cybersikkerhed. Forbliver i Forsvarets Efterretningstjeneste.' },
-  { id: 'agency-digst', kind: 'receiver', type: 'leaf', org: 'Digitaliseringsstyrelsen', label: 'Digitaliseringsstyrelsen (kompetent NIS2-myndighed)', initials: 'Dig', scope: 'all-sites', destinationIds: [], description: 'Digitaliseringsstyrelsen — kompetent myndighed for digital sektor under NIS2-direktivet. Ministeriet for Digitalisering.' },
-  { id: 'agency-datatilsynet', kind: 'receiver', type: 'leaf', org: 'Datatilsynet', label: 'Datatilsynet (dansk databeskyttelsesmyndighed)', initials: 'Dat', scope: 'all-sites', destinationIds: [], description: 'Datatilsynet — dansk databeskyttelsesmyndighed. Uafhængig tilsynsmyndighed under Justitsministeriet.' },
-  { id: 'cert-dkcert', kind: 'receiver', type: 'leaf', org: 'DKCERT', label: 'DKCERT (uddannelsessektorens sikkerhedsteam)', initials: 'CERT', scope: 'all-sites', destinationIds: [], description: 'DeiC Sikkerhed / DKCERT — computerberedskabsteam for uddannelses- og forskningssektoren. Hostet på DTU.' },
+  { id: 'agency-cfcs-netsikkerhed', kind: 'receiver', type: 'leaf', parentId: 'agency-cfcs', org: 'Netsikkerhedstjenesten', label: 'Netsikkerhedstjenesten (Forsvarets Efterretningstjeneste)', initials: 'Net', scope: 'all-sites', destinationIds: [], description: 'Netsikkerhedstjenesten. Den operative defensive cyberenhed under Center for Cybersikkerhed. Forbliver i Forsvarets Efterretningstjeneste.' },
+  { id: 'agency-digst', kind: 'receiver', type: 'leaf', org: 'Digitaliseringsstyrelsen', label: 'Digitaliseringsstyrelsen (kompetent NIS2-myndighed)', initials: 'Dig', scope: 'all-sites', destinationIds: [], description: 'Digitaliseringsstyrelsen. Kompetent myndighed for digital sektor under NIS2-direktivet. Ministeriet for Digitalisering.' },
+  { id: 'agency-datatilsynet', kind: 'receiver', type: 'leaf', org: 'Datatilsynet', label: 'Datatilsynet (dansk databeskyttelsesmyndighed)', initials: 'Dat', scope: 'all-sites', destinationIds: [], description: 'Datatilsynet. Dansk databeskyttelsesmyndighed. Uafhængig tilsynsmyndighed under Justitsministeriet.' },
+  { id: 'cert-dkcert', kind: 'receiver', type: 'leaf', org: 'DKCERT', label: 'DKCERT (uddannelsessektorens sikkerhedsteam)', initials: 'CERT', scope: 'all-sites', destinationIds: [], description: 'DeiC Sikkerhed / DKCERT. Computerberedskabsteam for uddannelses- og forskningssektoren. Hostet på DTU.' },
 
   // ── Aviation regulator + Naviair towers ──────────────────────────────────
-  { id: 'agency-traf-luftfart', kind: 'receiver', type: 'leaf', parentId: 'agency-traf', org: 'Trafikstyrelsen — Luftfart', label: 'Trafikstyrelsen — Luftfart', initials: 'Luft', scope: 'aviation', destinationIds: [], description: 'Trafikstyrelsen — Luftfartsområdet (tidligere Statens Luftfartsvæsen / dansk civil luftfartsmyndighed).' },
-  { id: 'agency-traf-jernbane', kind: 'receiver', type: 'leaf', parentId: 'agency-traf', org: 'Trafikstyrelsen — Jernbane', label: 'Trafikstyrelsen — Jernbanesikkerhed', initials: 'Jern', scope: 'all-sites', destinationIds: [], description: 'Trafikstyrelsen — Jernbanesikkerhed. Regulator for jernbanesikkerhed.' },
-  { id: 'agency-traf-havne', kind: 'receiver', type: 'leaf', parentId: 'agency-traf', org: 'Trafikstyrelsen — Havne', label: 'Trafikstyrelsen — Havneområde', initials: 'Havn', scope: 'maritime', destinationIds: [], description: 'Trafikstyrelsen — arbejdsområde Havne (kompetent havnemyndighed; ikke en formel afdeling i organisationsdiagrammet).' },
-  { id: 'agency-havarikommission', kind: 'receiver', type: 'leaf', org: 'Havarikommissionen', label: 'Havarikommissionen (luftfart og jernbane)', initials: 'Hav', scope: 'all-sites', destinationIds: [], description: 'Havarikommissionen — undersøgelseskommission for luftfarts- og jernbaneulykker.' },
-  { id: 'agency-naviair', kind: 'receiver', type: 'parent', org: 'Naviair', label: 'Naviair (dansk lufttrafiktjeneste)', initials: 'Nav', scope: 'aviation', childrenIds: ['agency-naviair-acc-cph', 'agency-naviair-twr-cph', 'agency-naviair-twr-bll', 'agency-naviair-twr-aal', 'agency-naviair-twr-aar', 'agency-naviair-twr-rke', 'agency-naviair-twr-rnn'], description: 'Naviair — dansk lufttrafiktjenesteudbyder (Danish Air Navigation Service Provider).' },
-  { id: 'agency-naviair-acc-cph', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair — Kontrolcentral København', label: 'Kontrolcentral København (Kastrup)', initials: 'Cen', scope: 'aviation', destinationIds: [], description: 'Naviair Områdekontrolcentral og indflyvningskontrol Kastrup.' },
-  { id: 'agency-naviair-twr-cph', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair — Tårn København', label: 'Tårn Københavns Lufthavn (EKCH)', initials: 'Kbh', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKCH.' },
-  { id: 'agency-naviair-twr-bll', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair — Tårn Billund', label: 'Tårn Billund Lufthavn (EKBI)', initials: 'Bll', scope: 'aviation', destinationIds: [], description: 'Naviair fjerntårnscenter og aerodromkontroltårn Billund (EKBI).' },
-  { id: 'agency-naviair-twr-aal', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair — Tårn Aalborg', label: 'Tårn Aalborg Lufthavn (EKYT)', initials: 'Aal', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKYT og indflyvningskontrol Aalborg.' },
-  { id: 'agency-naviair-twr-aar', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair — Tårn Aarhus', label: 'Tårn Aarhus Lufthavn (EKAH)', initials: 'Aar', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKAH, Tirstrup.' },
-  { id: 'agency-naviair-twr-rke', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair — Tårn Roskilde', label: 'Tårn Roskilde Lufthavn (EKRK)', initials: 'Rke', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKRK.' },
-  { id: 'agency-naviair-twr-rnn', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair — Tårn Bornholm', label: 'Tårn Bornholm Lufthavn (EKRN)', initials: 'Bor', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKRN, Rønne.' },
+  { id: 'agency-traf-luftfart', kind: 'receiver', type: 'leaf', parentId: 'agency-traf', org: 'Trafikstyrelsen, Luftfart', label: 'Trafikstyrelsen, Luftfart', initials: 'Luft', scope: 'aviation', destinationIds: [], description: 'Trafikstyrelsen, Luftfartsområdet (tidligere Statens Luftfartsvæsen / dansk civil luftfartsmyndighed).' },
+  { id: 'agency-traf-jernbane', kind: 'receiver', type: 'leaf', parentId: 'agency-traf', org: 'Trafikstyrelsen, Jernbane', label: 'Trafikstyrelsen, Jernbanesikkerhed', initials: 'Jern', scope: 'all-sites', destinationIds: [], description: 'Trafikstyrelsen, Jernbanesikkerhed. Regulator for jernbanesikkerhed.' },
+  { id: 'agency-traf-havne', kind: 'receiver', type: 'leaf', parentId: 'agency-traf', org: 'Trafikstyrelsen, Havne', label: 'Trafikstyrelsen, Havneområde', initials: 'Havn', scope: 'maritime', destinationIds: [], description: 'Trafikstyrelsen. Arbejdsområde Havne (kompetent havnemyndighed; ikke en formel afdeling i organisationsdiagrammet).' },
+  { id: 'agency-havarikommission', kind: 'receiver', type: 'leaf', org: 'Havarikommissionen', label: 'Havarikommissionen (luftfart og jernbane)', initials: 'Hav', scope: 'all-sites', destinationIds: [], description: 'Havarikommissionen. Undersøgelseskommission for luftfarts- og jernbaneulykker.' },
+  { id: 'agency-naviair', kind: 'receiver', type: 'parent', org: 'Naviair', label: 'Naviair (dansk lufttrafiktjeneste)', initials: 'Nav', scope: 'aviation', childrenIds: ['agency-naviair-acc-cph', 'agency-naviair-twr-cph', 'agency-naviair-twr-bll', 'agency-naviair-twr-aal', 'agency-naviair-twr-aar', 'agency-naviair-twr-rke', 'agency-naviair-twr-rnn'], description: 'Naviair. Dansk lufttrafiktjenesteudbyder (Danish Air Navigation Service Provider).' },
+  { id: 'agency-naviair-acc-cph', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair, Kontrolcentral København', label: 'Kontrolcentral København (Kastrup)', initials: 'Cen', scope: 'aviation', destinationIds: [], description: 'Naviair Områdekontrolcentral og indflyvningskontrol Kastrup.' },
+  { id: 'agency-naviair-twr-cph', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair, Tårn København', label: 'Tårn Københavns Lufthavn (EKCH)', initials: 'Kbh', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKCH.' },
+  { id: 'agency-naviair-twr-bll', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair, Tårn Billund', label: 'Tårn Billund Lufthavn (EKBI)', initials: 'Bll', scope: 'aviation', destinationIds: [], description: 'Naviair fjerntårnscenter og aerodromkontroltårn Billund (EKBI).' },
+  { id: 'agency-naviair-twr-aal', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair, Tårn Aalborg', label: 'Tårn Aalborg Lufthavn (EKYT)', initials: 'Aal', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKYT og indflyvningskontrol Aalborg.' },
+  { id: 'agency-naviair-twr-aar', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair, Tårn Aarhus', label: 'Tårn Aarhus Lufthavn (EKAH)', initials: 'Aar', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKAH, Tirstrup.' },
+  { id: 'agency-naviair-twr-rke', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair, Tårn Roskilde', label: 'Tårn Roskilde Lufthavn (EKRK)', initials: 'Rke', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKRK.' },
+  { id: 'agency-naviair-twr-rnn', kind: 'receiver', type: 'leaf', parentId: 'agency-naviair', org: 'Naviair, Tårn Bornholm', label: 'Tårn Bornholm Lufthavn (EKRN)', initials: 'Bor', scope: 'aviation', destinationIds: [], description: 'Naviair aerodromkontroltårn EKRN, Rønne.' },
 
   // ── Maritime regulators + rescue coordination ────────────────────────────
   { id: 'agency-jrcc-dk', kind: 'receiver', type: 'leaf', org: 'Fælles Redningskoordineringscenter Danmark', label: 'Fælles Redningskoordineringscenter (Aarhus)', initials: 'Red', scope: 'maritime', destinationIds: [], description: 'Fælles Redningskoordineringscenter Danmark (Joint Rescue Coordination Centre), Aarhus (Marinestabens bunker). Drevet af Søværnet og Flyvevåbnet.' },
-  { id: 'agency-danpilot', kind: 'receiver', type: 'leaf', org: 'DanPilot', label: 'DanPilot (statslig lodstjeneste)', initials: 'Lod', scope: 'maritime', destinationIds: [], description: 'DanPilot — statsejet lodstjeneste.' },
+  { id: 'agency-danpilot', kind: 'receiver', type: 'leaf', org: 'DanPilot', label: 'DanPilot (statslig lodstjeneste)', initials: 'Lod', scope: 'maritime', destinationIds: [], description: 'DanPilot. Statsejet lodstjeneste.' },
   { id: 'agency-dmaib', kind: 'receiver', type: 'leaf', org: 'Havarikommissionen for Søfart', label: 'Havarikommissionen for Søfart', initials: 'HKS', scope: 'maritime', destinationIds: [], description: 'Havarikommissionen for Søfart (Danish Maritime Accident Investigation Board).' },
 
   // ── Emergency alarm centrals + AMK (regional pre-hospital dispatch) ─────
@@ -1867,22 +1867,22 @@ export const RECEIVERS = [
   { id: 'alarm-112-slagelse', kind: 'receiver', type: 'leaf', org: 'Alarmcentral 112 Slagelse', label: 'Alarmcentral 112 Slagelse (Rigspolitiet)', initials: 'Sla', scope: 'regional', destinationIds: [], meta: { region: 'region-sjl' }, description: 'Alarmcentral 112 Slagelse, drevet af Rigspolitiet. Dækker Sjælland, Fyn og øerne.' },
   { id: 'alarm-112-aarhus', kind: 'receiver', type: 'leaf', org: 'Alarmcentral 112 Aarhus', label: 'Alarmcentral 112 Aarhus (Rigspolitiet)', initials: 'Aar', scope: 'regional', destinationIds: [], meta: { region: 'region-midt' }, description: 'Alarmcentral 112 Aarhus, drevet af Rigspolitiet. Dækker Jylland.' },
   // Site-independent consequence destination. See brs-hedehusene above.
-  { id: 'amk-hovedstaden', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Hovedstaden', label: 'Akutmedicinsk Koordinationscenter Hovedstaden (Ballerup)', initials: 'Hov', scope: 'regional', destinationIds: ['amk-hovedstaden'], meta: { region: 'region-hst' }, description: 'Akutmedicinsk Koordinationscenter — regional præhospital koordinering og ambulancetjeneste. Region Hovedstaden, Ballerup (Akutberedskabet).' },
-  { id: 'amk-sjaelland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Sjælland', label: 'Akutmedicinsk Koordinationscenter Sjælland (Næstved)', initials: 'Sjæ', scope: 'regional', destinationIds: ['amk-sjaelland'], meta: { region: 'region-sjl' }, description: 'Akutmedicinsk Koordinationscenter — regional præhospital koordinering og ambulancetjeneste. Region Sjælland, Præhospitalt Center, Næstved (moved from Slagelse in 2019).' },
-  { id: 'amk-syddanmark', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Syddanmark', label: 'Akutmedicinsk Koordinationscenter Syddanmark (Odense)', initials: 'Syd', scope: 'regional', destinationIds: ['amk-syddanmark'], meta: { region: 'region-syd' }, description: 'Akutmedicinsk Koordinationscenter — regional præhospital koordinering og ambulancetjeneste. Region Syddanmark, Præhospital Syd, Odense.' },
-  { id: 'amk-midtjylland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Midtjylland', label: 'Akutmedicinsk Koordinationscenter Midtjylland (Aarhus)', initials: 'Mid', scope: 'regional', destinationIds: [], meta: { region: 'region-midt' }, description: 'Akutmedicinsk Koordinationscenter — regional præhospital koordinering og ambulancetjeneste. Region Midtjylland, Aarhus (Præhospitalet).' },
-  { id: 'amk-nordjylland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Nordjylland', label: 'Akutmedicinsk Koordinationscenter Nordjylland (Aalborg)', initials: 'Nor', scope: 'regional', destinationIds: ['amk-nordjylland'], meta: { region: 'region-nord' }, description: 'Akutmedicinsk Koordinationscenter — regional præhospital koordinering og ambulancetjeneste. Region Nordjylland, Den Præhospitale Virksomhed, Aalborg.' },
+  { id: 'amk-hovedstaden', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Hovedstaden', label: 'Akutmedicinsk Koordinationscenter Hovedstaden (Ballerup)', initials: 'Hov', scope: 'regional', destinationIds: ['amk-hovedstaden'], meta: { region: 'region-hst' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Hovedstaden, Ballerup (Akutberedskabet).' },
+  { id: 'amk-sjaelland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Sjælland', label: 'Akutmedicinsk Koordinationscenter Sjælland (Næstved)', initials: 'Sjæ', scope: 'regional', destinationIds: ['amk-sjaelland'], meta: { region: 'region-sjl' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Sjælland, Præhospitalt Center, Næstved (moved from Slagelse in 2019).' },
+  { id: 'amk-syddanmark', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Syddanmark', label: 'Akutmedicinsk Koordinationscenter Syddanmark (Odense)', initials: 'Syd', scope: 'regional', destinationIds: ['amk-syddanmark'], meta: { region: 'region-syd' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Syddanmark, Præhospital Syd, Odense.' },
+  { id: 'amk-midtjylland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Midtjylland', label: 'Akutmedicinsk Koordinationscenter Midtjylland (Aarhus)', initials: 'Mid', scope: 'regional', destinationIds: [], meta: { region: 'region-midt' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Midtjylland, Aarhus (Præhospitalet).' },
+  { id: 'amk-nordjylland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Nordjylland', label: 'Akutmedicinsk Koordinationscenter Nordjylland (Aalborg)', initials: 'Nor', scope: 'regional', destinationIds: ['amk-nordjylland'], meta: { region: 'region-nord' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Nordjylland, Den Præhospitale Virksomhed, Aalborg.' },
 
   // ── NATO + EU ────────────────────────────────────────────────────────────
   { id: 'nato-shape', kind: 'receiver', type: 'leaf', org: 'Supreme Headquarters Allied Powers Europe', label: 'Supreme Headquarters Allied Powers Europe (Mons, Belgien)', initials: 'HQ', scope: 'all-sites', destinationIds: [], description: 'Supreme Headquarters Allied Powers Europe — NATOs europæiske overkommando. Casteau/Mons, Belgien.' },
   { id: 'nato-marcom', kind: 'receiver', type: 'leaf', org: 'Allied Maritime Command', label: 'Allied Maritime Command Northwood (Storbritannien)', initials: 'Mar', scope: 'maritime', destinationIds: [], description: 'NATOs allierede maritime kommando. Northwood, Storbritannien.' },
-  { id: 'nato-caoc-uedem', kind: 'receiver', type: 'leaf', org: 'Combined Air Operations Centre Uedem', label: 'Combined Air Operations Centre Uedem (Tyskland)', initials: 'Ued', scope: 'aviation', destinationIds: [], description: 'Combined Air Operations Centre Uedem — NATO luftoperationscenter der dækker dansk luftrum under NATOs integrerede luft- og missilforsvar. Uedem, Tyskland.' },
-  { id: 'nato-natinamds', kind: 'receiver', type: 'leaf', org: 'NATO Integrated Air and Missile Defence System', label: 'NATO Integrated Air and Missile Defence System (Ramstein)', initials: 'Def', scope: 'aviation', destinationIds: [], description: 'NATO Integrated Air and Missile Defence System — NATOs integrerede luft- og missilforsvar. Under Allied Air Command, Ramstein, Tyskland.' },
-  { id: 'nato-jfc-brunssum', kind: 'receiver', type: 'leaf', org: 'Joint Force Command Brunssum', label: 'Joint Force Command Brunssum (Holland)', initials: 'Bru', scope: 'all-sites', destinationIds: [], description: 'NATOs allierede fælleskommando Brunssum — dækker Danmark. Holland.' },
-  { id: 'nato-ccdcoe', kind: 'receiver', type: 'leaf', org: 'Cooperative Cyber Defence Centre of Excellence', label: 'Cooperative Cyber Defence Centre of Excellence (Tallinn)', initials: 'Cyb', scope: 'all-sites', destinationIds: [], description: 'NATO Cooperative Cyber Defence Centre of Excellence — NATOs kompetencecenter for cyberforsvar. Tallinn, Estland.' },
+  { id: 'nato-caoc-uedem', kind: 'receiver', type: 'leaf', org: 'Combined Air Operations Centre Uedem', label: 'Combined Air Operations Centre Uedem (Tyskland)', initials: 'Ued', scope: 'aviation', destinationIds: [], description: 'Combined Air Operations Centre Uedem, NATO luftoperationscenter der dækker dansk luftrum under NATOs integrerede luft- og missilforsvar. Uedem, Tyskland.' },
+  { id: 'nato-natinamds', kind: 'receiver', type: 'leaf', org: 'NATO Integrated Air and Missile Defence System', label: 'NATO Integrated Air and Missile Defence System (Ramstein)', initials: 'Def', scope: 'aviation', destinationIds: [], description: 'NATO Integrated Air and Missile Defence System, NATOs integrerede luft- og missilforsvar. Under Allied Air Command, Ramstein, Tyskland.' },
+  { id: 'nato-jfc-brunssum', kind: 'receiver', type: 'leaf', org: 'Joint Force Command Brunssum', label: 'Joint Force Command Brunssum (Holland)', initials: 'Bru', scope: 'all-sites', destinationIds: [], description: 'NATOs allierede fælleskommando Brunssum. Dækker Danmark. Holland.' },
+  { id: 'nato-ccdcoe', kind: 'receiver', type: 'leaf', org: 'Cooperative Cyber Defence Centre of Excellence', label: 'Cooperative Cyber Defence Centre of Excellence (Tallinn)', initials: 'Cyb', scope: 'all-sites', destinationIds: [], description: 'NATO Cooperative Cyber Defence Centre of Excellence, NATOs kompetencecenter for cyberforsvar. Tallinn, Estland.' },
   { id: 'nato-ncsc', kind: 'receiver', type: 'leaf', org: 'NATO Cyber Security Centre', label: 'NATO Cyber Security Centre (Mons, Belgien)', initials: 'Sec', scope: 'all-sites', destinationIds: [], description: 'NATO Communications and Information Agency Cyber Security Centre. Mons, Belgien.' },
-  { id: 'nordic-nordefco', kind: 'receiver', type: 'leaf', org: 'Nordic Defence Cooperation', label: 'Nordic Defence Cooperation (roterende formandskab)', initials: 'Nor', scope: 'all-sites', destinationIds: [], description: 'Nordic Defence Cooperation — nordisk forsvarssamarbejde. Ingen fast sekretariat, roterende formandskab. Norge har formandskabet 2026.' },
-  { id: 'eu-frontex', kind: 'receiver', type: 'leaf', org: 'European Border and Coast Guard Agency', label: 'European Border and Coast Guard Agency (Warszawa)', initials: 'Græn', scope: 'all-sites', destinationIds: [], description: 'European Border and Coast Guard Agency (Frontex) — EUs grænse- og kystvagt. Warszawa, Polen.' },
+  { id: 'nordic-nordefco', kind: 'receiver', type: 'leaf', org: 'Nordic Defence Cooperation', label: 'Nordic Defence Cooperation (roterende formandskab)', initials: 'Nor', scope: 'all-sites', destinationIds: [], description: 'Nordic Defence Cooperation. Nordisk forsvarssamarbejde. Ingen fast sekretariat, roterende formandskab. Norge har formandskabet 2026.' },
+  { id: 'eu-frontex', kind: 'receiver', type: 'leaf', org: 'European Border and Coast Guard Agency', label: 'European Border and Coast Guard Agency (Warszawa)', initials: 'Græn', scope: 'all-sites', destinationIds: [], description: 'European Border and Coast Guard Agency (Frontex), EUs grænse- og kystvagt. Warszawa, Polen.' },
   { id: 'eu-europol', kind: 'receiver', type: 'leaf', org: 'European Union Agency for Law Enforcement Cooperation', label: 'European Union Agency for Law Enforcement Cooperation (Haag)', initials: 'Pol', scope: 'all-sites', destinationIds: [], description: 'European Union Agency for Law Enforcement Cooperation (Europol). Haag, Holland.' },
   { id: 'eu-enisa', kind: 'receiver', type: 'leaf', org: 'European Union Agency for Cybersecurity', label: 'European Union Agency for Cybersecurity (Athen)', initials: 'Cyb', scope: 'all-sites', destinationIds: [], description: 'European Union Agency for Cybersecurity (ENISA). Athen, Grækenland.' },
   { id: 'eu-eurojust', kind: 'receiver', type: 'leaf', org: 'European Union Agency for Criminal Justice Cooperation', label: 'European Union Agency for Criminal Justice Cooperation (Haag)', initials: 'Ret', scope: 'all-sites', destinationIds: [], description: 'European Union Agency for Criminal Justice Cooperation (Eurojust). Haag, Holland.' },

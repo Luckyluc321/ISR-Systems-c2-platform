@@ -100,7 +100,7 @@ async function _ensurePhotoreal(viewer) {
     console.log('[manhattan_demo] loaded Google Photoreal 3D Tiles for the demo');
     return tileset;
   } catch (err) {
-    console.warn('[manhattan_demo] Photoreal failed to load — skyscrapers will not render:', err);
+    console.warn('[manhattan_demo] Photoreal failed to load. Skyscrapers will not render:', err);
     return null;
   }
 }

@@ -68,7 +68,7 @@ export const GDK_FEATURE_LAYERS = [
   {
     id: 'gdk_water_lakes', typeName: 'Soe', geom: 'polygon', category: 'water',
     label: 'Søer',
-    description: 'Åbne vandflader større end 250 m² — søer og damme.',
+    description: 'Åbne vandflader større end 250 m², søer og damme.',
     style: { color: '#4dc4ff', alpha: 0.55, outline: '#2a8fbf' },
     attributes: null,
   },
@@ -126,7 +126,7 @@ export const GDK_FEATURE_LAYERS = [
   {
     id: 'gdk_bridges', typeName: 'Bygvaerk', geom: 'line', category: 'infrastructure',
     label: 'Broer og bygværker',
-    description: 'Broer, tunneler, viadukter — centerlinjer.',
+    description: 'Broer, tunneler, viadukter. Centerlinjer.',
     style: { color: '#b4c8dc', width: 2.5 },
     attributes: { key: 'bygvaerkType', label: 'Type' },
   },
@@ -147,7 +147,7 @@ export const GDK_FEATURE_LAYERS = [
   {
     id: 'gdk_technical_points', typeName: 'TekniskAnlaegPunkt', geom: 'point', category: 'infrastructure',
     label: 'Tekniske anlæg (punkter)',
-    description: 'Punktobjekter for tekniske anlæg for små til at have flade — pumper, transformere.',
+    description: 'Punktobjekter for tekniske anlæg for små til at have flade. Pumper, transformere.',
     style: { color: '#ff8c4d', pointSize: 5 },
     attributes: { key: 'tekniskAnlaegType', label: 'Type' },
   },
@@ -175,7 +175,7 @@ export const GDK_FEATURE_LAYERS = [
   {
     id: 'gdk_telecom_masts', typeName: 'Telemast', geom: 'point', category: 'infrastructure',
     label: 'Telemaster (specifikt)',
-    description: 'Telekomunikationsmaster (mobil/radar/radio). Mere granulær end generisk Mast.',
+    description: 'Telekomunikationsmaster (mobil/radar/radiofrequency). Mere granulær end generisk Mast.',
     style: { color: '#c084fc', pointSize: 6 },
     attributes: null,
   },
@@ -184,14 +184,14 @@ export const GDK_FEATURE_LAYERS = [
   {
     id: 'gdk_low_settlement', typeName: 'LavBebyggelse', geom: 'polygon', category: 'urban',
     label: 'Lav bebyggelse',
-    description: 'Lav-tæt bebyggede zoner — parcelhuse, rækkehuse, forstæder.',
+    description: 'Lav-tæt bebyggede zoner. Parcelhuse, rækkehuse, forstæder.',
     style: { color: '#d9c98a', alpha: 0.35, outline: '#8e7f4a' },
     attributes: null,
   },
   {
     id: 'gdk_high_settlement', typeName: 'HoejBebyggelse', geom: 'polygon', category: 'urban',
     label: 'Høj bebyggelse',
-    description: 'Høj-tæt bebyggede zoner — etagebyggeri, karré, bykerner.',
+    description: 'Høj-tæt bebyggede zoner. Etagebyggeri, karré, bykerner.',
     style: { color: '#d99e5f', alpha: 0.4, outline: '#8e6236' },
     attributes: null,
   },
@@ -205,7 +205,7 @@ export const GDK_FEATURE_LAYERS = [
   {
     id: 'gdk_commerce_zones', typeName: 'Erhverv', geom: 'polygon', category: 'urban',
     label: 'Erhvervsområder',
-    description: 'Industri- og erhvervsområder — logistik, produktion, lager.',
+    description: 'Industri- og erhvervsområder. Logistik, produktion, lager.',
     style: { color: '#a68be8', alpha: 0.35, outline: '#6d51a3' },
     attributes: null,
   },
@@ -214,7 +214,7 @@ export const GDK_FEATURE_LAYERS = [
   {
     id: 'gdk_fences', typeName: 'Hegn', geom: 'line', category: 'perimeter',
     label: 'Hegn (advarsel: tætt lag)',
-    description: 'Alle registrerede hegn — perimeter kontekst for site-security. Bemærk: ~11k+ hegn i 5km bbox omkring Billund. Kun on-demand.',
+    description: 'Alle registrerede hegn. Perimeter kontekst for site-security. Bemærk: ~11k+ hegn i 5km bbox omkring Billund. Kun on-demand.',
     style: { color: '#7a8998', width: 1.0 },
     attributes: null,
   },

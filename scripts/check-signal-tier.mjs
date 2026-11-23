@@ -157,7 +157,7 @@ check('nothing is invented to fill a row',
   !bandOnly.rows.some(r => /unknown|n\/a|none/i.test(String(r.value))),
   'a row reading "unknown" trains an operator to stop reading the panel');
 check('an empty observation does not throw and says so plainly',
-  signalTier({}).summary === 'No radio-frequency data');
+  signalTier({}).summary === 'No radiofrequency data');
 check('a nonsensical frequency is refused rather than formatted',
   bandForHz(-1) === null && bandForHz(NaN) === null && formatHz(0) === null);
 

@@ -85,7 +85,7 @@ export function hydrateFeedbackLog() {
     try {
       const store = getFeedbackStore();
       if (!store) {
-        console.warn('[feedback_log] no store adapter registered — running in-memory only');
+        console.warn('[feedback_log] no store adapter registered. Running in-memory only');
         _entries = [];
       } else {
         const list = await store.hydrate();

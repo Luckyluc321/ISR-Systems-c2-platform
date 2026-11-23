@@ -1274,7 +1274,7 @@ const _DEST_GUIDANCE_BY_TIER_TYPE = {
     notAppropriate: [
       'Any threat resolvable without military response',
     ],
-    notes: 'Radio silence protocol on dispatch. Flyvevåbnet assumes operational control. Nonrecallable.',
+    notes: 'Radiofrequency silence protocol on dispatch. Flyvevåbnet assumes operational control. Nonrecallable.',
   },
   '5-agency': {
     useCases: [

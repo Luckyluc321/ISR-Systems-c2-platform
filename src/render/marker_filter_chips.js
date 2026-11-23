@@ -52,7 +52,7 @@ export function renderMarkerFilterChips(event) {
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
           <span style="font-size: var(--fs-2xs); color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 0.10em; text-transform: uppercase; margin-right: 4px;">Subevents:</span>
           ${_chipMaster(allOn ? 'All ✓' : 'All', allOn, event.id)}
-          ${_chip(`Kills ${f.kills ? '✓' : ''}`,           'kills',     '255, 90, 90',   event.id, f)}
+          ${_chip(`Downed ${f.kills ? '✓' : ''}`,           'kills',     '255, 90, 90',   event.id, f)}
           ${_chip(`Entry/Exit ${f.entryExit ? '✓' : ''}`,   'entryExit', '77, 210, 255',  event.id, f)}
           ${_chip(`Reacquired ${f.oorReacq ? '✓' : ''}`,    'oorReacq',  '77, 255, 156',  event.id, f)}
           ${_chip(`Detected ${f.detected ? '✓' : ''}`,      'detected',  '77, 210, 255',  event.id, f)}
@@ -74,7 +74,7 @@ export function renderMarkerFilterChipsBody(event) {
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
         <span style="font-size: var(--fs-2xs); color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 0.10em; text-transform: uppercase; margin-right: 4px;">Categories:</span>
         ${_chipMaster(allOn ? 'All ✓' : 'All', allOn, event.id)}
-        ${_chip(`Kills ${f.kills ? '✓' : ''}`,           'kills',     '255, 90, 90',   event.id, f)}
+        ${_chip(`Downed ${f.kills ? '✓' : ''}`,           'kills',     '255, 90, 90',   event.id, f)}
         ${_chip(`Entry/Exit ${f.entryExit ? '✓' : ''}`,   'entryExit', '77, 210, 255',  event.id, f)}
         ${_chip(`Reacquired ${f.oorReacq ? '✓' : ''}`,    'oorReacq',  '77, 255, 156',  event.id, f)}
         ${_chip(`Detected ${f.detected ? '✓' : ''}`,      'detected',  '77, 210, 255',  event.id, f)}

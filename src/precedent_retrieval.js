@@ -177,7 +177,7 @@ export function formatPrecedentBlock(result) {
                    : p.tier === 2 ? ' [same site]'
                    : p.tier === 3 ? ' [same operator, different site]'
                    : ' [different tenant, same platform family]';
-    lines.push(`${i + 1}. ${p.record.eventId} — ${daysAgo} days ago — similarity ${p.weighted.toFixed(2)}${tierNote}`);
+    lines.push(`${i + 1}. ${p.record.eventId}, ${daysAgo} days ago. Similarity ${p.weighted.toFixed(2)}${tierNote}`);
     lines.push(`   ${p.record.summary}`);
   });
   lines.push('');
