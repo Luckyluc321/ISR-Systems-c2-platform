@@ -230,6 +230,20 @@ export function nextEventId() {
   return `DET-${stamp}-${String(_spawnCounter).padStart(4,'0')}`;
 }
 
+// A case restored from the event store keeps its id. The counter above
+// restarts at 0 on every load, so without this a new case on the same
+// day would take an id the store already holds (event_store.js,
+// 2026-11-23). Ids from other days need nothing: their stamp differs.
+export function reserveEventIdSuffix(id) {
+  const m = /^DET-(\d{8})-(\d{4})$/.exec(String(id || ''));
+  if (!m) return;
+  const now = new Date();
+  const today = `${now.getUTCFullYear()}${String(now.getUTCMonth()+1).padStart(2,'0')}${String(now.getUTCDate()).padStart(2,'0')}`;
+  if (m[1] !== today) return;
+  const n = Number(m[2]);
+  if (n > _spawnCounter) _spawnCounter = n;
+}
+
 export function addEvent(event) {
   // PROVENANCE, applied on creation so every event has it and no
   // caller can forget. Defaults to 'sim': everything the platform

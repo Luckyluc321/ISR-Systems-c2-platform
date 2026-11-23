@@ -74,6 +74,9 @@ jobs:
       - name: Engine reads every case (records never depend on who is signed in)
         run: npm run check:engine-reads
 
+      - name: Event history store (a case survives a reload, each reader gets its own version)
+        run: npm run check:event-store
+
       - name: Production build
         run: npx vite build
 

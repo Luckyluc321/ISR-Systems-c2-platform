@@ -857,6 +857,7 @@ import { resolveHighlightsAsync, extractAndRankSignals, buildAgentBPromptBlock, 
 import { invalidateFallbackHighlights } from './agents/agent_a2_highlights.js';
 import { streamNarrativeLens, knownArchetypes as _lensKnownArchetypes, writeLens as _lensWriteCache, readLens as _lensReadCache } from './agents/agent_b_lens.js';
 import { saveRecording as _idbSaveRecording, loadRecording as _idbLoadRecording, deleteRecording as _idbDeleteRecording, listRecordingIds as _idbListRecordingIds, clearAll as _idbClearAll, migrateFromLocalStorage as _idbMigrateFromLocalStorage } from './recording_store.js';
+import { attachEventStore, restoreStoredEvents, clearEventStore } from './event_store.js';
 import { fetchDrivingRoute, computeSegmentLengths, advanceAlongPolyline } from './routing.js';
 import { buildCordon, assignPatrols, clearCordonCache } from './perimeter.js';
 import { loadSiteLights, loadNationalLights, bucketByRadiance, LIGHT_STYLES, LIGHT_CLASSES } from './night_infrastructure_lights.js';
@@ -1236,6 +1237,20 @@ async function main() {
     console.warn('[precedent_index] hydrate failed, falling back to EVENTS seed:', err.message);
     try { loadPrecedentIndex(EVENTS); } catch (_) { /* nothing more we can do */ }
   }
+
+  // ── Event history store (docs/event-history-store.md) ──
+  // Closed cases come back from the store into EVENTS before the first
+  // render, each in the version the signed-in account may receive, and
+  // from here on every case is saved the moment it closes and on every
+  // later change. Same IndexedDB boot pattern as the precedent index
+  // above; a store failure never stops the platform.
+  try {
+    const restored = await restoreStoredEvents();
+    if (restored) console.log(`[event_store] restored ${restored} stored case(s) into the ledger.`);
+  } catch (err) {
+    console.warn('[event_store] restore failed, the ledger shows this session only:', err.message);
+  }
+  attachEventStore();
 
   // ── Feedback log hydrate + console helper ──
   // Operator-decision audit trail. Load-bearing operator actions
@@ -35306,10 +35321,15 @@ async function main() {
   //   await window.__isr_clearAllSimData()          → clear everything
   //   await window.__isr_clearAllSimData('recordings') → only IDB trajectory recordings
   //   await window.__isr_clearAllSimData('caches')     → only agentic localStorage caches
+  //   await window.__isr_clearAllSimData('events')     → only the stored case history (event_store.js)
   //
   // Async now that trajectory recordings live in IndexedDB.
   window.__isr_clearAllSimData = async (scope = 'all') => {
     let idbCleared = 0;
+    let eventsCleared = false;
+    if (scope === 'all' || scope === 'events') {
+      try { eventsCleared = !!(await clearEventStore()); } catch (_) { /* swallow */ }
+    }
     if (scope === 'all' || scope === 'recordings') {
       try {
         const ids = await _idbListRecordingIds();
@@ -35327,8 +35347,8 @@ async function main() {
       if (k && prefixes.some(p => k.startsWith(p))) toRemove.push(k);
     }
     toRemove.forEach(k => localStorage.removeItem(k));
-    console.log(`[__isr_clearAllSimData] cleared ${idbCleared} IDB recording(s) + ${toRemove.length} localStorage entries (scope=${scope}). Reload the page to reset in-memory state.`);
-    return { idbCleared, localStorageCleared: toRemove.length };
+    console.log(`[__isr_clearAllSimData] cleared ${idbCleared} IDB recording(s) + ${toRemove.length} localStorage entries${eventsCleared ? ' + the stored case history' : ''} (scope=${scope}). Reload the page to reset in-memory state.`);
+    return { idbCleared, localStorageCleared: toRemove.length, eventsCleared };
   };
 
   // Boot-time: migrate any legacy localStorage trajectory entries into
