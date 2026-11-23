@@ -182,6 +182,7 @@ import { recommendationFor, preselectedDestinationIds } from './escalation_recom
 import { createIdentificationClock, initialIdentified, isUnidentified, shownType, shownClass, shownClassLabel } from './identification_gate.js';
 import { canOpenView } from './view_access.js';
 import { releaseDeferredNotes } from './events.js';
+import { noteSeenAtSite, exitPointAt, forgetTrack } from './case_exit_points.js';
 import { getEventForEngine, getCurrentActor, _visibleToActor } from './events.js';
 import { signatureFor, displayNameFor } from './actor_signature.js';
 import { applyAutoDestinations } from './auto_destinations.js';
@@ -14483,16 +14484,24 @@ async function main() {
   //     already close on waypoint completion; this handler is idempotent
   //     for them.
   // ═══════════════════════════════════════════════════════════════════
-  function _aggregateGroupSites(dronePositions) {
+  // With a trackId, also notes where each site sees the track on this
+  // tick, so the site's case can close with a real exit point
+  // (case_exit_points.js). Without one, it only answers which sites see.
+  function _aggregateGroupSites(dronePositions, trackId = null) {
     const hits = new Set();
+    const bySite = trackId ? new Map() : null;
     for (const p of dronePositions) {
       if (p?.lat == null || p?.lon == null) continue;
       // Threads altitude when the position carries it so the cylinder
       // ceiling check applies. Group positions without alt fall back to
       // ground level (0 m) — cheap conservative default.
       const s = _sitesSeeingPoint(p.lat, p.lon, typeof p.alt === 'number' ? p.alt : 0);
-      for (const sid of s) hits.add(sid);
+      for (const sid of s) {
+        hits.add(sid);
+        if (bySite) { if (!bySite.has(sid)) bySite.set(sid, []); bySite.get(sid).push(p); }
+      }
     }
+    if (bySite) for (const [sid, pts] of bySite) noteSeenAtSite(trackId, sid, pts);
     return hits;
   }
 
@@ -14527,7 +14536,8 @@ async function main() {
       if (!le || le.status !== 'active' || le.soloSiteCaseOf !== primary.id) continue;
       const name = SITES[le.siteId]?.name || le.siteId;
       const endedHere = endSites.has(le.siteId);
-      closeEvent(lid, le.exit || null, { autoOutcome: endedHere ? outcome : 'left coverage' });
+      closeEvent(lid, le.exit || exitPointAt(primary.id, le.siteId, { leftCoverageOf: endedHere ? null : name }),
+        { autoOutcome: endedHere ? outcome : 'left coverage' });
       addNote(lid, !endedHere ? `The track left ${name} sensor coverage. Event closed.`
         : outcome === 'neutralized' ? `The tracked airframe at ${name} is down. Event closed.`
         : `Contact lost inside ${name} sensor coverage. Event closed.`, 'AUTO-CORRELATOR');
@@ -14619,7 +14629,8 @@ async function main() {
         // listeners fire. Direct field mutation used to leave duration=0
         // and skip the persistence hook — an event that closed on site
         // exit stayed missing its own trajectory recording forever.
-        closeEvent(ev.id, ev.exit || null, { autoOutcome: 'left coverage' });
+        closeEvent(ev.id, ev.exit || exitPointAt(primaryEvent.id, sid, { leftCoverageOf: SITES[sid]?.name || sid }),
+          { autoOutcome: 'left coverage' });
         addNote(ev.id, (primaryEvent.droneCount || 1) > 1
           ? `All tracked drones exited ${SITES[sid]?.name || sid} sensor coverage. Event closed.`
           : `The track left ${SITES[sid]?.name || sid} sensor coverage. Event closed.`, 'AUTO-CORRELATOR');
@@ -21760,12 +21771,14 @@ async function main() {
         // observations (sensors-observe-only): counting them kept a
         // death-emptied site inside currentGroupSites forever, so its
         // exit-close never fired (verified AMK root-cause chain).
-        if (p?.lat != null && !state.leadSwarmMember?.neutralised) groupPositions.push({ lat: p.lat, lon: p.lon });
+        // obsAlt and heading only feed the exit point. `alt` stays off, so
+        // which sites see the group is decided exactly as before.
+        if (p?.lat != null && !state.leadSwarmMember?.neutralised) groupPositions.push({ lat: p.lat, lon: p.lon, obsAlt: p.alt, heading: p.heading });
         for (const sw of state.swarmBillboards || []) {
           if (sw.neutralised) continue;
-          if (sw.stats?.lat != null) groupPositions.push({ lat: sw.stats.lat, lon: sw.stats.lon });
+          if (sw.stats?.lat != null) groupPositions.push({ lat: sw.stats.lat, lon: sw.stats.lon, obsAlt: sw.stats.alt, heading: sw.stats.heading });
         }
-        const currentGroupSites = _aggregateGroupSites(groupPositions);
+        const currentGroupSites = _aggregateGroupSites(groupPositions, event.id);
         _handlePerSiteLifecycle(event, state, currentGroupSites);
       } } catch (err) { console.error('[SWARM tick error]', err); }
 
@@ -21785,7 +21798,7 @@ async function main() {
       try {
         if (_singleDroneSiteFlow(event, state)) {
           const sites = p?.lat != null
-            ? _aggregateGroupSites([{ lat: p.lat, lon: p.lon, alt: typeof p.alt === 'number' ? p.alt : 0 }])
+            ? _aggregateGroupSites([{ lat: p.lat, lon: p.lon, alt: typeof p.alt === 'number' ? p.alt : 0, heading: p.heading }], event.id)
             : new Set();
           if (event.detected !== true) sites.delete(event.siteId);
           _handlePerSiteLifecycle(event, state, sites);
@@ -21995,7 +22008,7 @@ async function main() {
           if (!_perEventMarkers.has(event.id)) _perEventMarkers.set(event.id, []);
           _perEventMarkers.get(event.id).push(_impactEnt);
         }
-        closeEvent(p.eventId, event.exit || null, { autoOutcome: _didImpact ? 'target impact' : 'left coverage' });
+        closeEvent(p.eventId, event.exit || exitPointAt(event.id, event.siteId), { autoOutcome: _didImpact ? 'target impact' : 'left coverage' });
         // A single drone's crossed-site cases first, each with what its
         // own site saw: one the drone had already left records that it
         // left, not that contact was lost there.
@@ -22009,8 +22022,11 @@ async function main() {
           // was still detected when the scenario tore down ends as
           // 'lost contact' (the track ended, not the drone's transit);
           // an undetected one genuinely left coverage.
-          if (le && le.status === 'active') closeEvent(lid, le.exit || null, { autoOutcome: le.detected ? 'lost contact' : 'left coverage' });
+          if (le && le.status === 'active') closeEvent(lid, le.exit || exitPointAt(event.id, le.siteId,
+            { leftCoverageOf: le.detected ? null : (SITES[le.siteId]?.name || le.siteId) }),
+            { autoOutcome: le.detected ? 'lost contact' : 'left coverage' });
         }
+        forgetTrack(event.id);
         updateContributingRings();
         renderAlertStrip();
         if (getSelectedEventId() === p.eventId) renderDetailPanel();

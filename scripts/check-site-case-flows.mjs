@@ -61,5 +61,31 @@ const setCalls = (main.match(/setMemberStatus\([\w.]+, sw\.memberId, '(broken-aw
 const mirrorCalls = (main.match(/_mirrorMemberVerdict\([\w.]+, sw\.memberId, /g) || []).length;
 check(`every verdict written on a drone is mirrored (${setCalls} written, ${mirrorCalls} mirrored)`, setCalls === mirrorCalls && setCalls >= 4);
 
+console.log('\n[3] every site case closes with an exit point (Lucas, 2026-11-23)');
+{
+  const X = await import('../src/case_exit_points.js');
+  X.noteSeenAtSite('T1', 'amk', [{ lat: 55.60, lon: 12.60, obsAlt: 100, heading: 90 }, { lat: 55.62, lon: 12.62, obsAlt: 120 }], '2026-11-23T10:00:00Z');
+  X.noteSeenAtSite('T1', 'amk', [{ lat: 55.70, lon: 12.70, alt: 0 }], '2026-11-23T10:00:05Z');
+  const e = X.exitPointAt('T1', 'amk', { leftCoverageOf: 'Amager' });
+  check('the exit is where the site last saw the track, with its time',
+    e && e.lat === 55.70 && e.lon === 12.70 && e.timestamp === '2026-11-23T10:00:05Z' && e.leftCoverageOf === 'Amager');
+  X.noteSeenAtSite('T2', 'cph', [{ lat: 55.60, lon: 12.60, obsAlt: 100, heading: 90 }, { lat: 55.62, lon: 12.62, obsAlt: 120 }]);
+  const g = X.exitPointAt('T2', 'cph');
+  check('a group exits at the centre of the drones the site saw',
+    g && Math.abs(g.lat - 55.61) < 1e-9 && Math.abs(g.lon - 12.61) < 1e-9 && g.alt === 110 && g.heading === 90 && g.leftCoverageOf === null);
+  check('a site that never saw the track gives no exit', X.exitPointAt('T1', 'cph') === null);
+  X.forgetTrack('T1');
+  check('a finished track is forgotten', X.exitPointAt('T1', 'amk') === null);
+}
+check('every tick notes where the group is seen, swarm and single drone',
+  (main.match(/_aggregateGroupSites\([^;]*?, event\.id\)/g) || []).length === 2);
+check('the group positions keep `alt` off, so which sites see the group is unchanged',
+  /groupPositions\.push\(\{ lat: p\.lat, lon: p\.lon, obsAlt: p\.alt, heading: p\.heading \}\)/.test(main)
+  && /groupPositions\.push\(\{ lat: sw\.stats\.lat, lon: sw\.stats\.lon, obsAlt: sw\.stats\.alt, heading: sw\.stats\.heading \}\)/.test(main));
+check('no site-case close passes an empty exit any more',
+  !/closeEvent\((lid|ev\.id), (le|ev)\.exit \|\| null/.test(main));
+check('the site-exit close uses the last seen point',
+  /closeEvent\(ev\.id, ev\.exit \|\| exitPointAt\(primaryEvent\.id, sid,/.test(main));
+
 console.log(`\n${failures ? `${failures} FAILED` : 'all passed'}`);
 process.exit(failures ? 1 : 0);

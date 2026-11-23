@@ -34,10 +34,10 @@ console.log("\n[the swarm's flow, fed one drone]");
 const swarmCall = main.indexOf('_handlePerSiteLifecycle(event, state, currentGroupSites);');
 const soloCall = main.indexOf('_handlePerSiteLifecycle(event, state, sites);');
 check('the swarm block still hands it the sites that see its live drones, unchanged',
-  /const currentGroupSites = _aggregateGroupSites\(groupPositions\);\s*_handlePerSiteLifecycle\(event, state, currentGroupSites\);/.test(main));
+  /const currentGroupSites = _aggregateGroupSites\(groupPositions, event\.id\);\s*_handlePerSiteLifecycle\(event, state, currentGroupSites\);/.test(main));
 check('a single drone hands the same function the sites that see it, right after the swarm block',
   soloCall > swarmCall && swarmCall > 0
-  && /if \(_singleDroneSiteFlow\(event, state\)\) \{\s*const sites = p\?\.lat != null\s*\? _aggregateGroupSites\(\[\{ lat: p\.lat, lon: p\.lon, alt: typeof p\.alt === 'number' \? p\.alt : 0 \}\]\)\s*: new Set\(\);/.test(main));
+  && /if \(_singleDroneSiteFlow\(event, state\)\) \{\s*const sites = p\?\.lat != null\s*\? _aggregateGroupSites\(\[\{ lat: p\.lat, lon: p\.lon, alt: typeof p\.alt === 'number' \? p\.alt : 0, heading: p\.heading \}\], event\.id\)\s*: new Set\(\);/.test(main));
 check('the first site included, once the drone is detected, so detection keeps its own moment',
   /if \(event\.detected !== true\) sites\.delete\(event\.siteId\);\s*_handlePerSiteLifecycle\(event, state, sites\);/.test(main));
 check('no wait of its own on a site exit: a swarm has none', !/SOLO_SITE_EXIT_GRACE_MS|_soloSiteSeenMs/.test(main));
