@@ -133,7 +133,7 @@ const ENGINE_FNS = ['_liveTargetPositionFor', '_simComputeEngagementOutcome', '_
   'tryNeutralize', '_sweepUnobservedActiveEvents', '_findGroupEventForSite', '_closeSoloSiteCases', '_persistCrossCuedRecordings',
   'onDroneTick', 'cancelActiveThreats', 'pushNotification', 'pushObserver', '_bestTargetForDispatch',
   '_handlePerSiteLifecycle', '_spawnLinkedSiteEvent', 'processDroneSiteMarkers', '_fireDelayedOORForEmptiedSites', '_fireReacquisition',
-  '_markMemberBrokenAway', '_rebalancePatrolsToWreckages', '_sweepSceneLifecycle', '_startCounterDispatchLoop'];
+  '_markMemberBrokenAway', '_mirrorMemberVerdict', '_rebalancePatrolsToWreckages', '_sweepSceneLifecycle', '_startCounterDispatchLoop'];
 // The response-unit chase: decides from what the sensors see.
 const CHASE_FNS = ['_tickCounterDispatch', '_gapLimitedStep', '_resolveEngagement', '_assignInterceptorTarget', '_allDownableHostiles',
   '_syncDispatchToEvent', 'counterDispatchStateFor', '_bestTargetForDispatch', '_simComputeEngagementOutcome', '_liveTargetPositionFor',

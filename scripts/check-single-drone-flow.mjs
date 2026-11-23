@@ -55,7 +55,7 @@ check('its countdown is kept on the track, and the track ends without closing th
 check('its last known position, confidence, duration and projected path stay as they closed',
   /if \(!_soloCaseClosed\(event, state\)\) \{\s*mutateEvent\(event\.id, \{\s*lastKnownPosition:/.test(main)
   && /if \(_fcOn && leadInCov && !state\.closedAt && !_soloCaseClosed\(event, state\)\) \{/.test(main)
-  && /\.\.\.\(_soloCaseClosed\(event, state\) \? \{\} : \{ duration: Math\.round\(p\.tSec\) \}\),/.test(main)
+  && /\.\.\.\(_soloCaseClosed\(event, state\)( \|\| _swarmCaseClosed\(event, state\))? \? \{\} : \{ duration: Math\.round\(p\.tSec\) \}\),/.test(main)
   && /if \(!_soloCaseClosed\(event, state\)\) mutateEvent\(event\.id, \{ projectedPath: null \}\);/.test(main));
 
 console.log('\n[kept from before]');

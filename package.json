@@ -57,7 +57,8 @@
     "check:incident-report": "node scripts/check-incident-report.mjs",
     "check:basemap-denmark": "node scripts/check-basemap-denmark.mjs",
     "check:dk-city-meshes": "node scripts/check-dk-city-meshes.mjs",
-    "check:ion-lazy": "node scripts/check-ion-lazy.mjs"
+    "check:ion-lazy": "node scripts/check-ion-lazy.mjs",
+    "check:site-case-flows": "node scripts/check-site-case-flows.mjs"
   },
   "devDependencies": {
     "vite": "^8.1.1"

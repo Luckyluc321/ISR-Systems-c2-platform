@@ -6048,6 +6048,7 @@ async function main() {
       setMemberStatus(event.id, sw.memberId, 'broken-away', {
         reason: 'sustained formation deviation',
       });
+      _mirrorMemberVerdict(event.id, sw.memberId, 'broken-away', { reason: 'sustained formation deviation' });
     }
     appendEventArray(event.id, 'notes', {
       timestamp: new Date().toISOString(),
@@ -11215,7 +11216,10 @@ async function main() {
         sw._neutralisedAt = new Date().toISOString();
         // Swarm Phase 1: source-of-truth status transition. The sw
         // flag above stays as the render-cache fast path.
-        if (sw.memberId) setMemberStatus(d.eventId, sw.memberId, 'neutralised', { reason: 'brought down by interceptor' });
+        if (sw.memberId) {
+          setMemberStatus(d.eventId, sw.memberId, 'neutralised', { reason: 'brought down by interceptor' });
+          _mirrorMemberVerdict(d.eventId, sw.memberId, 'neutralised', { reason: 'brought down by interceptor' });
+        }
         // No child event to close. A detached member's fate is the
         // member status set just above, on this event.
         // Clear any lingering jamming visuals from other counter-
@@ -14544,6 +14548,33 @@ async function main() {
   // confidence stay what its own site saw.
   function _soloCaseClosed(event, state) {
     return _singleDroneSiteFlow(event, state) && event.status !== 'active';
+  }
+
+  // The same for a swarm: its first site's case closes when the group
+  // leaves that site, and its duration must stop there. The live track
+  // still moves on this event (dispatch reads its position), only the
+  // case's own duration is frozen. Not for a missile, whose cross-site
+  // story is its own (Lucas, 2026-11-23).
+  function _swarmCaseClosed(event, state) {
+    return !!event.multiSiteTrack && !!(state?.swarmBillboards && state.swarmBillboards.length > 0)
+      && event.platform !== 'missile' && event.status !== 'active';
+  }
+
+  // A verdict on a drone (down, jammed, lost, broke formation) reaches
+  // every OPEN site case that holds that drone, not only the case it was
+  // written on. A crossed site's case keeps its own copy of each drone,
+  // linked by sourceMemberId, and used to read "tracked" for drones shot
+  // down in front of its own sensors (Lucas, 2026-11-23).
+  function _mirrorMemberVerdict(eventId, memberId, status, extra = {}) {
+    const owner = getEventForEngine(eventId);
+    if (!owner || !memberId) return;
+    const ids = new Set([owner.id, ...(owner.linkedEventIds || [])]);
+    for (const id of ids) {
+      const ev = getEventForEngine(id);
+      if (!ev || ev.status !== 'active') continue;
+      const m = (ev.memberTracks || []).find(t => t.sourceMemberId === memberId);
+      if (m) setMemberStatus(ev.id, m.memberId, status, extra);
+    }
   }
 
   function _handlePerSiteLifecycle(primaryEvent, state, currentSites) {
@@ -20756,7 +20787,7 @@ async function main() {
             rangeToPerim: rangeM, eta: null,
           },
           // Not onto a single drone's closed first case (_soloCaseClosed).
-          ...(_soloCaseClosed(event, state) ? {} : { duration: Math.round(p.tSec) }),
+          ...(_soloCaseClosed(event, state) || _swarmCaseClosed(event, state) ? {} : { duration: Math.round(p.tSec) }),
         });
 
         // ── Cross cueing: project trajectory forward, find impacted infra.
@@ -21292,7 +21323,10 @@ async function main() {
               sw.neutralised = true;
               sw._neutralisedAt = new Date().toISOString();
               // Swarm Phase 1: source-of-truth status transition.
-              if (sw.memberId) setMemberStatus(event.id, sw.memberId, 'neutralised', { reason: 'jamming forced landing' });
+              if (sw.memberId) {
+                setMemberStatus(event.id, sw.memberId, 'neutralised', { reason: 'jamming forced landing' });
+                _mirrorMemberVerdict(event.id, sw.memberId, 'neutralised', { reason: 'jamming forced landing' });
+              }
               // No child event to close. A detached member's fate is the
               // member status set just above, on this event.
               // Drop a small downed-drone marker at the landing spot so
@@ -21611,6 +21645,7 @@ async function main() {
                   setMemberStatus(event.id, sw.memberId, 'lost', {
                     reason: 'no sensor or responder holds it',
                   });
+                  _mirrorMemberVerdict(event.id, sw.memberId, 'lost', { reason: 'no sensor or responder holds it' });
                 }
                 appendEventArray(event.id, 'notes', {
                   timestamp: new Date().toISOString(),
@@ -21982,7 +22017,7 @@ async function main() {
         // P5A: finalize + persist trajectory recording
         if (state.recording) {
           state.recording.meta.ended_at_utc = new Date().toISOString();
-          state.recording.meta.duration_sec = event.duration || null;
+          state.recording.meta.duration_sec = (_swarmCaseClosed(event, state) ? Math.round(p.tSec) : event.duration) || null;
           _persistRecording(p.eventId);
           console.log(`[P5A] recording persisted: isr_trajectory_${p.eventId} (${state.recording.timeseries.length} samples)`);
           // Also persist own-key recordings for every cross-cued linked

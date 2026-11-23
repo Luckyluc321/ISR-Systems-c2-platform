@@ -359,6 +359,11 @@ export function closeEvent(id, exitPoint, { autoOutcome = null } = {}) {
   releaseDeferredNotes(id);
   const e = EVENTS.find(x => x.id === id);
   if (!e) return;
+  // A closed case keeps the record it closed with. The flight's end
+  // calls this again on the first site's case, which had closed when the
+  // group left that site, and used to overwrite its end time, exit and
+  // outcome with the whole flight's (Lucas, 2026-11-23).
+  if (e.status === 'closed') return;
   e.status = 'closed';
   e.endTime = new Date().toISOString();
   if (autoOutcome && !e.outcome) e.outcome = autoOutcome;
