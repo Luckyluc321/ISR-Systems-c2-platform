@@ -199,7 +199,8 @@ Annoying, never customer-facing.
 
 | variable | service | what breaks without it |
 |---|---|---|
-| `VITE_SDFI_TOKEN` | Dataforsyningen orthophotos | Danish imagery over meshed sites; falls back to Bing |
+| `VITE_DATAFORDELER_CREDS` | Datafordeler: GeoDanmark orthophoto (since 2026-12-03), buildings, borders | the Danish base map over Denmark falls back to Google 2D or Bing; 3D buildings and jurisdictions go dark. Service user until 15 January 2027, API key after |
+| `VITE_SDFI_TOKEN` | Dataforsyningen REST (Skråfoto, address lookup) | obliques and reverse geocoding. Personal keys last 14 days on the new platform; an organisation key lasts 2 years |
 | `VITE_SITE_MESH_URL` | Scaleway object storage | the Billund mesh; falls back to white boxes |
 | `VITE_MISTRAL_API_TOKEN` | Mistral, hosted on Scaleway | AI event summaries |
 | `VITE_VEJDIREKTORATET_KEY` | road traffic feed | live traffic context |

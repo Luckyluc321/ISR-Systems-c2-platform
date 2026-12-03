@@ -78,7 +78,7 @@ state data (Skråfoto, DHM, SDFI ortho, BBR). Build once, serve forever, zero ma
 |---|---|---|
 | DHM terrain tiles (quantized mesh) | pipeline done | `scripts/dhm-pipeline/` output |
 | Billund mesh tiles × 5 (airport, outer, west, city, south) | built | `city-creation-framework/mesh-pipeline/work/*/tiles/` |
-| SDFI orthophoto (10 cm) | WMTS, token needed | `basemap_rule.js`, `VITE_SDFI_TOKEN` |
+| GeoDanmark orthophoto (12.5 cm) | WMS from Datafordeler since 2026-12-03, service user needed | `basemap_denmark.js`, `VITE_DATAFORDELER_CREDS` |
 | City buildings (BBR+DHM, wide area) | blocked on Datafordeler FTP order | `scripts/city-tiles-pipeline/` |
 | Render profile switch (photoreal / sovereign) | in code | `src/main.js`, `render_profile.js` |
 

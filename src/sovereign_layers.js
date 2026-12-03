@@ -89,8 +89,9 @@ export const SOVEREIGN_LAYERS = [
     name: 'GeoDanmark Ortofoto (forår)',
     description: 'Nationale luftfotos taget forår (blad-på). Opdateres årligt. Primær sovereign imagery.',
     type: 'wmts',
-    tokenScope: TOKEN_SCOPE.SDFI,
-    url: 'https://api.dataforsyningen.dk/orto_foraar_wmts_DAF?token=${TOKEN}',
+    tokenScope: TOKEN_SCOPE.DATAFORDELER,
+    url: 'https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS?username=${USER}&password=${PASS}',
+    _notes: 'Source moved 2026-12-03. Dataforsyningen retired its *_DAF proxy on 2026-11-30 (403 to every key). main.js draws this as WMS (layer orto_foraar, EPSG:3857, JPEG) from the Datafordeler address above, which basemap_denmark.js owns; the WMTS block below is the old roadmap entry and is not what renders.',
     wmts: {
       layer: 'orto_foraar_wmts',
       style: 'default',

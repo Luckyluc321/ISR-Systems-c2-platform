@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DK_BASEMAP_CFG, orthoServiceUrl } from '../src/basemap_denmark.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -51,15 +52,18 @@ const jsonMode = process.argv.includes('--json');
 
 // ── Tests ───────────────────────────────────────────────────────────────
 const TESTS = [
-  // -- SDFI --
+  // -- GeoDanmark orthophoto, the Danish base map (Datafordeler since 2026-12-03) --
   {
     id: 'sdfi_ortho_spring', group: 'Imagery', critical: true,
-    note: 'SDFI GeoDanmark Ortofoto (WMTS GetCapabilities)',
+    note: 'GeoDanmark Ortofoto via Datafordeler (WMS GetCapabilities, the address main.js draws)',
     fn: async () => {
-      const token = ENV.VITE_SDFI_TOKEN;
-      if (!token) return { skip: true, detail: 'VITE_SDFI_TOKEN missing' };
-      const res = await fetch(`https://api.dataforsyningen.dk/orto_foraar_wmts_DAF?service=WMTS&request=GetCapabilities&token=${token}`);
-      return { ok: res.ok, detail: `HTTP ${res.status}` };
+      const url = orthoServiceUrl(ENV.VITE_DATAFORDELER_CREDS);
+      if (!url) return { skip: true, detail: 'VITE_DATAFORDELER_CREDS missing' };
+      const res = await fetch(`${url}&service=WMS&request=GetCapabilities&version=1.3.0`);
+      const text = res.ok ? await res.text() : '';
+      const hasLayer = text.includes(`<Name>${DK_BASEMAP_CFG.service.layer}</Name>`);
+      const has3857 = text.includes('EPSG:3857');
+      return { ok: res.ok && hasLayer && has3857, detail: `HTTP ${res.status}, layer ${hasLayer ? 'listed' : 'MISSING'}, EPSG:3857 ${has3857 ? 'offered' : 'MISSING'}` };
     },
   },
 

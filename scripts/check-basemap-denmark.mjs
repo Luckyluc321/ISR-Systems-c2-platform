@@ -10,7 +10,7 @@
 // and the wiring in main.js that makes it hold on screen.
 // ═══════════════════════════════════════════════════════════════════
 import { readFileSync } from 'node:fs';
-import { DK_BASEMAP_CFG as CFG, decideBasemap, overDenmark } from '../src/basemap_denmark.js';
+import { DK_BASEMAP_CFG as CFG, decideBasemap, overDenmark, orthoServiceUrl } from '../src/basemap_denmark.js';
 
 let failures = 0;
 const check = (label, ok, why) => {
@@ -92,8 +92,27 @@ check('level 20, so the 12.5 cm photo reaches the screen', CFG.maximumLevel === 
 check('the credit is the one the data licence asks for, not CC BY',
   /Styrelsen for Dataforsyning og Infrastruktur/.test(CFG.credit) && /WMS-tjeneste/.test(CFG.credit) && !/CC BY/.test(CFG.credit));
 
+console.log('\n[the source: Datafordeler since Dataforsyningen\'s platform move, 2026-11-30]');
+check('the orthophoto is Datafordeler\'s GeoDanmark WMS, layer orto_foraar',
+  CFG.service.url === 'https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS' && CFG.service.layer === 'orto_foraar');
+check('a service user goes on as username and password, each URL-encoded',
+  orthoServiceUrl('ab c:p&ss') === `${CFG.service.url}?username=ab%20c&password=p%26ss`);
+check('a bare key (after 15 January 2027) goes on as apikey',
+  orthoServiceUrl('0123abcd') === `${CFG.service.url}?apikey=0123abcd`);
+check('no credential, no address: the layer is not built and the map falls back',
+  orthoServiceUrl('') === null && orthoServiceUrl(null) === null && orthoServiceUrl('   ') === null);
+check('a colon first is not a user, it is a malformed key, sent as one',
+  orthoServiceUrl(':x') === `${CFG.service.url}?apikey=%3Ax`);
+
 console.log('\n[the wiring in main.js]');
 const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
+check('main.js draws from that address with that layer, gated on the Datafordeler credential',
+  /const _dkOrtoUrl = orthoServiceUrl\(_datafordelerCreds\);/.test(main)
+  && /if \(_dkOrtoUrl\) \{/.test(main)
+  && /url: _dkOrtoUrl,\s*layers: _dk\.service\.layer,/.test(main));
+check('the retired Dataforsyningen proxy is gone from main.js, and the token no longer gates the layer',
+  !/orto_foraar_DAF/.test(main) && !/if \(SDFI_TOKEN\)/.test(main));
+check('the Datafordeler credential is read from the env once', (main.match(/import\.meta\.env\?\.VITE_DATAFORDELER_CREDS/g) || []).length === 1);
 check('the Denmark rule is what window.__isr_basemap is',
   /const meshBasemap = createDenmarkBasemap\(\{[\s\S]{0,200}baseLayer: bingLayer, billedBase: _baseBilled/.test(main)
   && /window\.__isr_basemap = meshBasemap;/.test(main) && !/createMeshedSiteBasemap\(/.test(main));

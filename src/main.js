@@ -844,7 +844,7 @@ import { createAltAudit } from './alt_audit.js';
 // layer, the whole of the Google bill, is not requested. Everywhere else
 // Google's 2D as before. See basemap_denmark.js. The rule it replaces,
 // orthophoto over meshed sites only, is kept in basemap_meshed_sites.js.
-import { createDenmarkBasemap, DK_BASEMAP_CFG } from './basemap_denmark.js';
+import { createDenmarkBasemap, DK_BASEMAP_CFG, orthoServiceUrl } from './basemap_denmark.js';
 import { primeDagiCache, receiverIdsForPoint, dagiCacheStats } from './sovereign_geo_routing.js';
 import { runbookFor } from './runbooks.js';
 import { TARGETS as TARGETS_CORE } from './targets.js';
@@ -1973,15 +1973,23 @@ async function main() {
     clipState() { return _boxClip.state(); },
   });
 
-  // ── SDFI GeoDanmark Ortofoto (Denmark, sovereign, CC BY 4.0) ──
-  // Danish state imagery, activated when VITE_SDFI_TOKEN is set in
-  // .env.local. Used in the receiver workspace map mode (photoreal
-  // profile) and as primary imagery on sovereign profile.
-  // Register a free token at https://dataforsyningen.dk (Min side → Token)
-  // and paste it in .env.local. When null, the receiver map falls back to Bing.
+  // ── GeoDanmark Ortofoto (Denmark, sovereign) ──
+  // Danish state imagery, served by Datafordeler and activated when
+  // VITE_DATAFORDELER_CREDS is set in .env.local (the same service user
+  // the buildings and borders use). Used in the receiver workspace map
+  // mode (photoreal profile) and as primary imagery on sovereign profile.
+  // When null, the receiver map falls back to Bing.
+  //
+  // Until 2026-11-30 the source was Dataforsyningen's proxy, gated on
+  // VITE_SDFI_TOKEN. That proxy refuses every key since their platform
+  // move, so the token now only reaches the Dataforsyningen REST
+  // services (Skråfoto, address lookup) through sovereign_services.js.
+  // The source and the credential rule live in basemap_denmark.js.
   const SDFI_TOKEN = (() => { try { return import.meta.env?.VITE_SDFI_TOKEN || ''; } catch (_) { return ''; } })();
+  const _datafordelerCreds = (() => { try { return import.meta.env?.VITE_DATAFORDELER_CREDS || ''; } catch (_) { return ''; } })();
+  const _dkOrtoUrl = orthoServiceUrl(_datafordelerCreds);
   let sdfiLayer = null;
-  if (SDFI_TOKEN) {
+  if (_dkOrtoUrl) {
     try {
       // WMS, not WMTS. SDFI publishes WMTS on a custom EPSG:25832
       // TileMatrixSet (`KortforsyningTilingDK`) that Cesium cannot
@@ -1993,7 +2001,8 @@ async function main() {
       //
       // The same imagery as WMS advertises EPSG:3857, so the server
       // reprojects and Cesium consumes it with no tiling scheme at all.
-      // Verified against the live service.
+      // Verified against the live service, and again against
+      // Datafordeler's on 2026-12-03 when the source moved.
       // Denmark-wide since 2026-10-28 (basemap_denmark.js), so the parts
       // of the layer with no picture matter: open sea and the Swedish and
       // German land inside its rectangle came back as solid white JPEG
@@ -2003,8 +2012,8 @@ async function main() {
       // was 145 KB a tile against 11 KB.
       const _dk = DK_BASEMAP_CFG;
       const sdfi = new Cesium.WebMapServiceImageryProvider({
-        url: `https://api.dataforsyningen.dk/orto_foraar_DAF?token=${SDFI_TOKEN}`,
-        layers: 'orto_foraar',
+        url: _dkOrtoUrl,
+        layers: _dk.service.layer,
         parameters: { format: 'image/jpeg', transparent: false, bgcolor: `0x${_dk.keyColor.slice(1).toUpperCase()}` },
         // Denmark only: the service's published coverage.
         rectangle: Cesium.Rectangle.fromDegrees(_dk.rectangle.w, _dk.rectangle.s, _dk.rectangle.e, _dk.rectangle.n),
@@ -2019,9 +2028,9 @@ async function main() {
       sdfiLayer.contrast = _dk.contrast;
       // Starts hidden. basemap_denmark.js turns it on over Denmark.
       sdfiLayer.show = false;
-    } catch (err) { console.warn('SDFI GeoDanmark failed:', err); }
+    } catch (err) { console.warn('GeoDanmark orthophoto failed:', err); }
   } else if (_renderProfile === 'sovereign') {
-    console.warn('[render_profile] sovereign profile active but SDFI_TOKEN missing. Falling back to Bing imagery. Register at dataforsyningen.dk (My page → Token).');
+    console.warn('[render_profile] sovereign profile active but VITE_DATAFORDELER_CREDS missing. Falling back to Bing imagery. Create a service user at datafordeler.dk and paste it as user:pass.');
   }
   window.__isr_sdfiLayer = sdfiLayer;   // exposed for workspace map mode toggle
 
@@ -2077,11 +2086,10 @@ async function main() {
   // and this codepath is a no-op. Every layer defaults to disabled unless
   // marked enabledByDefault in the registry — so nothing renders until
   // explicitly toggled via __isr_layers.enable(...).
-  // ── Read sovereign-profile tokens from Vite env (see .env.local) ────
+  // ── Sovereign-profile tokens (see .env.local) ────
   // DMI is fully public since Dec 2025 (no auth needed). Only SDFI +
-  // Datafordeler still need credentials.
-  const _datafordelerCreds = (() => { try { return import.meta.env?.VITE_DATAFORDELER_CREDS || ''; } catch (_) { return ''; } })();
-
+  // Datafordeler still need credentials; both are read above, next to
+  // the orthophoto.
   if (_renderProfile === 'sovereign') {
     try {
       const _mgr = await initSovereignLayers(viewer, {

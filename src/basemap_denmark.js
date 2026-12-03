@@ -95,7 +95,37 @@ export const DK_BASEMAP_CFG = {
   // 2022) asks for this credit, the dataset and "WMS-tjeneste". It is
   // not CC BY 4.0, which the old credit said.
   credit: 'Indeholder data fra Styrelsen for Dataforsyning og Infrastruktur, Ortofoto forår, WMS-tjeneste',
+  // Where the picture comes from. Until 30 November 2026 this was
+  // Dataforsyningen's proxy (api.dataforsyningen.dk/orto_foraar_DAF with
+  // a token). Dataforsyningen moved to a new platform that weekend and
+  // the proxy answers 403 to every key since, old and new, personal and
+  // organisation. The same GeoDanmark orthophoto is published by
+  // Datafordeler, which is where Klimadatastyrelsen's own QGIS plugin
+  // reads it from (its catalogue, 2026-12-03). Verified live the same
+  // day: EPSG:3857, image/jpeg, and bgcolor painted outside coverage,
+  // so the key colour above keeps working unchanged.
+  service: {
+    url: 'https://wms.datafordeler.dk/GeoDanmarkOrto/orto_foraar/1.0.0/WMS',
+    layer: 'orto_foraar',
+  },
 };
+
+/**
+ * The orthophoto's address with the credential on it, or null when
+ * there is none. Datafordeler takes a service user as username and
+ * password until 15 January 2027, when its parallel operation ends and
+ * only an API key (or OAuth) is accepted. A credential with a colon is
+ * the former, anything else is sent as the key. Pure.
+ */
+export function orthoServiceUrl(credential, cfg = DK_BASEMAP_CFG) {
+  const c = String(credential || '').trim();
+  if (!c) return null;
+  const i = c.indexOf(':');
+  const auth = i > 0
+    ? `username=${encodeURIComponent(c.slice(0, i))}&password=${encodeURIComponent(c.slice(i + 1))}`
+    : `apikey=${encodeURIComponent(c)}`;
+  return `${cfg.service.url}?${auth}`;
+}
 
 /** Whether lon/lat (degrees) stands over Denmark. Pure. */
 export function overDenmark(lon, lat, areas = DK_BASEMAP_CFG.areas) {
