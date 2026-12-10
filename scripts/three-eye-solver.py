@@ -20,18 +20,38 @@
 #   metres wide where two edges run side by side; a node there is
 #   technically inside and practically on the quay edge or in the water.
 #
+#   CLEAR OF THE RUNWAYS (airports, since 2026-12-10). An optional
+#   exclusion file removes candidates within a stated distance of a
+#   polyline: runway centrelines at 150 m, taxiway centrelines at 50 m
+#   for Aarhus Airport. Before this the solver knew nothing about the
+#   movement area and put Odense's N05 on the 06/24 centreline.
+#
 # Usage:
 #   python3 scripts/three-eye-solver.py sites/aarhus_harbour.yaml
 #   python3 scripts/three-eye-solver.py ring.json      ([[lon, lat], ...])
+#   python3 scripts/three-eye-solver.py sites/aarhus_airport.yaml --exclude runways.json
+#     runways.json: {"lines": [{"name": "runway 10R/28L", "coords": [[lon, lat], ...], "keep_m": 150}, ...]}
 #
 # Prints the nodes as [lat, lon] and the share of the site at 1, 2 and
-# 3+ eyes. Needs numpy and matplotlib. Not part of the build.
+# 3+ eyes, plus the nearest excluded line to any node when an exclusion
+# file is given. Needs numpy and matplotlib. Not part of the build.
 # ═══════════════════════════════════════════════════════════════════
 import json, math, re, sys
 import numpy as np
 from matplotlib.path import Path
 
 RADIUS_M, NEED, SEPARATION_M, SAMPLE_M, CANDIDATE_M, EDGE_INSET_M = 1000.0, 3, 505.0, 17.0, 25.0, 25.0
+
+
+def _dist_to_polyline(pts_xy, line_xy):
+    """Metres from each point to the nearest segment of one polyline."""
+    a = line_xy[:-1]
+    b = line_xy[1:]
+    ab = b - a
+    t = ((pts_xy[:, None, :] - a[None]) * ab[None]).sum(2) / np.maximum((ab ** 2).sum(1), 1e-9)[None]
+    t = np.clip(t, 0, 1)
+    nearest = a[None] + t[..., None] * ab[None]
+    return np.sqrt(((pts_xy[:, None, :] - nearest) ** 2).sum(2)).min(1)
 
 
 def load_ring(path):
@@ -48,12 +68,14 @@ def load_ring(path):
     return ring
 
 
-def solve(ring):
+def solve(ring, exclude=None):
     lat0 = sum(p[1] for p in ring) / len(ring)
     k = 111320.0
     c = math.cos(math.radians(lat0))
     poly_xy = np.array([[p[0] * k * c, p[1] * k] for p in ring])
     poly = Path(poly_xy)
+    lines = [(ln['name'], np.array([[p[0] * k * c, p[1] * k] for p in ln['coords']]), float(ln['keep_m']))
+             for ln in (exclude or {}).get('lines', [])]
 
     def grid(step):
         xs = np.arange(poly_xy[:, 0].min(), poly_xy[:, 0].max() + step, step)
@@ -69,6 +91,9 @@ def solve(ring):
     nearest = a[None] + t[..., None] * ab[None]
     edge_d = np.sqrt(((cands[:, None, :] - nearest) ** 2).sum(2)).min(1)
     cands = cands[edge_d >= EDGE_INSET_M]
+    # Clear of every excluded polyline by its own distance (runways, taxiways).
+    for _name, line_xy, keep_m in lines:
+        cands = cands[_dist_to_polyline(cands, line_xy) >= keep_m]
     d2 = lambda a, b: ((b - a) ** 2).sum(1)
     cov = np.zeros(len(samples), int)
     chosen = []
@@ -90,10 +115,24 @@ def solve(ring):
         cov += d2(cands[best], samples) <= RADIUS_M ** 2
     nodes = [[round(cands[i][1] / k, 5), round(cands[i][0] / (k * c), 5)] for i in chosen]
     share = {n: round(100 * (cov >= n).mean(), 1) for n in (1, 2, 3)}
-    return nodes, share, int(cov.min())
+    clearance = {}
+    if chosen and lines:
+        chosen_xy = cands[chosen]
+        for name, line_xy, _keep_m in lines:
+            clearance[name] = round(float(_dist_to_polyline(chosen_xy, line_xy).min()))
+    return nodes, share, int(cov.min()), clearance
 
 
 if __name__ == '__main__':
-    nodes, share, worst = solve(load_ring(sys.argv[1]))
+    args = sys.argv[1:]
+    exclude = None
+    if '--exclude' in args:
+        i = args.index('--exclude')
+        exclude = json.load(open(args[i + 1]))
+        del args[i:i + 2]
+    nodes, share, worst, clearance = solve(load_ring(args[0]), exclude)
     print(f'{len(nodes)} nodes | 3+ eyes {share[3]}% | 2+ {share[2]}% | 1+ {share[1]}% | worst point {worst} eyes')
     print(json.dumps(nodes))
+    if clearance:
+        nearest = sorted(clearance.items(), key=lambda kv: kv[1])
+        print('nearest node to each excluded line (m): ' + ', '.join(f'{n} {d}' for n, d in nearest))
