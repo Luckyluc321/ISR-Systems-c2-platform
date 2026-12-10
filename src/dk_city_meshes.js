@@ -50,6 +50,19 @@ export const LIFT_RANGE_M = [30, 45];
 // treated as down: Google's city comes back over its area.
 export const FAIL_LIMIT = 20;
 
+// Tile budget per mesh, in MB. Cesium keeps cacheBytes of tiles and
+// trims back to it after every frame. A view that needs more than that
+// keeps only its own tiles, so every pan evicts what the next pan has to
+// reload, and the buildings whose tiles are in flight draw as coarse
+// white smears: the "white patches on certain buildings" of 2026-12-10.
+// One view of the Copenhagen centre at screen space error 8 on a 2000 px
+// window needs about 650 to 700 MB (measured 2026-12-10, Chrome, Apple
+// M4), more than Cesium's 512 MB default. So an entry may carry cacheMB
+// and cacheOverflowMB; absent, Cesium's own defaults apply (512 and 512).
+// Data, not code: the numbers live in dk_city_meshes.json.
+export const CACHE_MB_RANGE = [256, 4096];
+export const CESIUM_CACHE_MB = 512;
+
 /** Problems with one entry, as short strings. Empty when usable. Pure. */
 export function entryProblems(entry) {
   const p = [];
@@ -60,6 +73,11 @@ export function entryProblems(entry) {
   const rings = entry.area?.rings;
   if (!Array.isArray(rings) || rings.length === 0) p.push('area.rings missing');
   else if (!rings.every(isUsableRing)) p.push('a ring is not usable');
+  const [cLo, cHi] = CACHE_MB_RANGE;
+  for (const k of ['cacheMB', 'cacheOverflowMB']) {
+    if (entry[k] === undefined) continue;
+    if (!Number.isFinite(entry[k]) || entry[k] < cLo || entry[k] > cHi) p.push(`${k} must be ${cLo} to ${cHi} MB`);
+  }
   return p;
 }
 
@@ -150,7 +168,12 @@ export function createDanishCityMeshes({
   function load(entry) {
     const rec = { entry, tileset: null, state: 'loading', loaded: 0, failed: 0, error: null, forcedOff: false };
     meshes.set(entry.id, rec);
-    Cesium.Cesium3DTileset.fromUrl(entry.url, { maximumScreenSpaceError: entry.maximumScreenSpaceError ?? 8 })
+    const MB = 1024 * 1024;
+    Cesium.Cesium3DTileset.fromUrl(entry.url, {
+      maximumScreenSpaceError: entry.maximumScreenSpaceError ?? 8,
+      cacheBytes: (entry.cacheMB ?? CESIUM_CACHE_MB) * MB,
+      maximumCacheOverflowBytes: (entry.cacheOverflowMB ?? CESIUM_CACHE_MB) * MB,
+    })
       .then((ts) => {
         rec.tileset = ts;
         ts.modelMatrix = liftMatrix(Cesium, ts, entry.liftM);

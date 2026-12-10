@@ -13,7 +13,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import { readFileSync } from 'node:fs';
 import {
-  meshEntries, entryProblems, createDanishCityMeshes, LIFT_RANGE_M, FAIL_LIMIT,
+  meshEntries, entryProblems, createDanishCityMeshes, LIFT_RANGE_M, FAIL_LIMIT, CESIUM_CACHE_MB,
 } from '../src/dk_city_meshes.js';
 import { createBoxClipOwner } from '../src/photoreal_coverage.js';
 
@@ -53,9 +53,9 @@ const FakeCesium = {
   Cartographic: { fromCartesian: () => ({ longitude: 0.22, latitude: 0.97 }) },
   Matrix4: { fromTranslation: (t) => ({ lift: t.z }) },
   Cesium3DTileset: {
-    fromUrl: (url) => {
+    fromUrl: (url, options) => {
       if (fromUrlMode === 'reject') return Promise.reject(new Error('404 from the publisher'));
-      const t = new FakeTileset(url); created.push(t); return Promise.resolve(t);
+      const t = new FakeTileset(url); t.options = options; created.push(t); return Promise.resolve(t);
     },
   },
 };
@@ -106,6 +106,8 @@ for (const e of entries) {
 check('a plain-http url is refused', entryProblems({ ...entries[0], url: 'http://x/tileset.json' }).length > 0);
 check('a lift of 10 m is refused', entryProblems({ ...entries[0], liftM: 10 }).length > 0);
 check('a missing area is refused', entryProblems({ ...entries[0], area: {} }).length > 0);
+check('a tile budget of 10 MB is refused', entryProblems({ ...entries[0], cacheMB: 10 }).length > 0);
+check('an entry without a tile budget is usable (Cesium\'s defaults)', entryProblems({ ...entries[0], cacheMB: undefined, cacheOverflowMB: undefined }).length === 0);
 
 // ── 2. The controller ─────────────────────────────────────────────
 console.log('\n[2] Danish first, Google as fallback');
@@ -120,6 +122,10 @@ await tick();
 const ts = created[0];
 check('the mesh tileset is added to the scene', added.includes(ts));
 check('lifted by liftM', ts.modelMatrix && ts.modelMatrix.lift === cph.liftM);
+check(`tile budget from the entry (${cph.cacheMB} MB, overflow ${cph.cacheOverflowMB} MB)`,
+  ts.options && ts.options.cacheBytes === cph.cacheMB * 1048576 && ts.options.maximumCacheOverflowBytes === cph.cacheOverflowMB * 1048576,
+  'one view of the centre on a 2000 px window needs about 650 to 700 MB; Cesium\'s 512 MB default evicts tiles on every pan');
+check(`copenhagen carries more than Cesium's ${CESIUM_CACHE_MB} MB default`, cph.cacheMB > CESIUM_CACHE_MB);
 check('the mesh is kept only inside its area (inverse clip)', ts.clippingPolygons && ts.clippingPolygons.inverse === true && ts.clippingPolygons.length === nRings);
 check('before any tile arrives, Google\'s city is untouched', google.clippingPolygons === undefined,
   'clipping on tileset.json alone is the flat-city failure');
