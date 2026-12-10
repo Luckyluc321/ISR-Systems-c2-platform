@@ -51,6 +51,12 @@ const CONSEQUENCE_DESTINATIONS = [
   // reached. Names are taken verbatim from each role's org field so the
   // two cannot drift. See src/consequence_routing.js for which site
   // each one serves.
+  // Added 2026-12-10 with Aarhus Lufthavn, the first site in Region
+  // Midtjylland that can declare a scene. Same rule: names verbatim from
+  // the role's org field, destination id equal to the role id.
+  { id: 'amk-midtjylland', siteId: null, tier: 3, type: 'agency',
+    name: 'Akutmedicinsk Koordinationscenter Midtjylland',
+    contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
   { id: 'amk-nordjylland', siteId: null, tier: 3, type: 'agency',
     name: 'Akutmedicinsk Koordinationscenter Nordjylland',
     contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
@@ -63,11 +69,22 @@ const CONSEQUENCE_DESTINATIONS = [
   { id: 'brs-haderslev', siteId: null, tier: 3, type: 'agency',
     name: 'BRS Haderslev',
     contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
+  // Beredskabsstyrelsen Midtjylland, the state reinforcement for Region
+  // Midtjylland, Djursland included. Aarhus Lufthavn's rescue centre.
+  { id: 'brs-herning', siteId: null, tier: 3, type: 'agency',
+    name: 'BRS Herning',
+    contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
   { id: 'brs-thisted', siteId: null, tier: 3, type: 'agency',
     name: 'BRS Thisted',
     contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
   { id: 'hospital-aabenraa-sygehus', siteId: null, tier: 3, type: 'agency',
     name: 'Sygehus Sønderjylland, Aabenraa',
+    contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
+  // Region Midtjylland's level-1 trauma centre, about 30 km from Aarhus
+  // Lufthavn in a straight line. The consequence routing for
+  // 'aarhus_airport' names it.
+  { id: 'hospital-auh-aarhus', siteId: null, tier: 3, type: 'agency',
+    name: 'Aarhus Universitetshospital',
     contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
   { id: 'hospital-auh-aalborg', siteId: null, tier: 3, type: 'agency',
     name: 'Aalborg Universitetshospital',
@@ -90,6 +107,11 @@ const CONSEQUENCE_DESTINATIONS = [
     contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
   { id: 'hospital-suh-koege', siteId: null, tier: 3, type: 'agency',
     name: 'Sjællands Universitetshospital, Køge',
+    contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
+  // §60 shared service for Randers, Favrskov, Norddjurs and Syddjurs, so
+  // it is first-line fire and rescue for Aarhus Lufthavn at Tirstrup.
+  { id: 'kbr-beredskab-sikkerhed', siteId: null, tier: 3, type: 'agency',
+    name: 'Beredskab & Sikkerhed',
     contactMethods: ['phone', 'in-app'], availabilityStatus: '24-7' },
   { id: 'kbr-brsj', siteId: null, tier: 3, type: 'agency',
     name: 'Brand & Redning Sønderjylland',
@@ -748,6 +770,77 @@ const DESTINATIONS = [
     name: 'Hjemmeværnsdistrikt Fyn',
     contactMethods: ['phone', 'in-app'], availabilityStatus: 'on-shift' },
   { id: 'ode-t5-nato-airc', siteId: 'odense', tier: 5, type: 'agency',
+    name: 'NATO Combined Air Operations Centre, Uedem',
+    contactMethods: ['api'], availabilityStatus: 'on-shift' },
+
+  // ── Aarhus Lufthavn (EKAH), Tirstrup ───────────────────────────────
+  //
+  // Mirrors Odense's ladder, with East Jutland's agencies substituted.
+  // The prefix is the ICAO code because 'aar-' is Aarhus Harbour's. The
+  // tier-2 Politikreds is Østjyllands Politi, wired into that role's
+  // destinationIds in roles.js next to the harbour's aar-t2-politi.
+  //
+  // The tower entry names Naviair because roles.js already carries
+  // agency-naviair-twr-aar, "Naviair aerodromkontroltårn EKAH,
+  // Tirstrup". Odense's entry stayed neutral for want of that.
+  { id: 'ekah-t1-sec-ops', siteId: 'aarhus_airport', tier: 1, type: 'internal',
+    name: 'Aarhus Lufthavn Security Operations',
+    contactMethods: ['in-app', 'phone'], availabilityStatus: '24-7' },
+  { id: 'ekah-t1-duty-mgr', siteId: 'aarhus_airport', tier: 1, type: 'internal',
+    name: 'Aarhus Lufthavn Duty Manager',
+    contactMethods: ['in-app', 'phone'], availabilityStatus: '24-7' },
+  { id: 'ekah-t1-atc', siteId: 'aarhus_airport', tier: 1, type: 'internal',
+    name: 'Naviair Tower Aarhus (EKAH)',
+    contactMethods: ['phone', 'radio'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t1-arff', siteId: 'aarhus_airport', tier: 1, type: 'internal',
+    name: 'Aarhus Lufthavn ARFF (fire station)',
+    contactMethods: ['radio', 'phone'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t1-ground', siteId: 'aarhus_airport', tier: 1, type: 'internal',
+    name: 'Ground Operations Control',
+    contactMethods: ['in-app', 'radio'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-sys-cameras', siteId: 'aarhus_airport', tier: 1, type: 'system',
+    name: 'Aarhus Lufthavn CCTV / Video Management System',
+    contactMethods: ['api'], availabilityStatus: '24-7' },
+  { id: 'ekah-sys-broker', siteId: 'aarhus_airport', tier: 1, type: 'system',
+    name: 'Aarhus Lufthavn Operations Data Broker',
+    contactMethods: ['api'], availabilityStatus: '24-7' },
+  { id: 'ekah-t2-politi', siteId: 'aarhus_airport', tier: 2, type: 'agency',
+    name: 'Østjyllands Politi',
+    contactMethods: ['encrypted-email', 'phone'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t2-pet', siteId: 'aarhus_airport', tier: 2, type: 'agency',
+    name: 'PET · Operations, Politiets Efterretningstjeneste',
+    contactMethods: ['encrypted-email', 'phone'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t2-beredskab-sikkerhed', siteId: 'aarhus_airport', tier: 2, type: 'agency',
+    name: 'Beredskab & Sikkerhed',
+    contactMethods: ['phone', 'in-app'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-sys-eurocontrol', siteId: 'aarhus_airport', tier: 2, type: 'system',
+    name: 'EUROCONTROL Network Manager',
+    contactMethods: ['api'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t3-rigspoliti', siteId: 'aarhus_airport', tier: 3, type: 'agency',
+    name: 'Rigspolitiet',
+    contactMethods: ['encrypted-email'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t3-fe', siteId: 'aarhus_airport', tier: 3, type: 'agency',
+    name: 'Forsvarets Efterretningstjeneste (FE)',
+    contactMethods: ['encrypted-email'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t3-beredskab', siteId: 'aarhus_airport', tier: 3, type: 'agency',
+    name: 'Beredskabsstyrelsen',
+    contactMethods: ['phone', 'encrypted-email'], availabilityStatus: '24-7' },
+  { id: 'ekah-t3-traf', siteId: 'aarhus_airport', tier: 3, type: 'agency',
+    name: 'Trafikstyrelsen (Danish Civil Aviation Authority)',
+    contactMethods: ['encrypted-email', 'phone'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t4-qra', siteId: 'aarhus_airport', tier: 4, type: 'agency',
+    name: 'Flyvestation Karup (nearest air response base)',
+    contactMethods: ['encrypted-email', 'phone'], availabilityStatus: '24-7' },
+  { id: 'ekah-t4-qra-skrydstrup', siteId: 'aarhus_airport', tier: 4, type: 'agency',
+    name: 'Flyvevåbnet Quick Reaction Alert, Skrydstrup (F-35)',
+    contactMethods: ['encrypted-email', 'phone'], availabilityStatus: '24-7' },
+  { id: 'ekah-t4-forsvar', siteId: 'aarhus_airport', tier: 4, type: 'agency',
+    name: 'Forsvarskommandoen',
+    contactMethods: ['encrypted-email'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t4-hjv', siteId: 'aarhus_airport', tier: 4, type: 'agency',
+    name: 'Hjemmeværnsdistrikt Østjylland',
+    contactMethods: ['phone', 'in-app'], availabilityStatus: 'on-shift' },
+  { id: 'ekah-t5-nato-airc', siteId: 'aarhus_airport', tier: 5, type: 'agency',
     name: 'NATO Combined Air Operations Centre, Uedem',
     contactMethods: ['api'], availabilityStatus: 'on-shift' },
 ];

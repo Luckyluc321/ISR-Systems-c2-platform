@@ -1,0 +1,210 @@
+# Aarhus Airport (EKAH) site manifest
+# Wire contract: docs/integration-contracts.md Section 3 "Site definition"
+# Flow doc:      docs/sites/aarhus-airport.md
+
+site_id: aarhus_airport
+label: Aarhus Airport
+# ICAO rather than IATA: the IATA code AAR is already the code of the
+# Aarhus Harbour manifest, and two sites with one code would be a trap
+# for anything that keys on it.
+code: EKAH
+tenant: op-aarhus-airport
+site_type: airport
+# Environment this manifest describes. SIMULATED: positions come from
+# scenario templates, not from a sensor feed.
+mode: sim
+
+# Area centroid of the boundary below, not a map pin. The airport is at
+# Tirstrup in SYDDJURS Kommune, about 30 km north-east of Aarhus in a
+# straight line, which is why the municipal receiver is kom-syddjurs
+# and not kom-aarhus.
+coordinates:
+  lat: 56.3043
+  lon: 10.61894
+
+domain_scope:
+  - aviation
+  - ground
+
+# Aerodrome boundary: the OpenStreetMap aerodrome relation 6332911
+# (aeroway=aerodrome, icao=EKAH, operator Aarhus Lufthavn A/S), fetched
+# 2026-12-10 through Overpass. Its two outer ways join into one closed
+# ring of 97 vertices. Simplified to 55 vertices at a 10 m tolerance,
+# which moves no point more than 10 m and keeps the area at 2.72 km2
+# (2.717 before rounding). Checked for self-intersections: none.
+# 4.16 x 1.43 km, two parallel runways 10L/28R (2,759 m) and
+# 10R/28L (2,695 m) along the long axis, terminal and apron at the east
+# end. Municipality confirmed by point-in-polygon against the OSM
+# administrative boundaries, not assumed from the name.
+boundary:
+  - [10.63020, 56.30753]
+  - [10.62988, 56.30765]
+  - [10.62964, 56.30737]
+  - [10.62935, 56.30740]
+  - [10.62936, 56.30753]
+  - [10.62787, 56.30764]
+  - [10.62818, 56.30771]
+  - [10.62823, 56.30801]
+  - [10.62599, 56.30824]
+  - [10.62596, 56.30813]
+  - [10.62546, 56.30818]
+  - [10.62550, 56.30830]
+  - [10.62470, 56.30867]
+  - [10.62672, 56.31006]
+  - [10.62515, 56.31061]
+  - [10.62173, 56.31134]
+  - [10.62078, 56.31060]
+  - [10.62292, 56.30956]
+  - [10.62272, 56.30911]
+  - [10.62044, 56.30924]
+  - [10.61972, 56.30701]
+  - [10.61940, 56.30688]
+  - [10.58863, 56.30998]
+  - [10.58732, 56.30900]
+  - [10.58713, 56.30460]
+  - [10.59645, 56.30352]
+  - [10.59667, 56.30336]
+  - [10.61554, 56.30147]
+  - [10.61526, 56.30064]
+  - [10.61618, 56.30034]
+  - [10.61595, 56.29903]
+  - [10.61739, 56.29889]
+  - [10.61769, 56.29984]
+  - [10.61919, 56.29969]
+  - [10.61967, 56.30104]
+  - [10.62773, 56.30022]
+  - [10.62789, 56.30002]
+  - [10.62847, 56.29996]
+  - [10.62878, 56.30012]
+  - [10.63812, 56.29918]
+  - [10.63889, 56.29932]
+  - [10.64503, 56.29881]
+  - [10.64781, 56.29888]
+  - [10.65382, 56.29847]
+  - [10.65445, 56.29960]
+  - [10.65360, 56.30091]
+  - [10.64901, 56.30158]
+  - [10.64538, 56.30237]
+  - [10.64568, 56.30337]
+  - [10.63995, 56.30396]
+  - [10.63543, 56.30548]
+  - [10.63226, 56.30740]
+  - [10.63152, 56.30697]
+  - [10.63090, 56.30717]
+  - [10.63075, 56.30748]
+
+# 11 sensors, computed against the THREE-EYE policy with
+# scripts/three-eye-solver.py: every point inside the boundary is within
+# 1000 m of at least three nodes. Greedy set cover over a 17 m sample
+# grid, candidates on a 25 m grid, with the constraints every shipped
+# site carries and one more:
+#
+#   INSIDE THE FENCE, 25 m in. Candidates are restricted to the
+#   boundary polygon and kept 25 m from its edge.
+#
+#   500 m MINIMUM SEPARATION. Three readings from one spot are one
+#   reading. Closest pair here is 506 m.
+#
+#   OFF THE RUNWAYS. No candidate within 150 m of either runway
+#   centreline (the paved runway is 45 m wide, so that is more than
+#   120 m from the pavement edge) nor within 50 m of a taxiway
+#   centreline. Centrelines are the OSM aeroway=runway and
+#   aeroway=taxiway ways fetched with the boundary. The exclusion file
+#   is the solver's --exclude input. Nearest node to a runway
+#   centreline: 152 m. Nearest to a taxiway: 50 m.
+#
+# The plain greedy left six 17 m samples at the far west tip with two
+# eyes, so the run was seeded with a node at that tip and the rest
+# solved as usual. Verified against the nodes as written below: 100%
+# of the site at three or more eyes, worst point 3, all nodes inside,
+# fence inset 25 m. Positions are computed, not surveyed: one may land
+# on a drainage ditch or an apron edge, so each needs an eye before
+# hardware is ordered.
+#
+# Statuses and detection counts below are scenario seed values, same as
+# every other shipped site.
+sensors:
+  - { sensor_id: EKAH-N01, label: "Aarhus Airport Node 01",          position: { lat: 56.30476, lon: 10.58794 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 1, issues: null }
+  - { sensor_id: EKAH-N02, label: "Aarhus Airport Node 02",          position: { lat: 56.30768, lon: 10.59442 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N03, label: "Aarhus Airport Node 03",          position: { lat: 56.30341, lon: 10.59846 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 2, issues: null }
+  - { sensor_id: EKAH-N04, label: "Aarhus Airport Node 04",          position: { lat: 56.30274, lon: 10.60656 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N05, label: "Aarhus Airport Node 05",          position: { lat: 56.30745, lon: 10.61142 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 1, issues: null }
+  - { sensor_id: EKAH-N06, label: "Aarhus Airport Node 06",          position: { lat: 56.30655, lon: 10.62032 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N07, label: "Aarhus Airport Node 07",          position: { lat: 56.30161, lon: 10.62235 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 3, issues: null }
+  - { sensor_id: EKAH-N08, label: "Aarhus Airport Node 08 (Core)",   position: { lat: 56.30588, lon: 10.62842 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 4, issues: null, isCore: true }
+  - { sensor_id: EKAH-N09, label: "Aarhus Airport Node 09",          position: { lat: 56.29959, lon: 10.63814 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N10, label: "Aarhus Airport Node 10",          position: { lat: 56.30251, lon: 10.64461 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 1, issues: null }
+  - { sensor_id: EKAH-N11, label: "Aarhus Airport Node 11",          position: { lat: 56.29914, lon: 10.65028 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
+
+sensorsOnline: 11
+sensorsTotal: 11
+stats:
+  flaggedEvents24h: 1
+  hostileEvents24h: 0
+  falseAlarms24h: 1
+
+# Routing is to DJURSLAND, not to Aarhus city. The aerodrome lies in
+# Syddjurs Kommune, inside Østjyllands Politi's district and Region
+# Midtjylland. The municipal fire service is Beredskab & Sikkerhed, the
+# §60 shared service whose own manifest lists kom-syddjurs as a member;
+# Østjyllands Brandvæsen covers Aarhus, Skanderborg, Odder and Samsø
+# and would have been the wrong first line here. The tower is Naviair's
+# (agency-naviair-twr-aar in roles.js), so it is in the loop as an
+# observer.
+receivers:
+  # Actors
+  - { id: politi-ostjyl,           mode: actor,    role: primary-response,   tier: 1 }
+  - { id: kbr-beredskab-sikkerhed, mode: actor,    role: emergency-response, tier: 2 }
+  - { id: flv-karup,               mode: actor,    role: air-response,       tier: 3 }
+  - { id: agency-traf,             mode: actor,    role: regulator,          tier: 4 }
+  - { id: kom-syddjurs,            mode: actor,    role: municipal-crisis,   tier: 4 }
+  # Observers
+  - { id: agency-naviair-twr-aar,  mode: observer }
+  - { id: rigspoliti,              mode: observer }
+  - { id: pet,                     mode: observer }
+  - { id: forsvaret,               mode: observer }
+  - { id: fe,                      mode: observer }
+  - { id: agency-cfcs,             mode: observer }
+  - { id: min-just,                mode: observer }
+  - { id: min-erhverv,             mode: observer }
+  # Conditional observers
+  - { id: region-midt,             mode: observer, condition: casualty-scenario }
+  - { id: brs-kemisk,              mode: observer, condition: cbrn-threat }
+  - { id: brs-nukleart,            mode: observer, condition: nuclear-threat }
+  - { id: hjv-distrikt-ostjyl,     mode: observer, condition: sustained-incident }
+
+default_cascade_recipients:
+  hostile_any:
+    - pet
+    - fe
+    - politi-ostjyl
+  hostile_high:
+    - forsvarskmd
+    - rigspoliti
+    - beredskab
+    - agency-traf
+  cruise_missile:
+    - flv-karup
+    - flv-skrydstrup
+
+always_observers:
+  - agency-traf
+
+escalation_sla_minutes:
+  hostile_high: 4
+
+regulatory_context: |
+  NOT YET FILLED IN. Billund and CPH carry airspace class, ATC
+  frequencies and NOTAM authority here. Those are operational facts for
+  this aerodrome that have not been sourced, and inventing them would put
+  wrong frequencies in front of an operator.
+
+  What is established: NOTAM authority for Danish aerodromes is
+  Trafikstyrelsen; the aerodrome lies in Syddjurs Kommune within
+  Østjyllands Politi's district and Region Midtjylland; the aerodrome
+  control tower is provided by Naviair; the runways are the parallel
+  10L/28R and 10R/28L.
+
+  To complete: airspace class and ceiling, Tower and Ground frequencies,
+  which runway is in use for which operations, and how the two parallel
+  runways change the NOTAM decision compared with a single-runway field.

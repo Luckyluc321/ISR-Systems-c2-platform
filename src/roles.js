@@ -85,6 +85,25 @@ export const OPERATORS = [
     brandTint: '#4dd98f',
   },
   {
+    id: 'op-aarhus-airport',
+    kind: 'operator',
+    org: 'Aarhus Lufthavn',
+    label: 'Aarhus Airport',
+    person: 'Duty Officer',
+    initials: 'AA',
+    scope: 'assigned-sites',
+    destinationIds: [],
+    siteIds: ['aarhus_airport'],
+    sensorCount: 11,
+    isMultiSite: false,
+    sector: 'Aviation',
+    // Tirstrup, ikke Aarhus by. Pladsen ligger i Syddjurs Kommune, ca.
+    // 30 km i luftlinje nordøst for byen den er opkaldt efter, hvilket
+    // er grunden til at manifestets kommunale modtager er kom-syddjurs.
+    description: 'Aarhus Lufthavn (EKAH) ved Tirstrup i Syddjurs Kommune. To parallelle baner 10/28.',
+    brandTint: '#ffe14d',
+  },
+  {
     id: 'op-esbjerg-port',
     kind: 'operator',
     org: 'Port of Esbjerg',
@@ -489,7 +508,7 @@ export const RECEIVERS = [
   {
     id: 'politi-ostjyl', kind: 'receiver', type: 'leaf', parentId: 'politi',
     org: 'Østjyllands Politi', label: 'Østjyllands Politi', initials: 'ØJ',
-    scope: 'regional', destinationIds: ['aar-t2-politi'],   // Aarhus Harbour
+    scope: 'regional', destinationIds: ['aar-t2-politi', 'ekah-t2-politi'],   // Aarhus Harbour, Aarhus Lufthavn
     description: 'East Jutland district. Covers Aarhus, Silkeborg, Randers.',
   },
   {
@@ -562,7 +581,7 @@ export const RECEIVERS = [
   {
     id: 'brs-herning', kind: 'receiver', type: 'leaf', parentId: 'brs',
     org: 'BRS Herning', label: 'Beredskabscenter Herning', initials: 'BE',
-    scope: 'regional', destinationIds: [],
+    scope: 'regional', destinationIds: ['brs-herning'],   // Aarhus Lufthavn, rescue reinforcement
     description: 'BRS centre, Herning (Midtjylland).',
   },
   {
@@ -1327,7 +1346,7 @@ export const RECEIVERS = [
   description: '§60 shared, east Jutland.' },
   { id: 'kbr-beredskab-sikkerhed', kind: 'receiver', type: 'leaf',
   org: 'Beredskab & Sikkerhed', label: 'Beredskab & Sikkerhed (Randers-Favrskov-Djursland)', initials: 'BSI',
-  scope: 'regional', destinationIds: [],
+  scope: 'regional', destinationIds: ['kbr-beredskab-sikkerhed'],   // Aarhus Lufthavn
   meta: { member_kommuner: ['kom-randers', 'kom-favrskov', 'kom-norddjurs', 'kom-syddjurs'] },
   description: '§60 shared, ~225k residents, ~2,700 km².' },
   { id: 'kbr-midtjysk', kind: 'receiver', type: 'leaf',
@@ -1458,7 +1477,7 @@ export const RECEIVERS = [
   // ── Region Midtjylland (5 akuthospitaler) ────────────────────────────────
   { id: 'hospital-auh-aarhus', kind: 'receiver', type: 'leaf',
   org: 'Aarhus Universitetshospital', label: 'Aarhus Universitetshospital (AUH)', initials: 'AUH',
-  scope: 'regional', destinationIds: [],
+  scope: 'regional', destinationIds: ['hospital-auh-aarhus'],   // Aarhus Lufthavn
   meta: { region_parent: 'region-midt' },
   description: 'University hospital, Aarhus. Level-1 trauma centre.' },
   { id: 'hospital-goedstrup', kind: 'receiver', type: 'leaf',
@@ -1870,7 +1889,7 @@ export const RECEIVERS = [
   { id: 'amk-hovedstaden', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Hovedstaden', label: 'Akutmedicinsk Koordinationscenter Hovedstaden (Ballerup)', initials: 'Hov', scope: 'regional', destinationIds: ['amk-hovedstaden'], meta: { region: 'region-hst' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Hovedstaden, Ballerup (Akutberedskabet).' },
   { id: 'amk-sjaelland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Sjælland', label: 'Akutmedicinsk Koordinationscenter Sjælland (Næstved)', initials: 'Sjæ', scope: 'regional', destinationIds: ['amk-sjaelland'], meta: { region: 'region-sjl' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Sjælland, Præhospitalt Center, Næstved (moved from Slagelse in 2019).' },
   { id: 'amk-syddanmark', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Syddanmark', label: 'Akutmedicinsk Koordinationscenter Syddanmark (Odense)', initials: 'Syd', scope: 'regional', destinationIds: ['amk-syddanmark'], meta: { region: 'region-syd' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Syddanmark, Præhospital Syd, Odense.' },
-  { id: 'amk-midtjylland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Midtjylland', label: 'Akutmedicinsk Koordinationscenter Midtjylland (Aarhus)', initials: 'Mid', scope: 'regional', destinationIds: [], meta: { region: 'region-midt' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Midtjylland, Aarhus (Præhospitalet).' },
+  { id: 'amk-midtjylland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Midtjylland', label: 'Akutmedicinsk Koordinationscenter Midtjylland (Aarhus)', initials: 'Mid', scope: 'regional', destinationIds: ['amk-midtjylland'], meta: { region: 'region-midt' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Midtjylland, Aarhus (Præhospitalet).' },
   { id: 'amk-nordjylland', kind: 'receiver', type: 'leaf', org: 'Akutmedicinsk Koordinationscenter Nordjylland', label: 'Akutmedicinsk Koordinationscenter Nordjylland (Aalborg)', initials: 'Nor', scope: 'regional', destinationIds: ['amk-nordjylland'], meta: { region: 'region-nord' }, description: 'Akutmedicinsk Koordinationscenter. Regional præhospital koordinering og ambulancetjeneste. Region Nordjylland, Den Præhospitale Virksomhed, Aalborg.' },
 
   // ── NATO + EU ────────────────────────────────────────────────────────────

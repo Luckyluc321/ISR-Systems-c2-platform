@@ -40,7 +40,7 @@ const wrong = DANISH.filter(n => isInternationalBody({ name: n }));
 check('no Danish body is taken for one', !wrong.length, wrong.join(', '));
 check('an explicit flag wins either way', isInternationalBody({ name: 'Grenzschutz', international: true }) && !isInternationalBody({ name: 'European desk, PET', international: false }));
 {
-  const SITES = ['cph', 'aarhus_harbour', 'billund', 'esbjerg', 'odense', 'energinet_amager_koblingsstation', 'energinet_kassoe',
+  const SITES = ['cph', 'aarhus_harbour', 'aarhus_airport', 'billund', 'esbjerg', 'odense', 'energinet_amager_koblingsstation', 'energinet_kassoe',
     'energinet_bjaeverskov', 'energinet_ferslev', 'energinet_hovegaard', 'energinet_landerupgaard'];
   const odd = [];
   for (const site of SITES) { let l = []; try { l = destinationsForSite(site); } catch (_) {}
@@ -185,7 +185,7 @@ console.log('\n[the agent]');
 console.log('\n[the messages, every recipient at every site]');
 {
   const DECIDES = /\b(request ground stop|hold or divert|recommend|stop vehicle|patrols to|crews to standby|no response required|no assistance required|runway unavailable|until further notice|already engaged|no cyber indicators|request patrol|request response|response requested|target selection|local response running|dispatch)\b/i;
-  const SITES = ['cph', 'aarhus_harbour', 'billund', 'esbjerg', 'odense', 'energinet_amager_koblingsstation', 'energinet_kassoe',
+  const SITES = ['cph', 'aarhus_harbour', 'aarhus_airport', 'billund', 'esbjerg', 'odense', 'energinet_amager_koblingsstation', 'energinet_kassoe',
     'energinet_bjaeverskov', 'energinet_ferslev', 'energinet_hovegaard', 'energinet_landerupgaard'];
   const ev = { classification: 'hostile', threat: 'high', platform: 'quadcopter', droneType: '5x quadcopter (recon formation)', confidence: 0.9 };
   const bad = []; let n = 0;

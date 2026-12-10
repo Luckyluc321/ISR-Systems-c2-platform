@@ -101,6 +101,7 @@ const OWNER_BY_SLUG = {
   'fe': 'fe',
   'beredskab': 'beredskab',
   'beredskab-fyn': 'kbr-fyn',
+  'beredskab-sikkerhed': 'kbr-beredskab-sikkerhed',   // Aarhus Lufthavn's tier 2
   'trekantbrand': 'kbr-trekantbrand',
   'traf': 'agency-traf',
   'trafikstyr': 'agency-traf',

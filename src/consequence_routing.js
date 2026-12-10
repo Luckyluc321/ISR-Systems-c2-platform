@@ -159,6 +159,20 @@ export const CONSEQUENCE_BY_SITE = {
     // forstærkningsniveau for hele Region Syddanmark, Fyn medregnet.
     rescue: 'brs-haderslev',
   },
+  aarhus_airport: {
+    region: 'region-midt',
+    // Syddjurs kommune, ikke Aarhus. Pladsen ligger ved Tirstrup, og
+    // Beredskab & Sikkerhed er §60-selskabet for Randers, Favrskov,
+    // Norddjurs og Syddjurs, så det er førsteindsatsen her. Østjyllands
+    // Brandvæsen dækker Aarhus, Skanderborg, Odder og Samsø.
+    fire: 'kbr-beredskab-sikkerhed',
+    // AUH i Skejby er Region Midtjyllands traumecenter, ca. 30 km fra
+    // pladsen i luftlinje.
+    hospitals: ['hospital-auh-aarhus'],
+    // Beredskabsstyrelsen Midtjylland i Herning er statsligt
+    // forstærkningsniveau for hele Region Midtjylland.
+    rescue: 'brs-herning',
+  },
   energinet_kassoe: {
     region: 'region-syd',
     fire: 'kbr-brsj',   // Aabenraa kommune
