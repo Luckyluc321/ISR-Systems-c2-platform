@@ -65,6 +65,19 @@ Verified: the west edge, walked by eye. Unverified: the north closure
 flat ground where Google has no mesh. If a town inside renders flat, the
 ring shrinks; it never grows without a look.
 
+## Esbjerg, Odense and Billund town, 2026-12-10
+
+The boxes came back at Esbjerg Harbour: the first pass traced Copenhagen
+and Aarhus only, and every other site drew its boxes over Google's
+meshes. Three rings added, 224, 231 and 59 km². Not shift-clicked:
+each was set from low oblique screenshots with the boxes hidden, flown
+to the hamlets and farms at the candidate edge and kept only where
+Google's mesh carried walls. The `verified` and `unverified` fields in
+the json name the points. Fanø is left outside the Esbjerg ring on
+purpose and the Odense ring stops short of Blommenslyst, since neither
+was checked. The Billund airport itself is covered by the site mesh
+polygons; that ring only adds the town.
+
 ## Tracing a ring
 
 On a dev instance, console:

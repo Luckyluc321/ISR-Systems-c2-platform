@@ -358,6 +358,109 @@
      56.16
     ]
    ]
+  },
+  "esbjerg": {
+   "label": "Esbjerg",
+   "traced": "2026-12-10",
+   "by": "Claude, from low oblique screenshots on 1574 with the boxes hidden, Google mesh carried walls at every point checked",
+   "verified": "Hjerting (8.37, 55.54), Marbaek farm (8.38, 55.56), Andrup (8.53, 55.50), Sneum farm (8.60, 55.49), Tjaereborg (8.58, 55.47), SE industry (8.49, 55.455), the harbour and the centre",
+   "unverified": "Guldager and Tarp showed only fields at the altitude flown; Fanoe is kept outside on purpose, Nordby was not checked",
+   "ring": [
+    [
+     8.43,
+     55.43
+    ],
+    [
+     8.52,
+     55.43
+    ],
+    [
+     8.62,
+     55.455
+    ],
+    [
+     8.62,
+     55.525
+    ],
+    [
+     8.53,
+     55.575
+    ],
+    [
+     8.36,
+     55.575
+    ],
+    [
+     8.33,
+     55.525
+    ],
+    [
+     8.36,
+     55.49
+    ],
+    [
+     8.43,
+     55.47
+    ]
+   ]
+  },
+  "odense": {
+   "label": "Odense and Odense Airport",
+   "traced": "2026-12-10",
+   "by": "Claude, from low oblique screenshots on 1574 with the boxes hidden, Google mesh carried walls at every point checked",
+   "verified": "the centre, Hjallese (10.39, 55.355), Seden (10.45, 55.425), Naesby (10.36, 55.43), Lumby (10.40, 55.46), the airport village Beldringe (10.33, 55.47) and farms north of the runway (10.33, 55.495)",
+   "unverified": "Blommenslyst (10.25, 55.395) showed only woods, so the west edge stops at 10.26",
+   "ring": [
+    [
+     10.28,
+     55.35
+    ],
+    [
+     10.47,
+     55.35
+    ],
+    [
+     10.5,
+     55.43
+    ],
+    [
+     10.45,
+     55.51
+    ],
+    [
+     10.3,
+     55.51
+    ],
+    [
+     10.26,
+     55.43
+    ]
+   ]
+  },
+  "billund_town": {
+   "label": "Billund town",
+   "traced": "2026-12-10",
+   "by": "Claude, from low oblique screenshots on 1574 with the boxes hidden, Google mesh carried walls at every point checked",
+   "verified": "the town centre (9.115, 55.73), houses on the south edge (9.12, 55.70) and a farm on the west edge (9.08, 55.72). The airport itself is covered by the Billund site mesh polygons, this ring only adds the town",
+   "unverified": "north and east closure beyond the airport fence",
+   "ring": [
+    [
+     9.06,
+     55.7
+    ],
+    [
+     9.2,
+     55.7
+    ],
+    [
+     9.2,
+     55.76
+    ],
+    [
+     9.06,
+     55.76
+    ]
+   ]
   }
  }
 }
