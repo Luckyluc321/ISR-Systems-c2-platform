@@ -78,6 +78,30 @@ purpose and the Odense ring stops short of Blommenslyst, since neither
 was checked. The Billund airport itself is covered by the site mesh
 polygons; that ring only adds the town.
 
+## Aalborg, 2026-12-10
+
+Aalborg showed about a fifth of its buildings for the same reason: no
+ring, so every OSM box drew over Google's mesh. Its edge was measured,
+not traced. Low oblique screenshots had misjudged three villages (summer
+imagery draped on terrain reads as built), so the test became numeric:
+on a 1 km grid, `scene.sampleHeightMostDetailed` at up to 12 OSM
+building centres per cell and 20 m to each side, boxes hidden. Where
+Google carries a mesh the roof sits metres above the ground beside it;
+where it carries draped imagery both samples are the same terrain. A
+cell is inside when the median lift is 2.5 m or more. The city centre
+lifts 14.5 m, Nørresundby 7.2, Hasseris 8.9, Gug 4.9; Frejlev 1.0,
+Svenstrup 0.4, Klarup 0.5, Vadum 0.3 and every village further out
+measure flat and stay outside.
+
+The ring is the outline of the inside cells, fjord cells without houses
+counted as inside when enclosed: 42 vertices, 90 km². Its edge therefore
+sits up to 500 m from the true one, and the error is on the safe side.
+A street of mesh just outside keeps its boxes; no ground inside goes
+flat. Two isolated cells east of Gistrup (lifts 2.5 and 4.6 m, cut off
+from the city by a cell where only a quarter of the roofs lift) are left
+outside for the same reason. To re-walk the ring when Google extends
+coverage, run the same sampling on the cells just outside it.
+
 ## Tracing a ring
 
 On a dev instance, console:
