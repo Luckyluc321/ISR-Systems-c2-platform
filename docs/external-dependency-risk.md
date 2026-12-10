@@ -69,20 +69,22 @@ layer per tile, and both were created at every page load, so every
 development reload and every automated test run was billed whether or
 not anyone looked at 3D.
 
-`src/google_tiles_guard.js` makes Google opt-in during development:
+`src/google_tiles_guard.js` made Google opt-in during development
+(`?google=1`). **Reversed 2026-12-10.** Google has refused our key in
+the EEA since 2026-11-07, so the switch saved no Google bill; what it
+did was keep the ion fallback for the city off the plain address, which
+then showed white OSM boxes where the product shows a textured city.
+The city now loads by default and `?google=0` holds it back:
 
-| Load | Google |
+| Load | the 3D city |
 |---|---|
-| production build | loads, exactly as before |
-| development, no `?google=1` in the address | not touched: no 3D tileset, and the base map is Cesium's bundled offline imagery (Natural Earth II), never ion, whose free allowance is spent |
-| development, `?google=1` in the address | loads, exactly as before |
+| production build | loads, whatever the address says |
+| development, plain address | loads: Google is tried, refuses, ion streams the city. One ion session per load |
+| development, `?google=0` in the address | held back: no 3D tileset, no Google request, no ion session, and the base map is Cesium's bundled offline imagery (Natural Earth II). For automated gate runs |
 | any server without a key (1573) | the ion path it always had |
 
-The switch survives a reload because a reload keeps the address, so a
-recording or demo session opens `localhost:1574/?google=1` once. Without
-it the 3D city is simply absent and the OSM building boxes draw
-unclipped in its place; every reader of the tileset already handles it
-being absent. Gated by `check:google-guard`.
+`localhost:1574/?google=1` still works, it is the same as the plain
+address now. Gated by `check:google-guard`.
 
 ### 2b. Over Denmark, the ground is the Danish orthophoto, not Google's 2D (2026-10-28)
 

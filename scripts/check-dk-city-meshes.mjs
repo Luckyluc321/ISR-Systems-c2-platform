@@ -162,7 +162,7 @@ await tick();
 check('mesh never loads: Google\'s city untouched', g2.clippingPolygons === undefined && ctl2.status()[0].state === 'failed');
 fromUrlMode = 'resolve';
 
-// development without ?google=1: no Google tileset to follow
+// ?google=0: no Google tileset to follow
 const ctl3 = quiet(() => createDanishCityMeshes({ Cesium: FakeCesium, viewer, googlePhotoreal: null, entries: [cph], isNight: () => { throw new ReferenceError('imageryMode in TDZ'); } }));
 await tick();
 const ts3 = created[created.length - 1];

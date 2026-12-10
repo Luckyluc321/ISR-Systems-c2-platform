@@ -1,14 +1,16 @@
 // ═══════════════════════════════════════════════════════════════════
-// check:google-guard — development loads do not touch Google
+// check:google-guard — the city loads by default, ?google=0 holds it back
 // ───────────────────────────────────────────────────────────────────
-// Lucas, 2026-10-28: the Google bill. Every page load created a Google
-// 3D session and pulled Google 2D tiles, development reloads included.
-// src/google_tiles_guard.js makes Google opt-in during development
-// (?google=1 in the address) and leaves production and key-less
-// servers exactly as they were. This gate holds the rule and the
-// wiring in main.js: no Google request is reachable on a held-back
-// load, the held-back base map is offline and never ion, and the
-// 3D tileset is only added to the scene when it exists.
+// Lucas, 2026-10-28: the Google bill made Google opt-in in development.
+// Lucas, 2026-12-10: Google refuses our key in the EEA, the city streams
+// from ion when Google refuses, and that fallback only ran with the
+// switch on, so the plain address showed white boxes instead of the
+// product. src/google_tiles_guard.js now loads the city on every
+// address and ?google=0 holds it back, for automated runs that must
+// not spend an ion session per load. This gate holds the rule and the
+// wiring in main.js: no Google or ion city request is reachable on a
+// held-back load, the held-back base map is offline and never ion,
+// and the 3D tileset is only added to the scene when it exists.
 // ═══════════════════════════════════════════════════════════════════
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,12 +23,13 @@ const check = (label, ok, why) => {
 };
 
 console.log('\n[the rule]');
-check('production loads Google, whatever the address says', googleTilesAllowed({ isDev: false, search: '' }) && googleTilesAllowed({ isDev: false, search: '?google=0' }));
-check('development without the switch does not', googleTilesAllowed({ isDev: true, search: '' }) === false);
-check('development with ?google=1 does', googleTilesAllowed({ isDev: true, search: '?google=1' }) === true);
-check('the switch works beside other parameters', googleTilesAllowed({ isDev: true, search: '?profile=photoreal&google=1' }) === true);
-check('only an explicit 1 counts', ['?google=0', '?google=true', '?google', '?googl=1'].every(q => googleTilesAllowed({ isDev: true, search: q }) === false));
-check('a malformed address fails closed, without throwing', googleTilesAllowed({ isDev: true, search: undefined }) === false && googleTilesAllowed({ isDev: true, search: null }) === false);
+check('production loads the city, whatever the address says', googleTilesAllowed({ isDev: false, search: '' }) && googleTilesAllowed({ isDev: false, search: '?google=0' }));
+check('the plain development address loads the city', googleTilesAllowed({ isDev: true, search: '' }) === true);
+check('?google=1 still loads it, the old recording address keeps working', googleTilesAllowed({ isDev: true, search: '?google=1' }) === true);
+check('?google=0 holds it back', googleTilesAllowed({ isDev: true, search: '?google=0' }) === false);
+check('the switch works beside other parameters', googleTilesAllowed({ isDev: true, search: '?profile=photoreal&google=0' }) === false);
+check('only an explicit 0 holds back', ['?google=true', '?google', '?googl=0', '?google=no'].every(q => googleTilesAllowed({ isDev: true, search: q }) === true));
+check('a malformed address loads the city, without throwing', googleTilesAllowed({ isDev: true, search: undefined }) === true && googleTilesAllowed({ isDev: true, search: null }) === true);
 
 console.log('\n[the wiring in main.js]');
 const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');

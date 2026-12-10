@@ -1065,17 +1065,17 @@ async function main() {
   //
   // The imagery will not be pixel-identical to Bing. Different captures,
   // different colour grading. Resolution over Denmark is equal or better.
-  // GOOGLE IS OPT-IN DURING DEVELOPMENT (google_tiles_guard.js). With a
-  // key configured, a development load without ?google=1 in the address
-  // touches no Google service: the base map is Cesium's bundled offline
-  // imagery and the 3D tileset below is not created. A production build,
-  // and any load with ?google=1, is exactly as before. Without a key
-  // nothing here changes (1573).
+  // THE CITY LOADS BY DEFAULT (google_tiles_guard.js). With a key
+  // configured, a development load with ?google=0 in the address touches
+  // no Google service and no ion: the base map is Cesium's bundled
+  // offline imagery and the 3D tileset below is not created. That is for
+  // automated gate runs. A production build, and any plain load, is the
+  // product. Without a key nothing here changes (1573).
   const _googleOk = googleTilesAllowed({ isDev: import.meta.env.DEV, search: window.location.search });
   const _googleKeySet = !!import.meta.env.VITE_GOOGLE_MAP_TILES_KEY;
   const _googleHeldBack = _googleKeySet && !_googleOk;
   if (_googleHeldBack) {
-    console.log('[google] Google tiles OFF for this development load: no 3D session and no 2D tiles billed. Add ?google=1 to the address to load them.');
+    console.log('[google] 3D city held back for this load (?google=0): no Google request and no ion session. Drop the switch to load the city.');
   }
   let bingLayer = null;
   // True only when the base layer is Google's 2D, metered per tile. The
@@ -1328,10 +1328,10 @@ async function main() {
       // zero on its own.
       const _gKey = import.meta.env.VITE_GOOGLE_MAP_TILES_KEY;
       if (_gKey && !_googleOk) {
-        // Held back in development (google_tiles_guard.js): no tileset, so
-        // no root request and no session. Every reader of googlePhotoreal
+        // Held back by ?google=0 (google_tiles_guard.js): no tileset, so
+        // no root request and no ion session. Every reader of googlePhotoreal
         // already handles null; OSM buildings draw unclipped in its place.
-        console.log('[3d_tiles] Google Photorealistic held back in development. Add ?google=1 to load it');
+        console.log('[3d_tiles] 3D city held back by ?google=0 in the address');
       } else if (_gKey) {
         Cesium.GoogleMaps.defaultApiKey = _gKey;
         // THE SECOND ARGUMENT IS NOT OPTIONAL IN PRACTICE.
@@ -1435,7 +1435,7 @@ async function main() {
   // is drawn and Google's city and the boxes are clipped out. If it fails,
   // nothing is clipped and Google's city covers it as before. Loads in the
   // background and never blocks boot. Not Google, so it loads with or
-  // without ?google=1.
+  // without the city (?google=0).
   _dkMeshes = createDanishCityMeshes({
     Cesium,
     viewer,
