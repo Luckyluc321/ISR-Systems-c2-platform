@@ -10,7 +10,7 @@
 | Site type | airport |
 | Operating mode | live (sensors already deployed via seed data), operator tenant activation pending contract close |
 
-Site seed data is already registered in `src/sites.js` (19 sensors online, tenant + coordinates + boundary configured). The 7-step config-only add claim held — the platform picked up Billund as a fully-configured site the moment the seed manifest landed, with no code changes. What remains is the CUSTOMER-SIDE onboarding (contract close, tenant users, real-world sensor commissioning at the physical airport). This doc describes the flow as it will operate once the customer tenant is live.
+Site seed data is already registered in `sites/billund.yaml` (15 sensors online, tenant + coordinates + boundary configured). The 7-step config-only add claim held — the platform picked up Billund as a fully-configured site the moment the seed manifest landed, with no code changes. What remains is the CUSTOMER-SIDE onboarding (contract close, tenant users, real-world sensor commissioning at the physical airport). This doc describes the flow as it will operate once the customer tenant is live.
 
 ## 1. Overview
 
@@ -18,37 +18,40 @@ Billund Airport is Denmark's second international airport, ~4 million annual pas
 
 Normal operations: ~200 movements/day. Runway 09 is primary; 27 is reverse-wind alternate. Coordination with ATC on 118.500 MHz.
 
-Sensor deployment (planned): RF spectrum on terminal rooftop, acoustic array on runway 09 approach, perimeter radar on ATC tower. EO/IR camera phase 2. Rollout cadence tracked in project onboarding memory.
+Sensor deployment in the manifest: 15 multi-modality Radxa nodes (radiofrequency, acoustics, visual on one board), laid out below. The real test setup agreed with the airport is separate, smaller, and kept out of the repo under the NDA.
 
-## 2. Sensor layout (planned)
+## 2. Sensor layout
 
-```mermaid
-flowchart TD
-  subgraph Airport["Billund Airport site fabric (planned)"]
-    RF["billund-rf-01<br/>RF spectrum<br/>Terminal rooftop<br/>coverage 2.5km"]
-    AC["billund-acoustic-01<br/>Acoustic array<br/>Runway 09 approach<br/>coverage 1km"]
-    RD["billund-radar-01<br/>Perimeter radar<br/>ATC tower<br/>coverage 6km"]
-    EO["billund-eo-01 (phase 2)<br/>EO/IR PTZ<br/>Terminal rooftop<br/>coverage 1.5km"]
-    FUSION[Fusion layer]
-    RF --> FUSION
-    AC --> FUSION
-    RD --> FUSION
-    EO -.-> FUSION
-  end
-  style FUSION fill:#0d1a26,stroke:#4dd2ff,color:#fff
-  style EO stroke-dasharray: 5 5
-```
+15 nodes, `BLL-N01` to `BLL-N15`, numbered west to east, computed 2026-12-11 with `scripts/three-eye-solver.py` against the three-eye policy: every point inside the boundary is within 1000 m of at least three nodes. This replaced the hand-drawn 19 node grid of 2026-09, which gave dual coverage only and put five nodes on or beside the 09/27 centreline. The constraints, all from Lucas's instruction that nothing may stand near the landing strip:
 
-| Sensor ID | Modality | Position (planned) | Coverage | Notes |
-|---|---|---|---|---|
-| `billund-rf-01` | RF spectrum | 55.740, 9.152, alt 20m | 2.5km radius | Terminal rooftop; less coverage than CPH due to smaller terminal profile |
-| `billund-acoustic-01` | Acoustic | 55.735, 9.140, alt 6m | 1km radius | Runway 09 approach; wind-shielded |
-| `billund-radar-01` | Radar (X-band) | 55.744, 9.156, alt 35m | 6km radius | ATC tower mount |
-| `billund-eo-01` | EO/IR PTZ | 55.740, 9.152, alt 22m | 1.5km radius | **Phase 2** — deferred until phase 1 stable |
+- No ground node within 300 m of the runway centreline (the ICAO Annex 14 strip is 140 m), 60 m of a taxiway centreline or 20 m of an apron. Lines and aprons come from the OSM `aeroway` ways; the solver's `--exclude` input.
+- Roofs first: the nodes are flat boxes whose camera cannot tilt up, so each stands on something. 59 buildings over 150 m2 inside the fence were offered (`--roofs`); five nodes landed on roofs, including the control tower, which is the core node. The other ten are ground positions that need a post or a stand.
+- Inside the fence, every one. The solver may use a band 250 m outside the fence only when the inside cannot reach three eyes; Billund never needed it.
+- 500 m minimum separation and 25 m inside the fence, as at every site.
+
+| Node | Lat | Lon | Stands on | Fence | Runway centreline |
+|---|---|---|---|---|---|
+| BLL-N01 | 55.73755 | 9.12931 | West hangar roof | 137 m | 311 m |
+| BLL-N02 | 55.74262 | 9.13311 | Ground, north-west fence | 35 m | 320 m |
+| BLL-N03 | 55.73590 | 9.13928 | Building roof, south cargo area | 164 m | 447 m |
+| BLL-N04 | 55.74307 | 9.14149 | Ground, north side west | 407 m | 342 m |
+| BLL-N05 | 55.73602 | 9.14734 | Commercial building roof, south apron | 226 m | 462 m |
+| BLL-N06 | 55.74307 | 9.15186 | Ground, north of the runway, terminal side | 602 m | 306 m |
+| BLL-N07 | 55.74759 | 9.15385 | Landside building north of the terminal, flat roof | 96 m | 802 m |
+| BLL-N08 | 55.73768 | 9.15505 | Ground, south of the runway, GA apron side | 397 m | 304 m |
+| BLL-N09 | 55.74329 | 9.16024 | Ground, north of the runway, east of the terminal apron | 563 m | 302 m |
+| BLL-N10 (Core) | 55.73756 | 9.16729 | Control tower | 151 m | 359 m |
+| BLL-N11 | 55.74374 | 9.17300 | Ground, north side east | 373 m | 308 m |
+| BLL-N12 | 55.73835 | 9.17659 | Ground, south-east fence | 30 m | 304 m |
+| BLL-N13 | 55.74464 | 9.18098 | Ground, east protrusion north | 115 m | 380 m |
+| BLL-N14 | 55.73902 | 9.18457 | Ground, east protrusion south | 79 m | 305 m |
+| BLL-N15 | 55.74307 | 9.18856 | Ground, east end | 69 m | 474 m |
+
+Nearest ground node to a taxiway centreline: 66 m (taxiways D and G). The control tower and the south-apron roofs sit closer to taxiways than 60 m, which is allowed for a roof: the building already stands there. The platform draws every dot at ground height; a roof node's real height is the building's and is not in the manifest (no height data for these roofs).
 
 **Blind spots:** west sector towards LEGOLAND (~200° arc bearing 220°-320°) has degraded coverage due to LEGOLAND's tall structures. LEGOLAND is 2km SW — this matters because low-alt drone activity there is exactly the public-safety scenario we care about.
 
-**Sensor id note:** the four sensor ids above are illustrative modality archetypes for narrative clarity. Actual seed data in `src/sites.js` registers Billund with 19 online multi-modality Radxa nodes (ids `N01`-`N19`, each combining RF + acoustic + visual on one board). Same schema migration path as CPH + Esbjerg.
+**Scenario seeds:** the nine Billund scenarios in `src/drones.js` list contributing sensors as seed values. They were re-seeded 2026-12-11 to the new nodes nearest each scenario's entry; the live geometry (P68) overwrites them once the sim runs.
 
 **Coverage gap coordination with LEGOLAND security:** ongoing conversation about placing an additional sensor at LEGOLAND perimeter to close the western gap. TBD contract structure.
 

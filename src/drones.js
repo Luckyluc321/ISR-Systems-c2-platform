@@ -2557,11 +2557,11 @@ export const TEMPLATES = {
     confidence: 0.86,
     confidenceTrend: 'Steady climb 0.51 to 0.86',
     contributingSensors: [
-      { id: 'BLL-N03', confidence: 0.90 },   // Passenger terminal apron
-      { id: 'BLL-N04', confidence: 0.85 },   // Cargo apron CHBA
-      { id: 'BLL-N08', confidence: 0.79 },   // Runway centre (Core)
-      { id: 'BLL-N07', confidence: 0.72 },   // Runway mid-W
-      { id: 'BLL-N02', confidence: 0.64 },   // S apron W
+      { id: 'BLL-N03', confidence: 0.90 },      // South cargo area, building roof, 81 m from entry
+      { id: 'BLL-N05', confidence: 0.85 },      // South apron, commercial building roof, 166 m from entry
+      { id: 'BLL-N08', confidence: 0.79 },      // South of the runway, GA apron side, grass, 505 m from entry
+      { id: 'BLL-N01', confidence: 0.72 },      // West hangar roof, 571 m from entry
+      { id: 'BLL-N06', confidence: 0.64 },      // North of the runway, terminal side, grass, 691 m from entry
     ],
     evidence: { rfCarrier: '2.412 GHz', rfBandwidth: '20 MHz OFDM', rfMatch: 'OcuSync 89%', modality: 'RF + acoustic + visual', evidenceSize: '31.2 MB', note: 'Quadcopter low pass along the southern apron line, over the CHBA cargo apron and the general-aviation apron. Consistent with tourist / hobbyist NOT complying with restricted airspace, escalated to hostile after refusal to descend.' },
     waypoints: [
@@ -2597,10 +2597,10 @@ export const TEMPLATES = {
     confidence: 0.78,
     confidenceTrend: 'Sustained 0.72 to 0.81',
     contributingSensors: [
-      { id: 'BLL-N08', confidence: 0.82 },
-      { id: 'BLL-N07', confidence: 0.76 },
-      { id: 'BLL-N09', confidence: 0.74 },
-      { id: 'BLL-N13', confidence: 0.65 },
+      { id: 'BLL-N02', confidence: 0.82 },      // North-west fence, runway 09 end, 264 m from entry
+      { id: 'BLL-N01', confidence: 0.76 },      // West hangar roof, 485 m from entry
+      { id: 'BLL-N04', confidence: 0.74 },      // North side west, grass by the hangars, 497 m from entry
+      { id: 'BLL-N03', confidence: 0.65 },      // South cargo area, building roof, 578 m from entry
     ],
     evidence: { rfCarrier: '2.400 GHz', rfBandwidth: '10 MHz FHSS', rfMatch: 'Fixed-wing telemetry 79%', modality: 'RF + acoustic', evidenceSize: '42.6 MB', note: 'Fixed-wing UAV performing east-west overflight along runway 09/27 axis at ~200m AGL. Pattern consistent with runway/airfield mapping mission.' },
     waypoints: [
@@ -2629,11 +2629,11 @@ export const TEMPLATES = {
     confidence: 0.88,
     confidenceTrend: 'Immediate 0.68 to 0.88 (multi-drone RF fingerprint + formation geometry)',
     contributingSensors: [
-      { id: 'BLL-N04', confidence: 0.91 },   // Cargo apron (peak dwell zone)
-      { id: 'BLL-N08', confidence: 0.87 },   // Runway centre
-      { id: 'BLL-N03', confidence: 0.83 },   // Passenger terminal
-      { id: 'BLL-N09', confidence: 0.78 },   // GA apron
-      { id: 'BLL-N07', confidence: 0.72 },   // Runway mid-W
+      { id: 'BLL-N02', confidence: 0.91 },      // North-west fence, runway 09 end, 306 m from entry
+      { id: 'BLL-N01', confidence: 0.87 },      // West hangar roof, 331 m from entry
+      { id: 'BLL-N04', confidence: 0.83 },      // North side west, grass by the hangars, 775 m from entry
+      { id: 'BLL-N03', confidence: 0.78 },      // South cargo area, building roof, 775 m from entry
+      { id: 'BLL-N05', confidence: 0.72 },      // South apron, commercial building roof, 1196 m from entry
     ],
     evidence: {
       rfCarrier: '2.412 GHz + 5.745 GHz',
@@ -2710,11 +2710,11 @@ export const TEMPLATES = {
     confidence: 0.96,
     confidenceTrend: 'Flight plan correlated, operator ID match on first pass',
     contributingSensors: [
-      { id: 'BLL-N08', confidence: 0.96 },   // Runway centre, directly under
-      { id: 'BLL-N07', confidence: 0.94 },   // Runway mid-W
-      { id: 'BLL-N12', confidence: 0.91 },
-      { id: 'BLL-N03', confidence: 0.88 },   // Passenger terminal
-      { id: 'BLL-N09', confidence: 0.84 },   // GA apron, launch and recovery
+      { id: 'BLL-N04', confidence: 0.96 },      // North side west, grass by the hangars, 332 m from entry
+      { id: 'BLL-N06', confidence: 0.94 },      // North of the runway, terminal side, grass, 407 m from entry
+      { id: 'BLL-N05', confidence: 0.91 },      // South apron, commercial building roof, 616 m from entry
+      { id: 'BLL-N08', confidence: 0.88 },      // South of the runway, GA apron side, grass, 709 m from entry
+      { id: 'BLL-N03', confidence: 0.84 },      // South cargo area, building roof, 752 m from entry
     ],
     evidence: {
       rfCarrier: '2.420 GHz',
@@ -2772,10 +2772,10 @@ export const TEMPLATES = {
     confidence: 0.94,
     confidenceTrend: 'Rapid spike 0.32 to 0.94 in 5s',
     contributingSensors: [
-      { id: 'BLL-N02', confidence: 0.96 },
-      { id: 'BLL-N01', confidence: 0.93 },
-      { id: 'BLL-N08', confidence: 0.92 },
-      { id: 'BLL-N06', confidence: 0.89 },
+      { id: 'BLL-N08', confidence: 0.96 },      // South of the runway, GA apron side, grass, 1093 m from entry
+      { id: 'BLL-N05', confidence: 0.93 },      // South apron, commercial building roof, 1115 m from entry
+      { id: 'BLL-N10', confidence: 0.92 },      // Control tower (Core), 1213 m from entry
+      { id: 'BLL-N03', confidence: 0.89 },      // South cargo area, building roof, 1466 m from entry
     ],
     evidence: { rfCarrier: 'Passive, no active emitter', modality: 'RF + acoustic + visual', evidenceSize: '162 MB', note: 'CRITICAL. Cruise missile signature transiting BLL from S at 40m AGL. Bearing 000° consistent with direct impact on runway 09/27. No transponder, no communications.' },
     waypoints: [
@@ -2829,9 +2829,9 @@ export const TEMPLATES = {
     confidence: 0.74,
     confidenceTrend: 'Acoustic piston signature + RF, climbing 0.52 to 0.74',
     contributingSensors: [
-      { id: 'BLL-N01', confidence: 0.77 },
-      { id: 'BLL-N02', confidence: 0.71 },
-      { id: 'BLL-N07', confidence: 0.64 },
+      { id: 'BLL-N03', confidence: 0.77 },      // South cargo area, building roof, 4038 m from entry
+      { id: 'BLL-N05', confidence: 0.71 },      // South apron, commercial building roof, 4154 m from entry
+      { id: 'BLL-N01', confidence: 0.64 },      // West hangar roof, 4180 m from entry
     ],
     evidence: {
       rfCarrier: '1616 MHz Iridium + 900 MHz cellular', rfBandwidth: 'narrowband burst',
@@ -2887,9 +2887,9 @@ export const TEMPLATES = {
     confidence: 0.71,
     confidenceTrend: 'Turbojet acoustic signature, no piston harmonics',
     contributingSensors: [
-      { id: 'BLL-N01', confidence: 0.74 },
-      { id: 'BLL-N02', confidence: 0.68 },
-      { id: 'BLL-N07', confidence: 0.61 },
+      { id: 'BLL-N03', confidence: 0.74 },      // South cargo area, building roof, 4038 m from entry
+      { id: 'BLL-N05', confidence: 0.68 },      // South apron, commercial building roof, 4154 m from entry
+      { id: 'BLL-N01', confidence: 0.61 },      // West hangar roof, 4180 m from entry
     ],
     evidence: {
       rfCarrier: '1616 MHz Iridium', rfBandwidth: 'narrowband burst',
@@ -2943,9 +2943,9 @@ export const TEMPLATES = {
     confidence: 0.69,
     confidenceTrend: 'High-subsonic turbojet, no delta-wing acoustic return',
     contributingSensors: [
-      { id: 'BLL-N01', confidence: 0.72 },
-      { id: 'BLL-N02', confidence: 0.66 },
-      { id: 'BLL-N07', confidence: 0.58 },
+      { id: 'BLL-N03', confidence: 0.72 },      // South cargo area, building roof, 4038 m from entry
+      { id: 'BLL-N05', confidence: 0.66 },      // South apron, commercial building roof, 4154 m from entry
+      { id: 'BLL-N01', confidence: 0.58 },      // West hangar roof, 4180 m from entry
     ],
     evidence: {
       rfCarrier: '1616 MHz Iridium', rfBandwidth: 'narrowband burst',
@@ -2991,10 +2991,10 @@ export const TEMPLATES = {
     confidence: 0.71,
     confidenceTrend: 'Held 0.65 to 0.74',
     contributingSensors: [
-      { id: 'BLL-N01', confidence: 0.78 },   // SW perimeter (near Legoland vector)
-      { id: 'BLL-N06', confidence: 0.72 },
-      { id: 'BLL-N12', confidence: 0.68 },
-      { id: 'BLL-N02', confidence: 0.61 },
+      { id: 'BLL-N04', confidence: 0.78 },      // North side west, grass by the hangars, 139 m from entry
+      { id: 'BLL-N02', confidence: 0.72 },      // North-west fence, runway 09 end, 264 m from entry
+      { id: 'BLL-N01', confidence: 0.68 },      // West hangar roof, 485 m from entry
+      { id: 'BLL-N03', confidence: 0.61 },      // South cargo area, building roof, 578 m from entry
     ],
     evidence: { rfCarrier: '2.400 GHz', rfBandwidth: '10 MHz OcuSync', rfMatch: 'DJI Mavic 3 74%', modality: 'RF + visual', evidenceSize: '38.4 MB', note: 'Drone transits BLL sensor coverage briefly on SW vector, exits airspace toward LEGO Group HQ / Legoland Resort. Not targeting airport assets. Alert relevant for LEGO corporate security + Sydøstjyllands Politi.' },
     waypoints: [

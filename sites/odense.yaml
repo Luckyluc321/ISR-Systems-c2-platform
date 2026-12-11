@@ -44,38 +44,56 @@ boundary:
   - [10.3226471, 55.4773318]
   - [10.3218569, 55.4755256]
 
-# 9 sensors, computed against the THREE-EYE policy: every point inside
-# the boundary is within 1000 m of at least three nodes. Six would have
-# given dual coverage only, which is what Billund's layout comment
-# describes and is under current policy.
+# 8 sensors, THREE-EYE policy: every point inside the boundary is within
+# 1000 m of at least three nodes. Computed 2026-12-11 with
+# scripts/three-eye-solver.py (same mechanics as billund.yaml, aarhus_airport.yaml):
 #
-# Placed by greedy set cover over a 17 m sample grid, with two
-# constraints that are not negotiable and are why this is not a grid:
+#   python3 scripts/three-eye-solver.py sites/odense.yaml \
+#     --exclude odense_exclude.json --roofs odense_roofs.json --outside 250
 #
-#   INSIDE THE FENCE. Candidates are restricted to the boundary polygon.
-#   A bounding-box grid put four of six nodes on land the airport does
-#   not control.
+# Replaces the 9 node layout of 2026-10, which knew nothing about the
+# movement area and put N05 two metres from the 06/24 centreline.
+# Lucas, 2026-12-11: the nodes must stay well away from the landing strip,
+# some inside the perimeter but not deep, on buildings where possible.
 #
-#   500 m MINIMUM SEPARATION. Without it the solver stacks nodes 60 m
-#   apart, which satisfies "three eyes" on paper and gives almost no
-#   baseline for fusing a bearing. Three readings from one spot are one
-#   reading.
+#   CLEAR OF THE MOVEMENT AREA. No ground node within 200 m of the 06/24
+#   centreline, 60 m of a taxiway centreline or 20 m of an apron (OSM
+#   aeroway ways: the 1996 m runway, 28 taxiways, 6 aprons). Billund uses
+#   300 m. Odense cannot: the traced fence runs 176 to 250 m from the
+#   centreline over most of its length, so with 300 m only one node fits
+#   inside the fence and seven of eight would stand outside it. At 200 m
+#   six of eight stand inside, two outside, same count. The 300 m layout
+#   was computed too and is one solver run away if that is preferred.
+#   Nearest node to the centreline: 205 m (ICAO Annex 14 strip is 140 m).
 #
-# Statuses and detection counts below are scenario seed values, same as
-# every other shipped site.
+#   ON ROOFS WHERE A ROOF DOES THE JOB. 25 buildings over 150 m2 inside
+#   the fence were offered; the terminal roof took the core node. The
+#   hangar cluster south of the terminal is too tight for a second roof
+#   node at 500 m separation. The other seven need a post or a stand.
+#
+#   INSIDE THE FENCE FIRST. The solver spends every inside candidate
+#   before it may add a band 250 m outside the fence to finish the
+#   cover. Two nodes stand outside (N02 south-west, N06 north), on land
+#   the airport does not control: each needs a host agreement before it
+#   is a position, and both are marked so in their label.
+#
+#   500 m MINIMUM SEPARATION, 25 m inside the fence, as everywhere.
+#
+# Numbered west to east. The platform draws every dot at ground height;
+# the terminal roof's height is not written here (no height data).
+# Statuses and detection counts are scenario seed values.
 sensors:
-  - { sensor_id: N01, label: "Odense Node 01",        position: { lat: 55.48355, lon: 10.34134 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: N02, label: "Odense Node 02",        position: { lat: 55.47970, lon: 10.34554 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: N03, label: "Odense Node 03",        position: { lat: 55.47725, lon: 10.33889 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: N04, label: "Odense Node 04 (Core)", position: { lat: 55.47690, lon: 10.33084 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 3, issues: null, isCore: true }
-  - { sensor_id: N05, label: "Odense Node 05",        position: { lat: 55.47445, lon: 10.32419 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: N06, label: "Odense Node 06",        position: { lat: 55.47200, lon: 10.31579 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: N07, label: "Odense Node 07",        position: { lat: 55.47200, lon: 10.33084 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 2, issues: null }
-  - { sensor_id: N08, label: "Odense Node 08",        position: { lat: 55.46955, lon: 10.32349 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: N09, label: "Odense Node 09",        position: { lat: 55.46850, lon: 10.31054 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
+  - { sensor_id: N01, label: "West fence, beyond the 06 threshold",         position: { lat: 55.47062, lon: 10.30889 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
+  - { sensor_id: N02, label: "South-west, OUTSIDE the fence, host agreement needed", position: { lat: 55.46613, lon: 10.31008 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
+  - { sensor_id: N03, label: "South side west, grass by the hangars",       position: { lat: 55.47130, lon: 10.32276 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
+  - { sensor_id: N04, label: "North fence, west",                           position: { lat: 55.47646, lon: 10.32276 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
+  - { sensor_id: N05, label: "Terminal roof (Core)",                        position: { lat: 55.47385, lon: 10.32941 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 3, issues: null, isCore: true }
+  - { sensor_id: N06, label: "North, OUTSIDE the fence, host agreement needed",      position: { lat: 55.47938, lon: 10.33028 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 2, issues: null }
+  - { sensor_id: N07, label: "South-east fence",                            position: { lat: 55.47624, lon: 10.33623 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
+  - { sensor_id: N08, label: "North-east fence, runway 24 end",             position: { lat: 55.48163, lon: 10.33979 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
 
-sensorsOnline: 9
-sensorsTotal: 9
+sensorsOnline: 8
+sensorsTotal: 8
 stats:
   flaggedEvents24h: 1
   hostileEvents24h: 0

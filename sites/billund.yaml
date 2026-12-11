@@ -76,177 +76,171 @@ domain_scope:
   - aviation
   - ground
 
-# 19 sensors — DUAL COVERAGE layout: every point inside the aerodrome
-# polygon is within 1000m of at least TWO sensors. Layout: 3 rows
-# (south perimeter / centreline / north perimeter) × 5 columns spanning
-# main body + 2 columns covering east protrusion. Core node (HackRF)
-# sits at centreline hub near passenger terminal + runway midpoint.
+# 15 sensors, THREE-EYE policy: every point inside the aerodrome boundary
+# is within 1000 m of at least three nodes. Computed 2026-12-11 with
+# scripts/three-eye-solver.py (same mechanics as odense.yaml, aarhus_airport.yaml):
 #
-# Each sensor here uses the extended sensor shape — modality omitted
-# because these are multi-modality Radxa nodes carrying `modalities`
-# array (legacy shape passthrough). Loader normalises modality to
-# `modalities[0]` when the single-modality field is absent.
+#   python3 scripts/three-eye-solver.py sites/billund.yaml \
+#     --exclude billund_exclude.json --roofs billund_roofs.json --outside 250
+#
+# Replaces the hand-drawn 19 node grid of 2026-09 (dual coverage only,
+# five nodes on or beside the 09/27 centreline, the core node on it).
+# Lucas, 2026-12-11: the nodes must stay well away from the landing strip,
+# some inside the perimeter but not deep, on buildings where possible.
+#
+#   CLEAR OF THE MOVEMENT AREA. No ground node within 300 m of the 09/27
+#   centreline (ICAO Annex 14 runway strip is 140 m; this leaves 160 m
+#   more), 60 m of a taxiway centreline (Annex 14 taxiway-to-object
+#   separation is 57.5 m at code F) or 20 m of an apron. Lines and aprons
+#   from the OSM aeroway ways (3 runway pieces, 52 taxiways, 15 aprons).
+#   Nearest ground node to the centreline: 302 m. Nearest to a taxiway:
+#   66 m (D and G).
+#
+#   ON ROOFS WHERE A ROOF DOES THE JOB. The nodes are flat boxes whose
+#   camera cannot tilt up, so each must stand on something. 59 buildings
+#   over 150 m2 inside the fence were offered; five nodes landed on roofs
+#   (the roof keeps the 300 m runway rule, taxiway and apron rules do not
+#   apply to a building that already stands there). The other ten are
+#   ground positions that need a post or a stand.
+#
+#   INSIDE THE FENCE, every one. The solver may add a band 250 m outside
+#   the fence only when the inside cannot reach three eyes; Billund never
+#   needed it. Six nodes stand within 120 m of the fence, the rest sit
+#   on the grass between the parallel taxiways and the aprons, never
+#   closer to the runway than 300 m.
+#
+#   500 m MINIMUM SEPARATION, 25 m inside the fence, as everywhere.
+#
+# Numbered west to east. Core node (HackRF) is the control tower, the
+# elevated spot Billund itself offered for the January 2027 test. The
+# platform draws every dot at ground height; a roof node's height is
+# the building's, not written here (no height data for these roofs).
+# Statuses and detection counts are scenario seed values.
 sensors:
-  # Row 1 — South perimeter (aprons + terminal + cargo)
   - sensor_id: BLL-N01
-    label: SW perimeter
-    position: { lat: 55.73600, lon: 9.13000 }
+    label: West hangar roof
+    position: { lat: 55.73755, lon: 9.12931 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 1
   - sensor_id: BLL-N02
-    label: S apron (W terminal side)
-    position: { lat: 55.73620, lon: 9.14000 }
+    label: North-west fence, runway 09 end
+    position: { lat: 55.74262, lon: 9.13311 }
+    coverage_radius_m: 1000
+    modalities: [RF, Acoustic, Visual]
+    status: online
+    hardware: Radxa Rock 4SE
+    detectionsLast24h: 1
+  - sensor_id: BLL-N03
+    label: South cargo area, building roof
+    position: { lat: 55.73590, lon: 9.13928 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 3
-  - sensor_id: BLL-N03
-    label: Passenger terminal apron
-    position: { lat: 55.73700, lon: 9.15000 }
+  - sensor_id: BLL-N04
+    label: North side west, grass by the hangars
+    position: { lat: 55.74307, lon: 9.14149 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
-    detectionsLast24h: 5
-  - sensor_id: BLL-N04
-    label: Cargo apron (CHBA)
-    position: { lat: 55.73780, lon: 9.16000 }
+    detectionsLast24h: 2
+  - sensor_id: BLL-N05
+    label: South apron, commercial building roof
+    position: { lat: 55.73602, lon: 9.14734 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 4
-  - sensor_id: BLL-N05
-    label: GA / Business apron
-    position: { lat: 55.73780, lon: 9.17000 }
-    coverage_radius_m: 1000
-    modalities: [RF, Acoustic, Visual]
-    status: online
-    hardware: Radxa Rock 4SE
-    detectionsLast24h: 2
-  # Row 2 — Centreline (runway 09/27, includes Core node)
   - sensor_id: BLL-N06
-    label: Runway 09 threshold (W)
-    position: { lat: 55.74050, lon: 9.13500 }
+    label: North of the runway, terminal side, grass
+    position: { lat: 55.74307, lon: 9.15186 }
+    coverage_radius_m: 1000
+    modalities: [RF, Acoustic, Visual]
+    status: online
+    hardware: Radxa Rock 4SE
+    detectionsLast24h: 5
+  - sensor_id: BLL-N07
+    label: Landside building north of the terminal, flat roof
+    position: { lat: 55.74759, lon: 9.15385 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 2
-  - sensor_id: BLL-N07
-    label: Runway mid-W
-    position: { lat: 55.74050, lon: 9.14500 }
+  - sensor_id: BLL-N08
+    label: South of the runway, GA apron side, grass
+    position: { lat: 55.73768, lon: 9.15505 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 3
-  - sensor_id: BLL-N08
-    label: Runway centre (Core)
-    position: { lat: 55.74050, lon: 9.15500 }
-    coverage_radius_m: 1000
-    modalities: [RF, Acoustic, Visual]
-    status: online
-    hardware: Radxa Rock 4SE + HackRF
-    detectionsLast24h: 7
-    isCore: true
   - sensor_id: BLL-N09
-    label: Runway mid-E
-    position: { lat: 55.74050, lon: 9.16500 }
+    label: North of the runway, east of the terminal apron, grass
+    position: { lat: 55.74329, lon: 9.16024 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 3
   - sensor_id: BLL-N10
-    label: Runway 27 threshold (E)
-    position: { lat: 55.74050, lon: 9.17500 }
+    label: Control tower (Core)
+    position: { lat: 55.73756, lon: 9.16729 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
-    detectionsLast24h: 4
-  # Row 3 — North perimeter (bulge follows polygon curve N)
+    hardware: Radxa Rock 4SE + HackRF
+    detectionsLast24h: 7
+    isCore: true
   - sensor_id: BLL-N11
-    label: NW perimeter
-    position: { lat: 55.74450, lon: 9.13800 }
+    label: North side east, grass
+    position: { lat: 55.74374, lon: 9.17300 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
-    detectionsLast24h: 0
+    detectionsLast24h: 2
   - sensor_id: BLL-N12
-    label: N side airside W
-    position: { lat: 55.74600, lon: 9.14800 }
+    label: South-east fence
+    position: { lat: 55.73835, lon: 9.17659 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 1
   - sensor_id: BLL-N13
-    label: N side airside centre
-    position: { lat: 55.74750, lon: 9.15500 }
+    label: East protrusion, north
+    position: { lat: 55.74464, lon: 9.18098 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
-    detectionsLast24h: 2
+    detectionsLast24h: 1
   - sensor_id: BLL-N14
-    label: N side airside E
-    position: { lat: 55.74750, lon: 9.16500 }
+    label: East protrusion, south
+    position: { lat: 55.73902, lon: 9.18457 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 1
   - sensor_id: BLL-N15
-    label: NE perimeter
-    position: { lat: 55.74700, lon: 9.17400 }
-    coverage_radius_m: 1000
-    modalities: [RF, Acoustic, Visual]
-    status: online
-    hardware: Radxa Rock 4SE
-    detectionsLast24h: 0
-  # East protrusion (2 columns, mid + north row — polygon narrow here)
-  - sensor_id: BLL-N16
-    label: E protrusion centre (W)
-    position: { lat: 55.74000, lon: 9.18200 }
-    coverage_radius_m: 1000
-    modalities: [RF, Acoustic, Visual]
-    status: online
-    hardware: Radxa Rock 4SE
-    detectionsLast24h: 1
-  - sensor_id: BLL-N17
-    label: E protrusion N (W)
-    position: { lat: 55.74250, lon: 9.18400 }
-    coverage_radius_m: 1000
-    modalities: [RF, Acoustic, Visual]
-    status: online
-    hardware: Radxa Rock 4SE
-    detectionsLast24h: 0
-  - sensor_id: BLL-N18
-    label: E protrusion centre (E)
-    position: { lat: 55.73950, lon: 9.18900 }
-    coverage_radius_m: 1000
-    modalities: [RF, Acoustic, Visual]
-    status: online
-    hardware: Radxa Rock 4SE
-    detectionsLast24h: 1
-  - sensor_id: BLL-N19
-    label: E protrusion N (E)
-    position: { lat: 55.74200, lon: 9.19000 }
+    label: East end, runway 27 side
+    position: { lat: 55.74307, lon: 9.18856 }
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
     hardware: Radxa Rock 4SE
     detectionsLast24h: 0
 
-sensorsOnline: 19
-sensorsTotal: 19
+sensorsOnline: 15
+sensorsTotal: 15
 stats:
   flaggedEvents24h: 2
   hostileEvents24h: 0
