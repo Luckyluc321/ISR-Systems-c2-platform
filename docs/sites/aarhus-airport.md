@@ -22,25 +22,31 @@ The OpenStreetMap aerodrome relation 6332911 (`aeroway=aerodrome`, `icao=EKAH`, 
 
 ## 3. Sensor layout
 
-11 nodes, `EKAH-N01` to `EKAH-N11`, numbered west to east, computed with `scripts/three-eye-solver.py` against the three-eye policy: every point inside the boundary is within 1000 m of at least three nodes. Candidates are inside the boundary and 25 m from its edge, at least 500 m apart, and, new with this site, clear of the movement area: no candidate within 150 m of a runway centreline or 50 m of a taxiway centreline (the solver's `--exclude` input, built from the OSM `aeroway=runway` and `aeroway=taxiway` ways). The plain greedy left six 17 m samples at the far west tip at two eyes; seeding the run with a node at that tip gave 100% of the site at three or more eyes with the same count.
+11 nodes, `EKAH-N01` to `EKAH-N11`, numbered west to east, computed 2026-12-11 with `scripts/three-eye-solver.py` against the three-eye policy: every point inside the boundary is within 1000 m of at least three nodes. This replaces the layout of 2026-12-10, the first with a runway rule, which spread the nodes over the grass inside the fence; Lucas asked for them at the perimeter, the most important part of a site to have eyes on. The constraints:
 
-| Node | Lat | Lon | Nearest runway centreline | Nearest taxiway centreline |
-|---|---|---|---|---|
-| EKAH-N01 | 56.30476 | 10.58794 | 600 m (10R/28L) | 609 m |
-| EKAH-N02 | 56.30768 | 10.59442 | 215 m (10L/28R) | 220 m |
-| EKAH-N03 | 56.30341 | 10.59846 | 218 m (10R/28L) | 235 m |
-| EKAH-N04 | 56.30274 | 10.60656 | 202 m (10R/28L) | 205 m |
-| EKAH-N05 | 56.30745 | 10.61142 | 152 m (10L/28R) | 253 m |
-| EKAH-N06 | 56.30655 | 10.62032 | 152 m (10L/28R) | 104 m |
-| EKAH-N07 | 56.30161 | 10.62235 | 152 m (10R/28L) | 366 m |
-| EKAH-N08 (Core) | 56.30588 | 10.62842 | 169 m (10L/28R) | 50 m (taxiway A) |
-| EKAH-N09 | 56.29959 | 10.63814 | 198 m (10R/28L) | 220 m |
-| EKAH-N10 | 56.30251 | 10.64461 | 180 m (10L/28R) | 189 m |
-| EKAH-N11 | 56.29914 | 10.65028 | 645 m (10R/28L) | 657 m |
+- At the fence: every ground node within 75 m of the fence (`--depth 75`) and 25 m inside it. The eight ground nodes stand 25 to 73 m in; the three roof nodes 13 to 37 m in.
+- No ground node within 150 m of either runway centreline, 60 m of a taxiway centreline or 20 m of the apron (the solver's `--exclude` input, built from the OSM `aeroway` ways). Billund's 300 m does not fit here, nor does 200 m: the fence runs as close as 85 m to a centreline and 282 m at the median, and at 200 m the north GA protrusion has room for two separated nodes at most, so its tip can never reach three eyes. 150 m is still 10 m beyond the ICAO Annex 14 runway strip.
+- Roofs where a roof does the job: every building over 150 m2 inside the fence was offered (`--roofs`); three nodes stand on roofs, the control tower among them, seeded as the core node (`--seed`).
+- Inside the fence, every one. No outside band was offered.
+- 500 m minimum separation (closest pair 512 m) and 25 m inside the fence, as at every site.
 
-Closest pair 506 m. The core node, with the HackRF, is the one nearest the terminal. The positions are computed, not surveyed: one may land on a drainage ditch or an apron edge, so each needs an eye before hardware is ordered.
+| Node | Lat | Lon | Stands on | Fence | Nearest runway centreline | Nearest taxiway centreline |
+|---|---|---|---|---|---|---|
+| EKAH-N01 | 56.30476 | 10.58956 | Ground, west end fence | 48 m | 501 m (10R/28L) | 510 m |
+| EKAH-N02 | 56.30885 | 10.59867 | Building roof, north-west fence | 13 m | 165 m (10L/28R) | 165 m |
+| EKAH-N03 | 56.30364 | 10.60008 | Ground, south-west fence | 68 m | 176 m (10R/28L) | 252 m |
+| EKAH-N04 | 56.30745 | 10.61142 | Ground, north fence west of the hangars | 25 m | 153 m (10L/28R) | 253 m |
+| EKAH-N05 (Core) | 56.30005 | 10.61907 | Control tower | 15 m | 359 m (10R/28L) | 576 m |
+| EKAH-N06 | 56.30655 | 10.62032 | Ground, north fence west of the apron | 63 m | 153 m (10L/28R) | 104 m |
+| EKAH-N07 | 56.30094 | 10.62721 | Ground, south fence east of the tower | 73 m | 171 m (10R/28L) | 173 m |
+| EKAH-N08 | 56.30680 | 10.63085 | Building roof at the north fence, east of the terminal | 37 m | 297 m (10L/28R) | 95 m |
+| EKAH-N09 | 56.29982 | 10.63814 | Ground, south-east fence | 67 m | 173 m (10R/28L) | 200 m |
+| EKAH-N10 | 56.30274 | 10.64461 | Ground, north-east fence, east end | 53 m | 174 m (10L/28R) | 186 m |
+| EKAH-N11 | 56.29914 | 10.64988 | Ground, east tip | 45 m | 621 m (10R/28L) | 635 m |
 
-For comparison, the older airport manifests were placed without the runway rule. Measured against the same OSM centrelines on 2026-12-10: Odense N05 sits 2 m from the 06/24 centreline and N04 and N06 within 35 m; Billund BLL-N08 sits 10 m from the 09/27 centreline and BLL-N07, N09 and N10 within 60 m; Copenhagen N15, N16, N31 and N33 sit 52 to 60 m from a runway centreline. They were left as they are; moving them is a decision for their owners.
+Verified against the nodes as written (`--verify`): 100% of the site at three or more eyes, worst point 3. EKAH-N08 stands on a roof 95 m from taxiway A, which is allowed for a roof: the building already stands there. The positions are computed, not surveyed: one may land on a drainage ditch or an apron edge, so each needs an eye before hardware is ordered.
+
+Odense and Billund were re-solved under the same rules on 2026-12-11 (150 m and 300 m from the runway centreline, every node at the fence or on a roof). Copenhagen's manifest predates the runway rule: measured against the OSM centrelines on 2026-12-10, N15, N16, N31 and N33 sit 52 to 60 m from a runway centreline. They were left as they are; moving them is a decision for their owners.
 
 ## 4. Routing
 

@@ -20,7 +20,7 @@ export const PARKED = [
   {
     id: 'bll-terminal-1',
     site: 'billund',
-    label: 'South apron, by BLL-N08',
+    label: 'South apron, east of the cargo apron',
     // Placed on the aircraft painted into the orthophoto, by clicking it
     // on the map and nudging. Not derivable from the manifest: the paint
     // is in the imagery and the manifest does not know it exists.

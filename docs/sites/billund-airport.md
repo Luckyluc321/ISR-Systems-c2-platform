@@ -10,7 +10,7 @@
 | Site type | airport |
 | Operating mode | live (sensors already deployed via seed data), operator tenant activation pending contract close |
 
-Site seed data is already registered in `sites/billund.yaml` (15 sensors online, tenant + coordinates + boundary configured). The 7-step config-only add claim held — the platform picked up Billund as a fully-configured site the moment the seed manifest landed, with no code changes. What remains is the CUSTOMER-SIDE onboarding (contract close, tenant users, real-world sensor commissioning at the physical airport). This doc describes the flow as it will operate once the customer tenant is live.
+Site seed data is already registered in `sites/billund.yaml` (14 sensors online, tenant + coordinates + boundary configured). The 7-step config-only add claim held — the platform picked up Billund as a fully-configured site the moment the seed manifest landed, with no code changes. What remains is the CUSTOMER-SIDE onboarding (contract close, tenant users, real-world sensor commissioning at the physical airport). This doc describes the flow as it will operate once the customer tenant is live.
 
 ## 1. Overview
 
@@ -18,36 +18,36 @@ Billund Airport is Denmark's second international airport, ~4 million annual pas
 
 Normal operations: ~200 movements/day. Runway 09 is primary; 27 is reverse-wind alternate. Coordination with ATC on 118.500 MHz.
 
-Sensor deployment in the manifest: 15 multi-modality Radxa nodes (radiofrequency, acoustics, visual on one board), laid out below. The real test setup agreed with the airport is separate, smaller, and kept out of the repo under the NDA.
+Sensor deployment in the manifest: 14 multi-modality Radxa nodes (radiofrequency, acoustics, visual on one board), laid out below. The real test setup agreed with the airport is separate, smaller, and kept out of the repo under the NDA.
 
 ## 2. Sensor layout
 
-15 nodes, `BLL-N01` to `BLL-N15`, numbered west to east, computed 2026-12-11 with `scripts/three-eye-solver.py` against the three-eye policy: every point inside the boundary is within 1000 m of at least three nodes. This replaced the hand-drawn 19 node grid of 2026-09, which gave dual coverage only and put five nodes on or beside the 09/27 centreline. The constraints, all from Lucas's instruction that nothing may stand near the landing strip:
+14 nodes, `BLL-N01` to `BLL-N14`, numbered west to east, computed 2026-12-11 with `scripts/three-eye-solver.py` against the three-eye policy: every point inside the boundary is within 1000 m of at least three nodes. This is the second pass of the day. The first (15 nodes) had five ground nodes on the grass between the taxiways, 370 to 600 m inside the fence, and one 53 m from the parked A380 on the south apron; Lucas sent the nodes out to the perimeter and the one by the aircraft away. Before that, the hand-drawn 19 node grid of 2026-09 gave dual coverage only and put five nodes on or beside the 09/27 centreline. The constraints:
 
-- No ground node within 300 m of the runway centreline (the ICAO Annex 14 strip is 140 m), 60 m of a taxiway centreline or 20 m of an apron. Lines and aprons come from the OSM `aeroway` ways; the solver's `--exclude` input.
-- Roofs first: the nodes are flat boxes whose camera cannot tilt up, so each stands on something. 59 buildings over 150 m2 inside the fence were offered (`--roofs`); five nodes landed on roofs, including the control tower, which is the core node. The other ten are ground positions that need a post or a stand.
-- Inside the fence, every one. The solver may use a band 250 m outside the fence only when the inside cannot reach three eyes; Billund never needed it.
-- 500 m minimum separation and 25 m inside the fence, as at every site.
+- At the fence: every ground node within 75 m of the fence (`--depth 75`) and 25 m inside it. The eight ground nodes stand 31 to 73 m in. A roof may be anywhere inside, since a building is a place to stand wherever it is.
+- No ground node within 300 m of the runway centreline (the ICAO Annex 14 strip is 140 m), 60 m of a taxiway centreline, 20 m of an apron or 60 m of the A380 stand. Lines and aprons come from the OSM `aeroway` ways; the solver's `--exclude` input.
+- Roofs where a roof does the job: the nodes are flat boxes whose camera cannot tilt up, so each stands on something. Every building over 150 m2 inside the fence was offered (`--roofs`); six nodes landed on roofs, including the control tower, which is seeded as the core node (`--seed`). The other eight are ground positions that need a post or a stand.
+- Inside the fence, every one. No outside band was offered.
+- 500 m minimum separation (closest pair 509 m) and 25 m inside the fence, as at every site.
 
 | Node | Lat | Lon | Stands on | Fence | Runway centreline |
 |---|---|---|---|---|---|
 | BLL-N01 | 55.73755 | 9.12931 | West hangar roof | 137 m | 311 m |
-| BLL-N02 | 55.74262 | 9.13311 | Ground, north-west fence | 35 m | 320 m |
+| BLL-N02 | 55.74335 | 9.13552 | North-west hangar roof | 91 m | 393 m |
 | BLL-N03 | 55.73590 | 9.13928 | Building roof, south cargo area | 164 m | 447 m |
-| BLL-N04 | 55.74307 | 9.14149 | Ground, north side west | 407 m | 342 m |
-| BLL-N05 | 55.73602 | 9.14734 | Commercial building roof, south apron | 226 m | 462 m |
-| BLL-N06 | 55.74307 | 9.15186 | Ground, north of the runway, terminal side | 602 m | 306 m |
-| BLL-N07 | 55.74759 | 9.15385 | Landside building north of the terminal, flat roof | 96 m | 802 m |
-| BLL-N08 | 55.73768 | 9.15505 | Ground, south of the runway, GA apron side | 397 m | 304 m |
-| BLL-N09 | 55.74329 | 9.16024 | Ground, north of the runway, east of the terminal apron | 563 m | 302 m |
-| BLL-N10 (Core) | 55.73756 | 9.16729 | Control tower | 151 m | 359 m |
-| BLL-N11 | 55.74374 | 9.17300 | Ground, north side east | 373 m | 308 m |
-| BLL-N12 | 55.73835 | 9.17659 | Ground, south-east fence | 30 m | 304 m |
-| BLL-N13 | 55.74464 | 9.18098 | Ground, east protrusion north | 115 m | 380 m |
-| BLL-N14 | 55.73902 | 9.18457 | Ground, east protrusion south | 79 m | 305 m |
-| BLL-N15 | 55.74307 | 9.18856 | Ground, east end | 69 m | 474 m |
+| BLL-N04 | 55.74823 | 9.14428 | Ground, north-west fence by the P1 car park | 32 m | 906 m |
+| BLL-N05 | 55.73624 | 9.14753 | Hangar roof, south side west of the cargo apron | 251 m | 438 m |
+| BLL-N06 | 55.74583 | 9.15130 | Building roof beside the terminal, landside | 294 m | 615 m |
+| BLL-N07 | 55.73453 | 9.15784 | Ground, south fence east of the cargo area | 67 m | 663 m |
+| BLL-N08 | 55.74778 | 9.15864 | Ground, north fence by the P9 car park | 69 m | 807 m |
+| BLL-N09 (Core) | 55.73756 | 9.16729 | Control tower | 151 m | 359 m |
+| BLL-N10 | 55.74643 | 9.17340 | Ground, north-east fence | 73 m | 606 m |
+| BLL-N11 | 55.73835 | 9.17580 | Ground, south-east fence | 32 m | 301 m |
+| BLL-N12 | 55.74531 | 9.18138 | Ground, north-east fence, east protrusion | 37 m | 453 m |
+| BLL-N13 | 55.73857 | 9.18417 | Ground, east protrusion, south fence | 31 m | 334 m |
+| BLL-N14 | 55.74307 | 9.18856 | Ground, east end, runway 27 side | 69 m | 474 m |
 
-Nearest ground node to a taxiway centreline: 66 m (taxiways D and G). The control tower and the south-apron roofs sit closer to taxiways than 60 m, which is allowed for a roof: the building already stands there. The platform draws every dot at ground height; a roof node's real height is the building's and is not in the manifest (no height data for these roofs).
+Nearest ground node to a taxiway centreline: 232 m (BLL-N07); to an apron edge: 258 m. Three roof nodes sit closer to a taxiway than 60 m (BLL-N01 25 m, BLL-N02 29 m, BLL-N05 53 m), which is allowed for a roof: the building already stands there. The parked A380 on the south apron (`src/static_aircraft.js`, 55.737268, 9.154616) is 366 m from the nearest node, BLL-N07. Verified against the nodes as written (`--verify`): 100% of the site at three or more eyes, worst point 3. The platform draws every dot at ground height; a roof node's real height is the building's and is not in the manifest (no height data for these roofs).
 
 **Blind spots:** west sector towards LEGOLAND (~200° arc bearing 220°-320°) has degraded coverage due to LEGOLAND's tall structures. LEGOLAND is 2km SW — this matters because low-alt drone activity there is exactly the public-safety scenario we care about.
 

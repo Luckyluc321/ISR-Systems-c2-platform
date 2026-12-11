@@ -93,48 +93,59 @@ boundary:
   - [10.63090, 56.30717]
   - [10.63075, 56.30748]
 
-# 11 sensors, computed against the THREE-EYE policy with
-# scripts/three-eye-solver.py: every point inside the boundary is within
-# 1000 m of at least three nodes. Greedy set cover over a 17 m sample
-# grid, candidates on a 25 m grid, with the constraints every shipped
-# site carries and one more:
+# 11 sensors, THREE-EYE policy: every point inside the boundary is within
+# 1000 m of at least three nodes. Computed 2026-12-11 with
+# scripts/three-eye-solver.py (same mechanics as billund.yaml, odense.yaml):
 #
-#   INSIDE THE FENCE, 25 m in. Candidates are restricted to the
-#   boundary polygon and kept 25 m from its edge.
+#   python3 scripts/three-eye-solver.py sites/aarhus_airport.yaml \
+#     --exclude aarhus_airport_exclude.json --roofs aarhus_airport_roofs.json --depth 75 --seed aarhus_airport_seed.json
 #
-#   500 m MINIMUM SEPARATION. Three readings from one spot are one
-#   reading. Closest pair here is 506 m.
+# Replaces the 11 node layout of 2026-12-10, the first with a runway
+# rule, which spread the nodes over the grass inside the fence. Lucas, on
+# seeing it: push a few out to the perimeter, the edges are the most
+# important part of a site to have eyes on.
 #
-#   OFF THE RUNWAYS. No candidate within 150 m of either runway
-#   centreline (the paved runway is 45 m wide, so that is more than
-#   120 m from the pavement edge) nor within 50 m of a taxiway
-#   centreline. Centrelines are the OSM aeroway=runway and
-#   aeroway=taxiway ways fetched with the boundary. The exclusion file
-#   is the solver's --exclude input. Nearest node to a runway
-#   centreline: 152 m. Nearest to a taxiway: 50 m.
+#   AT THE FENCE. Every ground node stands within 75 m of the fence
+#   (--depth 75) and 25 m inside it: 25 to 73 m here. A roof may be
+#   anywhere inside; the three roof nodes stand 13 to 37 m in anyway.
 #
-# The plain greedy left six 17 m samples at the far west tip with two
-# eyes, so the run was seeded with a node at that tip and the rest
-# solved as usual. Verified against the nodes as written below: 100%
-# of the site at three or more eyes, worst point 3, all nodes inside,
-# fence inset 25 m. Positions are computed, not surveyed: one may land
-# on a drainage ditch or an apron edge, so each needs an eye before
-# hardware is ordered.
+#   CLEAR OF THE MOVEMENT AREA. No ground node within 150 m of either
+#   runway centreline, 60 m of a taxiway centreline or 20 m of the apron.
+#   Lines and the apron from the OSM aeroway ways (10L/28R drawn at
+#   2760 m and 10R/28L at 2695 m, 14 taxiways, 1 apron). Billund's 300 m
+#   does not fit here, nor does 200 m: the fence runs as close as 85 m to
+#   a centreline and 282 m at the median, and at 200 m the north GA
+#   protrusion has room for two separated nodes at most, so its tip can
+#   never reach three eyes. 150 m is still 10 m beyond the ICAO Annex 14
+#   runway strip (140 m). Nearest node to a runway centreline: 153 m
+#   (N04, N06); to a taxiway: 104 m.
 #
-# Statuses and detection counts below are scenario seed values, same as
-# every other shipped site.
+#   ON ROOFS WHERE A ROOF DOES THE JOB. Every building over 150 m2 inside
+#   the fence was offered; three nodes stand on roofs, the control tower
+#   among them as the core (seeded).
+#
+#   INSIDE THE FENCE, every one. No outside band was offered.
+#
+#   500 m MINIMUM SEPARATION (closest pair 512 m), 25 m inside the fence,
+#   as everywhere.
+#
+# Verified against the nodes as written below (--verify): 100% of the
+# site at three or more eyes, worst point 3. Numbered west to east.
+# Positions are computed, not surveyed: one may land on a drainage ditch
+# or an apron edge, so each needs an eye before hardware is ordered.
+# Statuses and detection counts are scenario seed values.
 sensors:
-  - { sensor_id: EKAH-N01, label: "Aarhus Airport Node 01",          position: { lat: 56.30476, lon: 10.58794 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 1, issues: null }
-  - { sensor_id: EKAH-N02, label: "Aarhus Airport Node 02",          position: { lat: 56.30768, lon: 10.59442 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
-  - { sensor_id: EKAH-N03, label: "Aarhus Airport Node 03",          position: { lat: 56.30341, lon: 10.59846 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 2, issues: null }
-  - { sensor_id: EKAH-N04, label: "Aarhus Airport Node 04",          position: { lat: 56.30274, lon: 10.60656 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
-  - { sensor_id: EKAH-N05, label: "Aarhus Airport Node 05",          position: { lat: 56.30745, lon: 10.61142 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 1, issues: null }
-  - { sensor_id: EKAH-N06, label: "Aarhus Airport Node 06",          position: { lat: 56.30655, lon: 10.62032 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
-  - { sensor_id: EKAH-N07, label: "Aarhus Airport Node 07",          position: { lat: 56.30161, lon: 10.62235 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 3, issues: null }
-  - { sensor_id: EKAH-N08, label: "Aarhus Airport Node 08 (Core)",   position: { lat: 56.30588, lon: 10.62842 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 4, issues: null, isCore: true }
-  - { sensor_id: EKAH-N09, label: "Aarhus Airport Node 09",          position: { lat: 56.29959, lon: 10.63814 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
-  - { sensor_id: EKAH-N10, label: "Aarhus Airport Node 10",          position: { lat: 56.30251, lon: 10.64461 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 1, issues: null }
-  - { sensor_id: EKAH-N11, label: "Aarhus Airport Node 11",          position: { lat: 56.29914, lon: 10.65028 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE"         , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N01, label: "West end fence",                    position: { lat: 56.30476, lon: 10.58956 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 1, issues: null }
+  - { sensor_id: EKAH-N02, label: "North-west fence, building roof",   position: { lat: 56.30885, lon: 10.59867 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N03, label: "South-west fence",                  position: { lat: 56.30364, lon: 10.60008 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 1, issues: null }
+  - { sensor_id: EKAH-N04, label: "North fence, west of the hangars",  position: { lat: 56.30745, lon: 10.61142 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N05, label: "Control tower (Core)",              position: { lat: 56.30005, lon: 10.61907 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 4, issues: null, isCore: true }
+  - { sensor_id: EKAH-N06, label: "North fence, west of the apron",    position: { lat: 56.30655, lon: 10.62032 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 1, issues: null }
+  - { sensor_id: EKAH-N07, label: "South fence, east of the tower",    position: { lat: 56.30094, lon: 10.62721 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 2, issues: null }
+  - { sensor_id: EKAH-N08, label: "Building roof at the north fence, east of the terminal", position: { lat: 56.30680, lon: 10.63085 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 3, issues: null }
+  - { sensor_id: EKAH-N09, label: "South-east fence",                  position: { lat: 56.29982, lon: 10.63814 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 0, issues: null }
+  - { sensor_id: EKAH-N10, label: "North-east fence, east end",        position: { lat: 56.30274, lon: 10.64461 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 1, issues: null }
+  - { sensor_id: EKAH-N11, label: "East tip",                          position: { lat: 56.29914, lon: 10.64988 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 0, issues: null }
 
 sensorsOnline: 11
 sensorsTotal: 11
