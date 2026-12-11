@@ -62,7 +62,11 @@ import { wallNow } from './sim_clock.js';
 export const LIVE_SOURCE = 'live';
 export const LIVE_FEED_ID = 'isr_sensor_nodes';
 export const LIVE_DETECTION_LABEL = 'DRONE';
-export const LIVE_SENSOR_HARDWARE = 'Radxa ROCK 4 SE + HackRF One';
+// The node's product name, not the board inside it. The popup and the
+// ledger print this and the deck shows both (Lucas, 2026-12-11), so the
+// board stays in the engineering docs. A node that announces its own
+// hardware string overrides this fallback.
+export const LIVE_SENSOR_HARDWARE = 'Model 1';
 
 // Deliberately hardcoded, deliberately not exported. See the header.
 const COVERAGE_RADIUS_M = 1000;

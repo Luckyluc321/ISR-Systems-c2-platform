@@ -129,7 +129,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 1
   - sensor_id: BLL-N02
     label: North-west hangar roof
@@ -137,7 +137,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 2
   - sensor_id: BLL-N03
     label: South cargo area, building roof
@@ -145,7 +145,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 3
   - sensor_id: BLL-N04
     label: North-west fence, by the P1 car park
@@ -153,7 +153,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 1
   - sensor_id: BLL-N05
     label: South side, hangar roof west of the cargo apron
@@ -161,7 +161,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 4
   - sensor_id: BLL-N06
     label: Building roof beside the terminal, landside
@@ -169,7 +169,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 2
   - sensor_id: BLL-N07
     label: South fence, east of the cargo area
@@ -177,7 +177,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 3
   - sensor_id: BLL-N08
     label: North fence, by the P9 car park
@@ -185,7 +185,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 2
   - sensor_id: BLL-N09
     label: Control tower (Core)
@@ -193,7 +193,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE + HackRF
+    hardware: Model 2
     detectionsLast24h: 7
     isCore: true
   - sensor_id: BLL-N10
@@ -202,7 +202,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 2
   - sensor_id: BLL-N11
     label: South-east fence
@@ -210,7 +210,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 1
   - sensor_id: BLL-N12
     label: North-east fence, east protrusion
@@ -218,7 +218,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 1
   - sensor_id: BLL-N13
     label: East protrusion, south fence
@@ -226,7 +226,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 1
   - sensor_id: BLL-N14
     label: East end, runway 27 side
@@ -234,7 +234,7 @@ sensors:
     coverage_radius_m: 1000
     modalities: [RF, Acoustic, Visual]
     status: online
-    hardware: Radxa Rock 4SE
+    hardware: Model 1
     detectionsLast24h: 0
 
 sensorsOnline: 14

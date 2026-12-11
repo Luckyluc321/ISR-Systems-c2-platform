@@ -42,13 +42,13 @@ boundary:
   - [9.8792539, 56.9559466]
 
 sensors:
-  - { sensor_id: FRV-N01, label: "Ferslev Node 01",        position: { lat: 56.95606, lon: 9.87959 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: FRV-N02, label: "Ferslev Node 02",        position: { lat: 56.95690, lon: 9.88050 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: FRV-N03, label: "Ferslev Node 03",        position: { lat: 56.95719, lon: 9.87929 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: FRV-N04, label: "Ferslev Node 04",        position: { lat: 56.95721, lon: 9.87844 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: FRV-N05, label: "Ferslev Node 05",        position: { lat: 56.95613, lon: 9.87763 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: FRV-N06, label: "Ferslev Node 06",        position: { lat: 56.95587, lon: 9.87894 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: FRV-N07, label: "Ferslev Node 07 (Core)", position: { lat: 56.95653, lon: 9.87912 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 1, issues: null, isCore: true }
+  - { sensor_id: FRV-N01, label: "Ferslev Node 01",        position: { lat: 56.95606, lon: 9.87959 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: FRV-N02, label: "Ferslev Node 02",        position: { lat: 56.95690, lon: 9.88050 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: FRV-N03, label: "Ferslev Node 03",        position: { lat: 56.95719, lon: 9.87929 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 1, issues: null }
+  - { sensor_id: FRV-N04, label: "Ferslev Node 04",        position: { lat: 56.95721, lon: 9.87844 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: FRV-N05, label: "Ferslev Node 05",        position: { lat: 56.95613, lon: 9.87763 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: FRV-N06, label: "Ferslev Node 06",        position: { lat: 56.95587, lon: 9.87894 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: FRV-N07, label: "Ferslev Node 07 (Core)", position: { lat: 56.95653, lon: 9.87912 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 2", detectionsLast24h: 1, issues: null, isCore: true }
 
 sensorsOnline: 7
 sensorsTotal: 7

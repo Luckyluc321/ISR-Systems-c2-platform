@@ -98,7 +98,7 @@ export const LIVE_FEEDS = [
     provider: 'ISR sensor node via deployment/mqtt_ws_bridge.py (ISR-Labs repo)',
     authority: 'ISR Systems',
     name: 'ISR sensor nodes (live)',
-    description: 'Neural-network output from ISR\'s own field nodes. The Radxa publishes raw IQ over MQTT (isr/rf/samples); the inference subscriber on the laptop classifies each frame and publishes isr/rf/results; mqtt_ws_bridge.py rebroadcasts those as WebSocket JSON on /ws/detections. This feed is that WebSocket. Consumed by src/live_sensor.js, which opens detections on the registered live sensor.',
+    description: 'Neural-network output from ISR\'s own field nodes. The field node publishes raw IQ over MQTT (isr/rf/samples); the inference subscriber on the laptop classifies each frame and publishes isr/rf/results; mqtt_ws_bridge.py rebroadcasts those as WebSocket JSON on /ws/detections. This feed is that WebSocket. Consumed by src/live_sensor.js, which opens detections on the registered live sensor.',
     providers: {
       bridge: {
         type: 'isr-sensor-bridge',

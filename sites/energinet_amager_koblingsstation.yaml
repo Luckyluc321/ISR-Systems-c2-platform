@@ -32,13 +32,13 @@ boundary:
   - [12.6096577, 55.6411289]
 
 sensors:
-  - { sensor_id: AMK-N01, label: "Amager Node 01",        position: { lat: 55.64070, lon: 12.60820 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: AMK-N02, label: "Amager Node 02",        position: { lat: 55.64100, lon: 12.60790 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: AMK-N03, label: "Amager Node 03",        position: { lat: 55.64130, lon: 12.60820 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: AMK-N04, label: "Amager Node 04",        position: { lat: 55.64140, lon: 12.60880 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 2, issues: null }
-  - { sensor_id: AMK-N05, label: "Amager Node 05",        position: { lat: 55.64130, lon: 12.60940 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: AMK-N06, label: "Amager Node 06",        position: { lat: 55.64080, lon: 12.60940 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: AMK-N07, label: "Amager Node 07 (Core)", position: { lat: 55.64100, lon: 12.60880 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 3, issues: null, isCore: true }
+  - { sensor_id: AMK-N01, label: "Amager Node 01",        position: { lat: 55.64070, lon: 12.60820 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AMK-N02, label: "Amager Node 02",        position: { lat: 55.64100, lon: 12.60790 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 1, issues: null }
+  - { sensor_id: AMK-N03, label: "Amager Node 03",        position: { lat: 55.64130, lon: 12.60820 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AMK-N04, label: "Amager Node 04",        position: { lat: 55.64140, lon: 12.60880 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 2, issues: null }
+  - { sensor_id: AMK-N05, label: "Amager Node 05",        position: { lat: 55.64130, lon: 12.60940 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AMK-N06, label: "Amager Node 06",        position: { lat: 55.64080, lon: 12.60940 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 1, issues: null }
+  - { sensor_id: AMK-N07, label: "Amager Node 07 (Core)", position: { lat: 55.64100, lon: 12.60880 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 2", detectionsLast24h: 3, issues: null, isCore: true }
 
 sensorsOnline: 7
 sensorsTotal: 7

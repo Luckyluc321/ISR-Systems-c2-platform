@@ -36,13 +36,13 @@ boundary:
   - [9.2659134, 55.0362367]
 
 sensors:
-  - { sensor_id: KAS-N01, label: "Kassø Node 01",        position: { lat: 55.03593, lon: 9.27049 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: KAS-N02, label: "Kassø Node 02",        position: { lat: 55.03738, lon: 9.27169 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: KAS-N03, label: "Kassø Node 03",        position: { lat: 55.03774, lon: 9.26984 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: KAS-N04, label: "Kassø Node 04",        position: { lat: 55.03774, lon: 9.26868 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: KAS-N05, label: "Kassø Node 05",        position: { lat: 55.03618, lon: 9.26719 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: KAS-N06, label: "Kassø Node 06",        position: { lat: 55.03588, lon: 9.26935 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: KAS-N07, label: "Kassø Node 07 (Core)", position: { lat: 55.03682, lon: 9.26960 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 1, issues: null, isCore: true }
+  - { sensor_id: KAS-N01, label: "Kassø Node 01",        position: { lat: 55.03593, lon: 9.27049 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: KAS-N02, label: "Kassø Node 02",        position: { lat: 55.03738, lon: 9.27169 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: KAS-N03, label: "Kassø Node 03",        position: { lat: 55.03774, lon: 9.26984 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 1, issues: null }
+  - { sensor_id: KAS-N04, label: "Kassø Node 04",        position: { lat: 55.03774, lon: 9.26868 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: KAS-N05, label: "Kassø Node 05",        position: { lat: 55.03618, lon: 9.26719 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: KAS-N06, label: "Kassø Node 06",        position: { lat: 55.03588, lon: 9.26935 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: KAS-N07, label: "Kassø Node 07 (Core)", position: { lat: 55.03682, lon: 9.26960 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 2", detectionsLast24h: 1, issues: null, isCore: true }
 
 sensorsOnline: 7
 sensorsTotal: 7

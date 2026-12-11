@@ -42,7 +42,7 @@ flowchart TD
 
 **Blind spots:** north sector (~90° arc bearing 340°-070°) has degraded coverage across all three sensors due to industrial warehouse structures on-site. Detections in that arc are logged with a "reduced coverage" flag.
 
-**Sensor id note:** the three sensor ids above (`esbjerg-rf-01`, `esbjerg-acoustic-01`, `esbjerg-radar-01`) are illustrative modality archetypes for narrative clarity. The actual seed data in `src/sites.js` registers Esbjerg with 16 online / 18 total multi-modality Radxa nodes (ids `N01`-`N18`, each combining RF + acoustic + visual on one board, with the HackRF SDR core on N08). Same schema migration path as CPH.
+**Sensor id note:** the three sensor ids above (`esbjerg-rf-01`, `esbjerg-acoustic-01`, `esbjerg-radar-01`) are illustrative modality archetypes for narrative clarity. The actual seed data in `src/sites.js` registers Esbjerg with 16 online / 18 total multi-modality nodes (ids `N01`-`N18`, each combining RF + acoustic + visual on one board, with the Model 2 core on N08). Same schema migration path as CPH.
 
 ## 3. Domain scope + operating mode
 

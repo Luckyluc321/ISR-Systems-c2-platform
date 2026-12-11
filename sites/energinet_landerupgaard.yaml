@@ -48,13 +48,13 @@ boundary:
   - [9.5488024, 55.5621141]
 
 sensors:
-  - { sensor_id: LDG-N01, label: "Landerupgård Node 01",        position: { lat: 55.56295, lon: 9.54864 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: LDG-N02, label: "Landerupgård Node 02",        position: { lat: 55.56465, lon: 9.55012 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: LDG-N03, label: "Landerupgård Node 03",        position: { lat: 55.56528, lon: 9.54797 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: LDG-N04, label: "Landerupgård Node 04",        position: { lat: 55.56513, lon: 9.54647 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: LDG-N05, label: "Landerupgård Node 05",        position: { lat: 55.56327, lon: 9.54499 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: LDG-N06, label: "Landerupgård Node 06",        position: { lat: 55.56249, lon: 9.54722 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: LDG-N07, label: "Landerupgård Node 07 (Core)", position: { lat: 55.56398, lon: 9.54762 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 1, issues: null, isCore: true }
+  - { sensor_id: LDG-N01, label: "Landerupgård Node 01",        position: { lat: 55.56295, lon: 9.54864 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: LDG-N02, label: "Landerupgård Node 02",        position: { lat: 55.56465, lon: 9.55012 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: LDG-N03, label: "Landerupgård Node 03",        position: { lat: 55.56528, lon: 9.54797 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 1, issues: null }
+  - { sensor_id: LDG-N04, label: "Landerupgård Node 04",        position: { lat: 55.56513, lon: 9.54647 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: LDG-N05, label: "Landerupgård Node 05",        position: { lat: 55.56327, lon: 9.54499 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: LDG-N06, label: "Landerupgård Node 06",        position: { lat: 55.56249, lon: 9.54722 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: LDG-N07, label: "Landerupgård Node 07 (Core)", position: { lat: 55.56398, lon: 9.54762 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 2", detectionsLast24h: 1, issues: null, isCore: true }
 
 sensorsOnline: 7
 sensorsTotal: 7

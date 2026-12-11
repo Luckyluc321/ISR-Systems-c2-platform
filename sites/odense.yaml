@@ -91,13 +91,13 @@ boundary:
 # is not written here (no height data).
 # Statuses and detection counts are scenario seed values.
 sensors:
-  - { sensor_id: N01, label: "West tip, beyond the 06 threshold",      position: { lat: 55.47062, lon: 10.30889 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 1, issues: null }
-  - { sensor_id: N02, label: "South fence, west wedge",                position: { lat: 55.47061, lon: 10.31753 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 0, issues: null }
-  - { sensor_id: N03, label: "North fence, west",                      position: { lat: 55.47497, lon: 10.32097 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 1, issues: null }
-  - { sensor_id: N04, label: "Terminal roof (Core)",                   position: { lat: 55.47385, lon: 10.32941 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 3, issues: null, isCore: true }
-  - { sensor_id: N05, label: "North fence, opposite the terminal",     position: { lat: 55.47842, lon: 10.33144 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 2, issues: null }
-  - { sensor_id: N06, label: "South-east fence, east end",             position: { lat: 55.47816, lon: 10.34096 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 0, issues: null }
-  - { sensor_id: N07, label: "North-east end, runway 24 side",         position: { lat: 55.48297, lon: 10.34178 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Radxa Rock 4SE"          , detectionsLast24h: 1, issues: null }
+  - { sensor_id: N01, label: "West tip, beyond the 06 threshold",      position: { lat: 55.47062, lon: 10.30889 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Model 1" , detectionsLast24h: 1, issues: null }
+  - { sensor_id: N02, label: "South fence, west wedge",                position: { lat: 55.47061, lon: 10.31753 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Model 1" , detectionsLast24h: 0, issues: null }
+  - { sensor_id: N03, label: "North fence, west",                      position: { lat: 55.47497, lon: 10.32097 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Model 1" , detectionsLast24h: 1, issues: null }
+  - { sensor_id: N04, label: "Terminal roof (Core)",                   position: { lat: 55.47385, lon: 10.32941 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Model 2", detectionsLast24h: 3, issues: null, isCore: true }
+  - { sensor_id: N05, label: "North fence, opposite the terminal",     position: { lat: 55.47842, lon: 10.33144 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Model 1" , detectionsLast24h: 2, issues: null }
+  - { sensor_id: N06, label: "South-east fence, east end",             position: { lat: 55.47816, lon: 10.34096 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Model 1" , detectionsLast24h: 0, issues: null }
+  - { sensor_id: N07, label: "North-east end, runway 24 side",         position: { lat: 55.48297, lon: 10.34178 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online,   hardware: "Model 1" , detectionsLast24h: 1, issues: null }
 
 sensorsOnline: 7
 sensorsTotal: 7

@@ -38,13 +38,13 @@ boundary:
   - [12.0088147, 55.4495915]
 
 sensors:
-  - { sensor_id: BJK-N01, label: "Bjæverskov Node 01",        position: { lat: 55.45039, lon: 12.00841 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: BJK-N02, label: "Bjæverskov Node 02",        position: { lat: 55.45206, lon: 12.00936 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: BJK-N03, label: "Bjæverskov Node 03",        position: { lat: 55.45253, lon: 12.00756 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: BJK-N04, label: "Bjæverskov Node 04",        position: { lat: 55.45254, lon: 12.00626 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: BJK-N05, label: "Bjæverskov Node 05",        position: { lat: 55.45095, lon: 12.00521 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: BJK-N06, label: "Bjæverskov Node 06",        position: { lat: 55.45036, lon: 12.00698 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: BJK-N07, label: "Bjæverskov Node 07 (Core)", position: { lat: 55.45151, lon: 12.00729 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 1, issues: null, isCore: true }
+  - { sensor_id: BJK-N01, label: "Bjæverskov Node 01",        position: { lat: 55.45039, lon: 12.00841 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: BJK-N02, label: "Bjæverskov Node 02",        position: { lat: 55.45206, lon: 12.00936 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: BJK-N03, label: "Bjæverskov Node 03",        position: { lat: 55.45253, lon: 12.00756 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 1, issues: null }
+  - { sensor_id: BJK-N04, label: "Bjæverskov Node 04",        position: { lat: 55.45254, lon: 12.00626 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: BJK-N05, label: "Bjæverskov Node 05",        position: { lat: 55.45095, lon: 12.00521 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: BJK-N06, label: "Bjæverskov Node 06",        position: { lat: 55.45036, lon: 12.00698 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: BJK-N07, label: "Bjæverskov Node 07 (Core)", position: { lat: 55.45151, lon: 12.00729 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 2", detectionsLast24h: 1, issues: null, isCore: true }
 
 sensorsOnline: 7
 sensorsTotal: 7

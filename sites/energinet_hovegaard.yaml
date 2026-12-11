@@ -42,13 +42,13 @@ boundary:
 
 # 6 perimeter inner nodes + 1 core (HackRF) at centroid.
 sensors:
-  - { sensor_id: HVG-N01, label: "Hovegård Node 01",        position: { lat: 55.73147, lon: 12.23463 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: HVG-N02, label: "Hovegård Node 02",        position: { lat: 55.73253, lon: 12.23461 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: HVG-N03, label: "Hovegård Node 03",        position: { lat: 55.73347, lon: 12.23410 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 1, issues: null }
-  - { sensor_id: HVG-N04, label: "Hovegård Node 04",        position: { lat: 55.73302, lon: 12.23308 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: HVG-N05, label: "Hovegård Node 05",        position: { lat: 55.73206, lon: 12.23286 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: HVG-N06, label: "Hovegård Node 06",        position: { lat: 55.73141, lon: 12.23355 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE",          detectionsLast24h: 0, issues: null }
-  - { sensor_id: HVG-N07, label: "Hovegård Node 07 (Core)", position: { lat: 55.73231, lon: 12.23379 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE + HackRF", detectionsLast24h: 1, issues: null, isCore: true }
+  - { sensor_id: HVG-N01, label: "Hovegård Node 01",        position: { lat: 55.73147, lon: 12.23463 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: HVG-N02, label: "Hovegård Node 02",        position: { lat: 55.73253, lon: 12.23461 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: HVG-N03, label: "Hovegård Node 03",        position: { lat: 55.73347, lon: 12.23410 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 1, issues: null }
+  - { sensor_id: HVG-N04, label: "Hovegård Node 04",        position: { lat: 55.73302, lon: 12.23308 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: HVG-N05, label: "Hovegård Node 05",        position: { lat: 55.73206, lon: 12.23286 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: HVG-N06, label: "Hovegård Node 06",        position: { lat: 55.73141, lon: 12.23355 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: HVG-N07, label: "Hovegård Node 07 (Core)", position: { lat: 55.73231, lon: 12.23379 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 2", detectionsLast24h: 1, issues: null, isCore: true }
 
 sensorsOnline: 7
 sensorsTotal: 7

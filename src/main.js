@@ -13550,12 +13550,16 @@ async function main() {
   // blind unless the customer has active radar (not in current fleet).
   //
   // Ceiling per hardware family, overridable per-sensor via explicit
-  // sensor.detectionCeilingM field:
-  //   Radxa Rock 4SE + HackRF  → 2000 m (stronger RF pickup)
-  //   Radxa Rock 4SE (default) → 1500 m
+  // sensor.detectionCeilingM field. The manifests name the node model,
+  // never the board inside it (Lucas, 2026-12-11: the deck shows this
+  // column, and a hobby computer's name is not a production node):
+  //   Model 2, the long-range node, the core at each site  → 2000 m
+  //   Model 1 (default)                                    → 1500 m
+  // A live node that announces a HackRF in its own hardware string keeps
+  // the Model 2 ceiling it had before the rename.
   function _sensorCeilingM(sensor) {
     if (typeof sensor.detectionCeilingM === 'number') return sensor.detectionCeilingM;
-    if (/HackRF/i.test(sensor.hardware || '')) return 2000;
+    if (/Model 2|HackRF/i.test(sensor.hardware || '')) return 2000;
     return 1500;
   }
   // Cylindrical coverage check for a single sensor. altM is the drone

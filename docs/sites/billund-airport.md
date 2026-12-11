@@ -18,7 +18,7 @@ Billund Airport is Denmark's second international airport, ~4 million annual pas
 
 Normal operations: ~200 movements/day. Runway 09 is primary; 27 is reverse-wind alternate. Coordination with ATC on 118.500 MHz.
 
-Sensor deployment in the manifest: 14 multi-modality Radxa nodes (radiofrequency, acoustics, visual on one board), laid out below. The real test setup agreed with the airport is separate, smaller, and kept out of the repo under the NDA.
+Sensor deployment in the manifest: 14 multi-modality nodes (radiofrequency, acoustics, visual on one board), thirteen Model 1 and the Model 2 core on the control tower, laid out below. The real test setup agreed with the airport is separate, smaller, and kept out of the repo under the NDA.
 
 ## 2. Sensor layout
 

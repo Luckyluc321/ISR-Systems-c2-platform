@@ -703,7 +703,7 @@ SensorNodeDescriptor {
   lat: number
   lon: number
   alt_m: number
-  hardware: string           // "Radxa Rock 4SE + HackRF + microphone array"
+  hardware: string           // "Model 1" or "Model 2", the node model, never the board
   modalities: string[]       // ["RF", "Acoustic", "Visual"] — what NN inputs
   nn_model_version: string   // versioned model artifact hash
   tick_ms: number            // typical output cadence

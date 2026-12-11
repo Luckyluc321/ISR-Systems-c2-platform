@@ -324,36 +324,36 @@ boundary:
 # may land on a crane rail or a roof edge, and each needs an eye before
 # hardware is ordered.
 sensors:
-  - { sensor_id: AAR-N01, label: "Quay Front Upper 1", position: { lat: 56.16909, lon: 10.22309 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N02, label: "Quay Front Upper 2", position: { lat: 56.16505, lon: 10.21906 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N03, label: "Quay Front Upper 3", position: { lat: 56.16280, lon: 10.22833 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N04, label: "Quay Front Upper 4", position: { lat: 56.16056, lon: 10.22107 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N05, label: "Container Yard 1", position: { lat: 56.15584, lon: 10.21986 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N01, label: "Quay Front Upper 1", position: { lat: 56.16909, lon: 10.22309 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N02, label: "Quay Front Upper 2", position: { lat: 56.16505, lon: 10.21906 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N03, label: "Quay Front Upper 3", position: { lat: 56.16280, lon: 10.22833 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N04, label: "Quay Front Upper 4", position: { lat: 56.16056, lon: 10.22107 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N05, label: "Container Yard 1", position: { lat: 56.15584, lon: 10.21986 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
   # Moved 36 m onto the crane quay, under the container cranes, for the
   # promo shot that looks up from the quay past the cranes (Lucas,
   # 2026-10-23). Three-eye coverage re-checked after the move.
-  - { sensor_id: AAR-N06, label: "Crane Quay", position: { lat: 56.15247, lon: 10.23838 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N07, label: "Container Yard 3", position: { lat: 56.15202, lon: 10.21543 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N08, label: "Container Yard 4", position: { lat: 56.14865, lon: 10.23196 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N09, label: "Container Yard 5", position: { lat: 56.14843, lon: 10.22309 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N10, label: "Lower Port and Quay 1", position: { lat: 56.14596, lon: 10.21623 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N11, label: "Lower Port and Quay 2", position: { lat: 56.14439, lon: 10.22712 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N12, label: "Lower Port and Quay 3", position: { lat: 56.14281, lon: 10.21018 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N13, label: "Lower Port and Quay 4", position: { lat: 56.14147, lon: 10.21825 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N14, label: "Lower Port and Quay 5", position: { lat: 56.13832, lon: 10.21220 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N15, label: "East Tip Open Cargo 1", position: { lat: 56.15517, lon: 10.24526 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N16, label: "East Tip Open Cargo 2", position: { lat: 56.15180, lon: 10.25293 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
-  - { sensor_id: AAR-N17, label: "East Tip Open Cargo 3", position: { lat: 56.14955, lon: 10.24567 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N06, label: "Crane Quay", position: { lat: 56.15247, lon: 10.23838 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N07, label: "Container Yard 3", position: { lat: 56.15202, lon: 10.21543 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N08, label: "Container Yard 4", position: { lat: 56.14865, lon: 10.23196 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N09, label: "Container Yard 5", position: { lat: 56.14843, lon: 10.22309 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N10, label: "Lower Port and Quay 1", position: { lat: 56.14596, lon: 10.21623 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N11, label: "Lower Port and Quay 2", position: { lat: 56.14439, lon: 10.22712 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N12, label: "Lower Port and Quay 3", position: { lat: 56.14281, lon: 10.21018 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N13, label: "Lower Port and Quay 4", position: { lat: 56.14147, lon: 10.21825 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N14, label: "Lower Port and Quay 5", position: { lat: 56.13832, lon: 10.21220 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N15, label: "East Tip Open Cargo 1", position: { lat: 56.15517, lon: 10.24526 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N16, label: "East Tip Open Cargo 2", position: { lat: 56.15180, lon: 10.25293 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N17, label: "East Tip Open Cargo 3", position: { lat: 56.14955, lon: 10.24567 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
 # Added on request (Lucas, 2026-10-22) at the tip of the middle pier,
 # the oil terminal pier. Outside the solver: the site was already at
 # 100% three-eye without it. It sits 472 m from AAR-N04 and 479 m from
 # AAR-N05, under the 500 m separation the solver keeps, accepted for
 # coverage of the pier head.
-  - { sensor_id: AAR-N18, label: "Middle Pier Tip", position: { lat: 56.15775, lon: 10.22679 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N18, label: "Middle Pier Tip", position: { lat: 56.15775, lon: 10.22679 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
 # Added on request (Lucas, 2026-10-22), shift-clicked on the map just
 # east of the largest hangar on the container terminal. Outside the
 # solver, like AAR-N18. Nearest: AAR-N11 543 m, AAR-N08 600 m.
-  - { sensor_id: AAR-N19, label: "Container Terminal Hangar East", position: { lat: 56.14370, lon: 10.23580 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Radxa Rock 4SE", detectionsLast24h: 0, issues: null }
+  - { sensor_id: AAR-N19, label: "Container Terminal Hangar East", position: { lat: 56.14370, lon: 10.23580 }, coverage_radius_m: 1000, modalities: [RF, Acoustic, Visual], status: online, hardware: "Model 1", detectionsLast24h: 0, issues: null }
 
 sensorsOnline: 19
 sensorsTotal: 19

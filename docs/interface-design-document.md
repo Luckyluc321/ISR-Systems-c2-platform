@@ -220,7 +220,7 @@ Each entry in a site's `sensors` array.
 | `lon` | number | yes | Longitude, WGS84. |
 | `coverageRadius` | number | yes | Detection radius in metres. Currently 1000 for all nodes. |
 | `status` | enum | yes | `online`, `offline`, or `degraded`. See coverage gate in IF-2.4. |
-| `hardware` | string | yes | Platform string, for example `Radxa Rock 4SE + HackRF`. |
+| `hardware` | string | yes | Node model, `Model 1` or `Model 2` (the long-range node). The board inside is not part of the contract. |
 | `modalities` | string[] | yes | Declared modalities, for example `["RF", "Acoustic", "Visual"]`. |
 | `detectionsLast24h` | number | no | Demo counter. |
 | `issues` | string or null | no | Status note when degraded or offline, else null. |
