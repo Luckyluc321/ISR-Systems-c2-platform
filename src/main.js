@@ -24611,6 +24611,9 @@ async function main() {
       { key: 'billund_geran4_north', threat: 'Geran-4 (jet, 320 km/h)', pathLabel: 'N transit, BLL → Karup → Skagen', cls: 'critical' },
       { key: 'billund_geran5_north', threat: 'Geran-5 (jet, 525 km/h)', pathLabel: 'N transit, BLL → Karup → Skagen', cls: 'critical' },
     ],
+    odense: [
+      { key: 'odense_swarm_overflight', threat: '5-drone incursion swarm', pathLabel: 'SW farmland → 06 threshold → terminal → 24 end', cls: 'critical' },
+    ],
   };
   // Auto-generate for every energy-typed site. Filters SITES by siteType
   // so new Energinet substations added as YAML manifests pick this up

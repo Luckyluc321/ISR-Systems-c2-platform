@@ -1910,6 +1910,91 @@ export const TEMPLATES = {
     durationSec: 492,
   },
 
+  // ── ODENSE · 5-drone incursion swarm, straight over the field ──
+  // The CPH runway-incursion swarm flown over Odense, for the deck
+  // (Lucas, 2026-12-11: a quadcopter swarm over Odense, same drone
+  // models as the CPH airport swarm). Same five airframes, same links,
+  // same formation and the same ingress logic: spawn outside every
+  // ring, so the detection opens when the formation crosses in.
+  //
+  // THE ROUTE. Odense is a single 06/24 runway with the terminal on the
+  // south-east side, 220 m off the centreline. The formation comes in
+  // from the farmland south-west of Beldringe on the runway axis, high
+  // (200 m over the ground) where a crew would be seen from below,
+  // crosses the west tip into N01's ring, descends down the centreline,
+  // steps right over the terminal apron at 65 m over the ground, back
+  // onto the axis to the 24 end and climbs out north-east. Straight
+  // through, no loiter: the ask was flying over, and a formation that
+  // crosses the movement area end to end closes the runway whatever its
+  // intent, which is the code-red reading.
+  //
+  //   t+0     3.2 km south-west of the 06 threshold, outside every ring
+  //   t+115   crosses into coverage near the west tip (N01)
+  //   t+145   06 threshold, 110 m over the ground
+  //   t+197   over the terminal apron, 65 m, the core node under them
+  //   t+242   24 end, 100 m
+  //   t+302   1.5 km north-east, climbing out, dark again
+  //
+  // ALTITUDES are above the WGS84 ellipsoid, as every template's are.
+  // Ground here was sampled from the terrain the map renders against
+  // (2026-12-11): 65 m at the ingress point, 52 to 54 m along the
+  // runway and the terminal, 51 m at the egress. The lowest member sits
+  // 3 m under the lead plus 5 m of noise, so the lowest anything flies
+  // is 57 m over the terminal apron, above the 40 m clearance target.
+  //
+  // SPEEDS 20 to 25 m/s, under the 30 m/s airframe limit with room for
+  // the trailing member's whip through the two corners at the terminal.
+  odense_swarm_overflight: {
+    flyPath: true,
+    siteId: 'odense',
+    coverageGated: true,
+    classification: 'hostile',
+    threat: 'high',
+    platform: 'quadcopter',
+    droneType: '4x Sibiryachok-5 + 1x DJI Mavic 3 (reconnaissance formation)',
+    confidence: 0.94,
+    confidenceTrend: 'Immediate 0.78 to 0.94 (formation geometry + five distinct emitters, four sharing one link type)',
+    contributingSensors: [
+      { id: 'N01', confidence: 0.88 },   // West tip, first contact
+      { id: 'N02', confidence: 0.86 },   // South fence, west wedge
+      { id: 'N04', confidence: 0.93 },   // Terminal roof, core
+      { id: 'N03', confidence: 0.90 },   // North fence, west
+      { id: 'N05', confidence: 0.89 },   // North fence, opposite the terminal
+    ],
+    evidence: {
+      rfCarrier: '847 MHz right now, hopping between 720 and 1020 MHz on four of the emitters. The fifth is fixed at 5780 MHz.',
+      rfBandwidth: 'Frequency hopping (FHSS) on four of the five. All four hop in step. The fifth holds a steady OcuSync link.',
+      rfMatch: 'Four-airframe formation link + one OcuSync emitter, 94%',
+      modality: 'Fused. Radiofrequency, acoustics and visual combined into one estimate.',
+      evidenceSize: '396 MB',
+      note: 'Five drones flying in formation from the farmland south-west of the field, over the 06 threshold, down the runway and across the terminal. Four of them are hopping between 720 and 1020 MHz, all four in step. The fifth sits on one fixed frequency, 5780 MHz. All five are hostile.',
+      noteDetail: 'The frequency is what gives them away. Military drones are built to hop, and they do it low, between 700 and 1000 MHz. Drones you can buy sit at 2.4 and 5.8 GHz. A system that only listens there would hear one of these five. We hear all five because we listen across the whole spectrum.\n\nNothing in our library matches the hopping signal. We can see all four clearly. We cannot say what they are. The fifth is a Chinese quadcopter being flown for reconnaissance. It was bought rather than built, so it carries a stock radiofrequency we recognise in seconds. The difference is where they got the drone, not what they are doing with it.\n\nThis is one estimate, not three. Airport noise wrecks the sound channel and we still use it. The cameras lose them at range and pick them up again over the terminal. None of the three would be enough on its own.',
+    },
+    swarm: {
+      size: 5,
+      formation: [
+        // The CPH formation, verbatim: four Sibiryachok-5 and one bought
+        // Mavic 3 as overwatch. See cph_swarm_runway_incursion for why.
+        { role: 'lead',       model: 'Sibiryachok-5',  rfMHz:  847, offset: { forward:    0, right:    0, up:   0 } },
+        { role: 'wingman-BL', model: 'Sibiryachok-5',  rfMHz:  764, offset: { forward:  -54, right:  -36, up:  -3 } },
+        { role: 'wingman-BR', model: 'Sibiryachok-5',  rfMHz:  905, offset: { forward:  -54, right:   36, up:  +2 } },
+        { role: 'wingman-L',  model: 'Sibiryachok-5',  rfMHz:  977, offset: { forward: -102, right:  -72, up:  +5 } },
+        { role: 'overwatch',  model: 'DJI Mavic 3 (Chinese-built, military reconnaissance use)', rfMHz: 5780, offset: { forward: -138, right:   84, up: +17 } },
+      ],
+    },
+    waypoints: [
+      { lat: 55.45642, lon: 10.26924, alt: 265, heading: 0, tSec: 0 },     // 3.2 km SW on the runway axis, 200 m over the ground
+      { lat: 55.46405, lon: 10.29258, alt: 214, heading: 0, tSec: 77 },    // 1.5 km short of 06, 160 m
+      { lat: 55.47079, lon: 10.31317, alt: 162, heading: 0, tSec: 145 },   // 06 threshold, 110 m
+      { lat: 55.47475, lon: 10.32515, alt: 133, heading: 0, tSec: 185 },   // runway midpoint, 80 m
+      { lat: 55.47400, lon: 10.32900, alt: 119, heading: 0, tSec: 197 },   // over the terminal apron, 65 m
+      { lat: 55.47800, lon: 10.33500, alt: 133, heading: 0, tSec: 224 },   // back on the axis, 80 m
+      { lat: 55.47982, lon: 10.34049, alt: 152, heading: 0, tSec: 242 },   // 24 end, 100 m
+      { lat: 55.48656, lon: 10.36108, alt: 231, heading: 0, tSec: 302 },   // 1.5 km NE, climbing out at 25 m/s
+    ],
+    durationSec: 302,
+  },
+
   // ── Recon drone, small tactical fixed-wing, high altitude circular loiter ──
   // Detected by passive coherent location (PCL): our RF mesh triangulates reflections
   // of civil broadcast signals (DVB-T, FM) bouncing off the target. Backed by
