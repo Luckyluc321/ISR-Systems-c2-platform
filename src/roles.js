@@ -68,20 +68,24 @@ export const OPERATORS = [
   {
     id: 'op-odense-airport',
     kind: 'operator',
-    org: 'Odense Lufthavn',
-    label: 'Odense Airport',
+    // TEMPORARY for the deck (Lucas, 2026-12-13): the account reads "DK
+    // Regional Airport", never the airport company's name, the same way
+    // op-cph-airports reads "DK Airport". Revert with the commit that
+    // made it.
+    org: 'DK Regional Airport',
+    label: 'DK Regional Airport',
     person: 'Duty Officer',
-    initials: 'OA',
+    initials: 'DR',
     scope: 'assigned-sites',
     destinationIds: [],
     siteIds: ['odense'],
-    sensorCount: 9,
+    sensorCount: 7,
     isMultiSite: false,
     sector: 'Aviation',
     // Beldringe, ikke Odense by. Pladsen ligger i Nordfyns Kommune,
     // 11 km nord for byen den er opkaldt efter, hvilket er grunden til
     // at manifestets kommunale modtager er kom-nordfyns.
-    description: 'Odense Lufthavn (EKOD) ved Beldringe i Nordfyns Kommune. Regional plads på Fyn.',
+    description: 'DK Regional Airport. Regional airfield.',
     brandTint: '#4dd98f',
   },
   {

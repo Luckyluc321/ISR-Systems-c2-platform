@@ -2,8 +2,11 @@
 # Wire contract: docs/integration-contracts.md Section 3 "Site definition"
 
 site_id: odense
-label: Odense Airport
-code: ODE
+# TEMPORARY for the deck (Lucas, 2026-12-13): the site reads "DK Regional
+# Airport", the same way cph reads "DK Airport". Revert with the commit
+# that made it.
+label: DK Regional Airport
+code: DKR
 tenant: op-odense-airport
 site_type: airport
 # Environment this manifest describes. SIMULATED: positions come from
