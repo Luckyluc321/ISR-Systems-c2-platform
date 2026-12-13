@@ -20130,7 +20130,18 @@ async function main() {
           // detection moment. Promote event from pre-detection to detected
           // so the receiver inbox + alert strip surface it.
           if (event.detected === false) {
-            mutateEvent(event.id, { detected: true });
+            // firstDetection is where and when this happened, written once
+            // here and never again. The Perimeter Crossings section shows it
+            // as the DETECTED row. It is NOT a crossings entry: that log is
+            // fence crossings only (IF-1.4b), and this is a coverage event.
+            mutateEvent(event.id, {
+              detected: true,
+              firstDetection: {
+                lat: p.lat, lon: p.lon, alt: Math.round(p.alt || 0),
+                heading: Math.round(p.heading || 0),
+                siteId: bestSid, timestamp: new Date().toISOString(),
+              },
+            });
             const site = SITES[bestSid];
             if (_viewerSeesSite(event, bestSid)) toast(`DETECTED · ${event.droneType} within ${site?.name || bestSid} sensor range.`, 'warn');
             renderAlertStrip();
@@ -27971,18 +27982,24 @@ async function main() {
     // came back shows ENTRY, EXIT, RE-ENTRY in the order it happened.
     // Falls back to the two legacy fields for events recorded before the
     // log existed, which is why both branches stay.
-    const _pcCls = { ENTRY: 'pc-entry', EXIT: 'pc-exit', 'RE-ENTRY': 'pc-reentry' };
+    const _pcCls = { DETECTED: 'pc-detected', ENTRY: 'pc-entry', EXIT: 'pc-exit', 'RE-ENTRY': 'pc-reentry' };
     const _pcRow = (kind, c) => `<div class="pc-row ${_pcCls[kind] || 'pc-entry'}">`
       + `<span class="pc-tag">${kind}</span>`
       + `<span class="pc-time">${c.timestamp.slice(11, 19)}Z</span>`
       + `<span class="pc-coord">${c.lat.toFixed(4)}°N ${c.lon.toFixed(4)}°E</span></div>`;
+    // DETECTED leads: the moment the first sensor held the track, which
+    // is usually outside the fence and always before any crossing.
     const _pcLog = e.crossings || [];
-    const _pcHtml = _pcLog.length
-      ? _pcLog.map(c => _pcRow(c.kind, c)).join('')
-      : `${e.entry ? _pcRow('ENTRY', e.entry) : ''}${e.exit ? _pcRow('EXIT', e.exit) : ''}`;
+    const _pcRows = [
+      ...(e.firstDetection ? [_pcRow('DETECTED', e.firstDetection)] : []),
+      ...(_pcLog.length
+        ? _pcLog.map(c => _pcRow(c.kind, c))
+        : [e.entry ? _pcRow('ENTRY', e.entry) : '', e.exit ? _pcRow('EXIT', e.exit) : ''].filter(Boolean)),
+    ];
+    const _pcHtml = _pcRows.join('');
     const perimeter = _pcHtml ? `
       <div class="dp-section">
-        <div class="dp-section-title">Perimeter Crossings${_pcLog.length > 2 ? ` · ${_pcLog.length}` : ''}</div>
+        <div class="dp-section-title">Perimeter Crossings${_pcRows.length > 2 ? ` · ${_pcRows.length}` : ''}</div>
         ${_pcHtml}
       </div>` : '';
 
@@ -28230,7 +28247,7 @@ async function main() {
     const evidence = e.evidence ? (!_sigReady ? `
       <div class="dp-section">
         <div class="dp-section-title">Signal Evidence · analysing</div>
-        <div class="dp-note dp-dim">Accumulating signal across contributing sensors. Carrier, bandwidth and modulation are published once there is enough observation to fuse, not before.</div>
+        <div class="dp-note dp-dim">Collecting signal from the contributing sensors. Carrier, bandwidth and modulation are shown once enough has been observed.</div>
       </div>` : `
       <div class="dp-section">
         <div class="dp-section-title">Signal Evidence · ${e.evidence.modality || ''}</div>

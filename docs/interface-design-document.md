@@ -574,6 +574,19 @@ every RE-ENTRY, and every crossing after the first of its kind.
 Multi-site tracks are excluded, since the per-site marker path already owns
 their crossings.
 
+**First detection (2026-12-13).** `event.firstDetection` records where and
+when the first sensor held the track. It is written once, at the moment the
+event turns detected, and never updated.
+
+```
+firstDetection: { lat, lon, alt, heading, siteId, timestamp }
+```
+
+It is not a `crossings` entry. That log is fence crossings only, and this is
+a coverage event. The Perimeter Crossings panel shows it as a DETECTED row
+above the crossings, because an operator reads the two together. Live
+single-node detections carry no position fix, so they do not write it.
+
 ### IF-1.5 Configuration surface
 
 **Global override (env / bootstrap):**

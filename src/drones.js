@@ -1747,16 +1747,16 @@ export const TEMPLATES = {
       { id: 'N07', confidence: 0.89 },   // SW Runway Approach
     ],
     evidence: {
-      rfCarrier: '847 MHz right now, hopping between 720 and 1020 MHz on four of the emitters. The fifth is fixed at 5780 MHz.',
-      rfBandwidth: 'Frequency hopping (FHSS) on four of the five. All four hop in step. The fifth holds a steady OcuSync link.',
-      rfMatch: 'Four-airframe formation link + one OcuSync emitter, 94%',
-      modality: 'Fused. Radiofrequency, acoustics and visual combined into one estimate.',
+      rfCarrier: 'Four emitters hopping 720 to 1020 MHz. One emitter fixed at 5780 MHz.',
+      rfBandwidth: 'FHSS on the four hopping emitters, hop timing synchronised. OcuSync on the fixed emitter.',
+      rfMatch: '4x formation link + 1x DJI OcuSync, 94%',
+      modality: 'Radiofrequency, acoustics and visual',
       evidenceSize: '412 MB',
       // Short enough to read in three seconds. The reasoning sits in
       // noteDetail behind a Show more, because an operator scanning a
       // live panel needs the finding, not the argument for it.
-      note: 'Five drones flying in formation from the Oresund to the 04R threshold, past the control tower. Four of them are hopping between 720 and 1020 MHz, all four in step. The fifth sits on one fixed frequency, 5780 MHz. All five are hostile.',
-      noteDetail: 'The frequency is what gives them away. Military drones are built to hop, and they do it low, between 700 and 1000 MHz. Drones you can buy sit at 2.4 and 5.8 GHz. A system that only listens there would hear one of these five. We hear all five because we listen across the whole spectrum.\n\nNothing in our library matches the hopping signal. We can see all four clearly. We cannot say what they are. The fifth is a Chinese quadcopter being flown for reconnaissance. It was bought rather than built, so it carries a stock radiofrequency we recognise in seconds. The difference is where they got the drone, not what they are doing with it.\n\nThis is one estimate, not three. Airport noise wrecks the sound channel and we still use it. The cameras lose them at range and pick them up again over the tower. None of the three would be enough on its own.',
+      note: 'Five drones in formation, inbound from the Oresund to the 04R threshold and past the control tower. Four emitters hop in step between 720 and 1020 MHz. The fifth transmits on a fixed 5780 MHz. All five assessed hostile.',
+      noteDetail: 'The four hopping emitters operate between 700 and 1000 MHz, a band and hop pattern typical of military control links. Commercial drones transmit at 2.4 and 5.8 GHz, so a system limited to those bands would register only the fifth emitter. The network monitors the full spectrum and holds all five.\n\nThe hopping link has no match in the radiofrequency library, so the radiofrequency channel alone cannot name the airframe. The fifth emitter is a DJI Mavic 3 on a stock OcuSync link, identified within seconds. It is a commercial airframe flown for reconnaissance and is assessed hostile with the rest of the formation.\n\nRadiofrequency, acoustics and visual are assessed together. Airport noise degrades the acoustic channel, and the cameras lose the formation at range and re-acquire it over the tower. No single channel holds the track on its own.',
     },
     swarm: {
       size: 5,
@@ -1962,13 +1962,13 @@ export const TEMPLATES = {
       { id: 'N05', confidence: 0.89 },   // North fence, opposite the terminal
     ],
     evidence: {
-      rfCarrier: '847 MHz right now, hopping between 720 and 1020 MHz on four of the emitters. The fifth is fixed at 5780 MHz.',
-      rfBandwidth: 'Frequency hopping (FHSS) on four of the five. All four hop in step. The fifth holds a steady OcuSync link.',
-      rfMatch: 'Four-airframe formation link + one OcuSync emitter, 94%',
-      modality: 'Fused. Radiofrequency, acoustics and visual combined into one estimate.',
+      rfCarrier: 'Four emitters hopping 720 to 1020 MHz. One emitter fixed at 5780 MHz.',
+      rfBandwidth: 'FHSS on the four hopping emitters, hop timing synchronised. OcuSync on the fixed emitter.',
+      rfMatch: '4x formation link + 1x DJI OcuSync, 94%',
+      modality: 'Radiofrequency, acoustics and visual',
       evidenceSize: '396 MB',
-      note: 'Five drones flying in formation from the farmland south-west of the field, over the 06 threshold, down the runway and across the terminal. Four of them are hopping between 720 and 1020 MHz, all four in step. The fifth sits on one fixed frequency, 5780 MHz. All five are hostile.',
-      noteDetail: 'The frequency is what gives them away. Military drones are built to hop, and they do it low, between 700 and 1000 MHz. Drones you can buy sit at 2.4 and 5.8 GHz. A system that only listens there would hear one of these five. We hear all five because we listen across the whole spectrum.\n\nNothing in our library matches the hopping signal. We can see all four clearly. We cannot say what they are. The fifth is a Chinese quadcopter being flown for reconnaissance. It was bought rather than built, so it carries a stock radiofrequency we recognise in seconds. The difference is where they got the drone, not what they are doing with it.\n\nThis is one estimate, not three. Airport noise wrecks the sound channel and we still use it. The cameras lose them at range and pick them up again over the terminal. None of the three would be enough on its own.',
+      note: 'Five drones in formation, inbound from the south-west over the 06 threshold, along the runway and across the terminal apron. Four emitters hop in step between 720 and 1020 MHz. The fifth transmits on a fixed 5780 MHz. All five assessed hostile.',
+      noteDetail: 'The four hopping emitters operate between 700 and 1000 MHz, a band and hop pattern typical of military control links. Commercial drones transmit at 2.4 and 5.8 GHz, so a system limited to those bands would register only the fifth emitter. The network monitors the full spectrum and holds all five.\n\nThe hopping link has no match in the radiofrequency library, so the radiofrequency channel alone cannot name the airframe. The fifth emitter is a DJI Mavic 3 on a stock OcuSync link, identified within seconds. It is a commercial airframe flown for reconnaissance and is assessed hostile with the rest of the formation.\n\nRadiofrequency, acoustics and visual are assessed together. Airport noise degrades the acoustic channel, and the cameras lose the formation at range and re-acquire it over the terminal. No single channel holds the track on its own.',
     },
     swarm: {
       size: 5,

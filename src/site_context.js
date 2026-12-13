@@ -15,6 +15,8 @@
 // dynamic loading (Mistral fetch) can be plumbed in one place.
 // ═══════════════════════════════════════════════════════════════════
 
+import { SITES } from './sites_registry.js';
+
 export const SITE_CONTEXT = {
   // ── København Airport ─────────────────────────────────────────────
   // Coordinates verified against OpenStreetMap (with Danish BBR/address
@@ -1000,6 +1002,62 @@ export const SITE_CONTEXT = {
       'hjv-reinforce',
       'region-ambulance-standby', 'region-triage-prep',
     ],
+  },
+
+  // ── Odense Airport (EKOD) ─────────────────────────────────────────
+  // Three locations, each taken from OpenStreetMap way geometry fetched
+  // 2026-12-13, not from a name lookup or an estimate, and each checked
+  // inside the site boundary with scripts/site-context-from-geojson.mjs.
+  //
+  // Kept to what the map shows. OSM has no control tower here (the one
+  // tower on the field is tagged as an observation tower), no fire
+  // station and no navaid with a type, so none of those are listed. Add
+  // them from the Danish AIP (AD 2 EKOD) or a site survey, not from
+  // memory.
+  odense: {
+    site_id: 'odense',
+    // The site's display name, which comes from its operator account
+    // (sites_registry.js). The debrief and the Agent A and A2 prompts
+    // name the site from this field, so renaming the account renames it
+    // there too, and no AI text prints a name the account does not use.
+    name: SITES.odense?.name || 'odense',
+    site_type: 'commercial_airport',
+    schema_version: '1.0',
+    generated_at: '2026-12-13T00:00:00Z',
+    generated_by: 'Positions from OpenStreetMap way geometry fetched 2026-12-13. Runway centre is the midpoint of the mapped runway line, terminal and apron are polygon centroids.',
+    // No airport_reference_point. The published ARP is in the Danish AIP
+    // and has not been checked. escalation_messages.js only switches to
+    // runway-relative wording when one is present, so Odense keeps the
+    // generic wording it has always had until it is added.
+
+    critical_areas: [
+      { id: 'runway_06_24',       name: 'Runway 06/24 (2000m x 45m)', center: { lat: 55.475306, lon: 10.326833 }, criticality: 'critical', verified: 'high',
+        // OSM way 15407262, aeroway=runway, ref 06/24, length 2000,
+        // width 45. Midpoint of the mapped line. Its ends are the
+        // pavement ends (55.470787, 10.313174 south-west and 55.479825,
+        // 10.340491 north-east), not the landing thresholds.
+        reason: 'Single runway. Any obstruction closes the airport. No parallel to fall back on.' },
+      { id: 'terminal_passenger', name: 'Passenger terminal', center: { lat: 55.473838, lon: 10.329485 }, criticality: 'high', verified: 'high',
+        // OSM way 400481688, aeroway=terminal, polygon centroid. The core
+        // sensor N04 sits on this roof.
+        reason: 'Check-in, gates and baggage. Highest crowd density on the site.' },
+      { id: 'apron_terminal',     name: 'Terminal apron', center: { lat: 55.473614, lon: 10.328118 }, criticality: 'high', verified: 'medium',
+        // OSM way 264998174, aeroway=apron, 10,845 m2, polygon centroid.
+        // Tagged ref GA but also traffic=commercial, and it lies directly
+        // in front of the terminal, so it is named for that. Medium for
+        // the conflicting tags, not because its position is in doubt.
+        reason: 'Aircraft stands in front of the terminal.' },
+    ],
+
+    correlator_hints: {
+      // Same radii as Billund's. The runway zone covers the centre
+      // 600 m of a 2000 m runway, hence the name.
+      dwell_alarm_zones: [
+        { name: 'Runway centre',      center: { lat: 55.475306, lon: 10.326833 }, radius_m: 300, threshold_sec: 15 },
+        { name: 'Passenger terminal', center: { lat: 55.473838, lon: 10.329485 }, radius_m: 250, threshold_sec: 20 },
+        { name: 'Terminal apron',     center: { lat: 55.473614, lon: 10.328118 }, radius_m: 200, threshold_sec: 20 },
+      ],
+    },
   },
 
   // ── Remaining Energinet substations (schema stubs) ───────────────
