@@ -24,6 +24,7 @@
 // or a top-level await, so it stays synchronous, needs no bundler
 // exclusion, and is simply absent in the browser.
 import { loadSitesFromGlob } from './site_loader.js';
+import { OPERATORS } from './roles.js';
 
 function _readManifests() {
   // Browser / Vite. The call is replaced at build time with an object
@@ -60,6 +61,19 @@ function _readManifests() {
 }
 
 const { sites, errors } = loadSitesFromGlob(_readManifests());
+
+// An operator account with namesSite: true gives its one site the
+// account's name. Naming then lives in the account, once: change its
+// label and the site panel, ledger, simulate menu, fly-to list and status
+// bar follow, while the manifest, site code, tenant, destinations and the
+// live sensor feed stay exactly as set up. Opt-in, so accounts whose name
+// differs from their site's on purpose (Port of Esbjerg, Esbjerg Harbour)
+// keep both. Multi-site operators cannot opt in: one name cannot tell
+// their sites apart.
+for (const site of Object.values(sites)) {
+  const owner = OPERATORS.find(o => o.id === site.operatorAccountId);
+  if (owner?.namesSite && owner.label && owner.siteIds?.length === 1 && owner.siteIds[0] === site.id) site.name = owner.label;
+}
 
 export const SITES = sites;
 export const SITE_LOAD_ERRORS = errors;

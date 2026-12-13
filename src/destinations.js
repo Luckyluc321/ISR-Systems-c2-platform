@@ -713,25 +713,25 @@ const DESTINATIONS = [
   // established there. Asserting the same here would be a guess printed
   // in front of an operator.
   { id: 'ode-t1-sec-ops', siteId: 'odense', tier: 1, type: 'internal',
-    name: 'DK Regional Airport Security Operations',
+    name: 'Odense Lufthavn Security Operations',
     contactMethods: ['in-app', 'phone'], availabilityStatus: '24-7' },
   { id: 'ode-t1-duty-mgr', siteId: 'odense', tier: 1, type: 'internal',
-    name: 'DK Regional Airport Duty Manager',
+    name: 'Odense Lufthavn Duty Manager',
     contactMethods: ['in-app', 'phone'], availabilityStatus: '24-7' },
   { id: 'ode-t1-atc', siteId: 'odense', tier: 1, type: 'internal',
-    name: 'DK Regional Airport Tower',
+    name: 'Odense Lufthavn Tower',
     contactMethods: ['phone', 'radio'], availabilityStatus: 'on-shift' },
   { id: 'ode-t1-arff', siteId: 'odense', tier: 1, type: 'internal',
-    name: 'DK Regional Airport ARFF (fire station)',
+    name: 'Odense Lufthavn ARFF (fire station)',
     contactMethods: ['radio', 'phone'], availabilityStatus: 'on-shift' },
   { id: 'ode-t1-ground', siteId: 'odense', tier: 1, type: 'internal',
     name: 'Ground Operations Control',
     contactMethods: ['in-app', 'radio'], availabilityStatus: 'on-shift' },
   { id: 'ode-sys-cameras', siteId: 'odense', tier: 1, type: 'system',
-    name: 'DK Regional Airport CCTV / Video Management System',
+    name: 'Odense Lufthavn CCTV / Video Management System',
     contactMethods: ['api'], availabilityStatus: '24-7' },
   { id: 'ode-sys-broker', siteId: 'odense', tier: 1, type: 'system',
-    name: 'DK Regional Airport Operations Data Broker',
+    name: 'Odense Lufthavn Operations Data Broker',
     contactMethods: ['api'], availabilityStatus: '24-7' },
   { id: 'ode-t2-politi', siteId: 'odense', tier: 2, type: 'agency',
     name: 'Fyns Politi',
@@ -1171,7 +1171,7 @@ export function destinationsForSiteWithGeoContext(siteId, siteLatLon) {
 export function destinationParent(dest) {
   const n = dest.name || '';
   // Site-scoped operations + systems
-  if (n.startsWith('Copenhagen Airport') || n.startsWith('DK Airport') || n.startsWith('DK Regional Airport') || n.startsWith('Port of Esbjerg')) {
+  if (n.startsWith('Copenhagen Airport') || n.startsWith('DK Airport') || n.startsWith('Port of Esbjerg')) {
     return dest.type === 'system' ? 'Site Systems' : 'Site Operations';
   }
   if (/Energinet/.test(n)) return dest.type === 'system' ? 'Energinet Systems' : 'Energinet Operations';
@@ -1221,7 +1221,6 @@ export function destinationShortLabel(dest) {
     parent + ' ',
     'Copenhagen Airport ',
     'DK Airport ',
-    'DK Regional Airport ',
     'Port of Esbjerg ',
   ];
   for (const p of prefixes) {
